@@ -16,3 +16,4 @@
 {"heure": "2026-12-05T18:50:53", "dossier": "ZYR-20261205-23DEB8", "decision": "valide", "par": "agent (démo)"}
 {"heure": "2026-12-05T18:57:57", "dossier": "USR-BAYA", "audit_id": "ZYR-20261205-23BCAA", "decision": "valide", "par": "agent (démo)", "recommandation_ia": "eligible_sans_visite"}
 {"heure": "2026-12-05T19:01:55", "dossier": "ZYR-20261205-386824", "decision": "refuse", "par": "agent (démo)"}
+{"heure": "2026-12-05T19:47:44", "dossier": "USR-BAYA", "audit_id": "ZYR-20261205-6C098E", "decision": "valide", "par": "agent (démo)", "recommandation_ia": "eligible_sans_visite"}

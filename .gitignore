@@ -5,3 +5,5 @@ __pycache__/
 .env.ancien
 .env.*
 !.env.exemple
+_archive/
+finAll_sauvegarde_*
