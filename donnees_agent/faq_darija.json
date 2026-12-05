@@ -1,0 +1,445 @@
+[
+ {
+  "id": "salut",
+  "mots_cles": [
+   "عسلامة",
+   "السلام",
+   "صباح",
+   "مساء",
+   "bonjour",
+   "salut",
+   "aslema"
+  ],
+  "ar": "عسلامة خالتي بيّة! أنا رفيقة. قلّي شنوّة تحتاج، ولا سألني على أيّ حاجة.",
+  "fr": "Bonjour tata Baya ! Je suis Rafi9a. Dis-moi ce dont tu as besoin, ou pose-moi ta question.",
+  "humain": false
+ },
+ {
+  "id": "besoin",
+  "mots_cles": [
+   "نحب",
+   "قماش",
+   "خيط",
+   "سلعة",
+   "نشري",
+   "كوموند",
+   "دينار",
+   "فلوس",
+   "قرض",
+   "كريدي",
+   "credit",
+   "financement"
+  ],
+  "ar": "فهمتك: تحتاج فلوس باش تشري السلعة متاع الخدمة. توّا ورّيني الخدمة متاعك بالتصاور، وأنا نعاونك.",
+  "fr": "J'ai compris : tu as besoin d'argent pour acheter de la marchandise. Montre-moi maintenant ton atelier en photos, je t'aide.",
+  "humain": false,
+  "action": "photos"
+ },
+ {
+  "id": "mensualite",
+  "mots_cles": [
+   "قدّاش",
+   "قداش",
+   "نخلّص",
+   "نخلص",
+   "الشهر",
+   "شهرية",
+   "mensualite",
+   "par mois",
+   "combien"
+  ],
+  "ar": "كل شهر تخلّص حوالي {mensualite} دينار، على {duree} شهر. هذا تقدير، والمؤسسة هي اللي تأكّد.",
+  "fr": "Chaque mois tu paies environ {mensualite} DT, sur {duree} mois. C'est une estimation, l'institution la confirme.",
+  "humain": false
+ },
+ {
+  "id": "rythme",
+  "mots_cles": [
+   "حسب",
+   "البيع",
+   "نبيع",
+   "rythme",
+   "ventes",
+   "irregulier",
+   "مرّة"
+  ],
+  "ar": "تنجم تخلّص على قدّ ما تبيع: {pourcentage} في المية من كل فلوس تدخلّك. شهر باهي تخلّص أكثر، شهر صعيب تخلّص أقل.",
+  "fr": "Tu peux rembourser au rythme de tes ventes : {pourcentage} % de chaque paiement reçu. Un bon mois tu paies plus, un mois difficile tu paies moins.",
+  "humain": false
+ },
+ {
+  "id": "duree",
+  "mots_cles": [
+   "مدّة",
+   "مدة",
+   "قدّاش من شهر",
+   "وقتاش نكمّل",
+   "duree",
+   "combien de mois"
+  ],
+  "ar": "تخلّص على {duree} شهر. وتنجم تخلّص قبل الوقت، المستشار يفسّرلك كيفاش.",
+  "fr": "Tu rembourses sur {duree} mois. Tu peux aussi finir plus tôt, le conseiller t'expliquera comment.",
+  "humain": false
+ },
+ {
+  "id": "assurance",
+  "mots_cles": [
+   "تأمين",
+   "تامين",
+   "مأمّنة",
+   "assurance",
+   "assure"
+  ],
+  "ar": "السلعة متاعك مأمّنة بحوالي {prime} دينار في الشهر. كان صارلها حاجة، التأمين يعاونك وما تخسرش الخدمة متاعك.",
+  "fr": "Ton stock est assuré pour environ {prime} DT par mois. S'il lui arrive quelque chose, l'assurance t'aide à ne pas perdre ton activité.",
+  "humain": false
+ },
+ {
+  "id": "frais",
+  "mots_cles": [
+   "مصاريف",
+   "مخبّي",
+   "مخبي",
+   "frais",
+   "cache",
+   "زايد"
+  ],
+  "ar": "ما فمّا حتّى مصروف مخبّي. كل شي مكتوب قدّامك، وتنجم تسمعو بالصوت.",
+  "fr": "Il n'y a aucun frais caché. Tout est écrit devant toi, et tu peux l'écouter.",
+  "humain": false
+ },
+ {
+  "id": "taux",
+  "mots_cles": [
+   "فايض",
+   "فائض",
+   "نسبة",
+   "taux",
+   "interet"
+  ],
+  "ar": "النسبة هذي تقديرية. المؤسسة هي اللي تحطّها وتأكّدها قبل ما تمضي.",
+  "fr": "Ce taux est indicatif. C'est l'institution qui le fixe et le confirme avant que tu signes.",
+  "humain": false
+ },
+ {
+  "id": "papiers",
+  "mots_cles": [
+   "أوراق",
+   "اوراق",
+   "ضمان",
+   "كفالة",
+   "papiers",
+   "garantie",
+   "فيش"
+  ],
+  "ar": "ما تحتاجش أوراق ولا ضمان. الواليت متاعك والتصاور متاع الخدمة يكفيو باش نعرفو اللي خدمتك موجودة.",
+  "fr": "Tu n'as besoin ni de papiers ni de garantie. Ton wallet et les photos de ton atelier suffisent à montrer que ton activité existe.",
+  "humain": false
+ },
+ {
+  "id": "photos",
+  "mots_cles": [
+   "علاش التصاور",
+   "تصاور",
+   "تصويرة",
+   "نصوّر",
+   "photo",
+   "pourquoi photos"
+  ],
+  "ar": "التصاور تعوّض زيارة المستشار. هكّا ما يلزمكش تستنّى ولا حدّ يجي للدار.",
+  "fr": "Les photos remplacent la visite du conseiller. Comme ça, pas d'attente et personne ne vient chez toi.",
+  "humain": false,
+  "action": "photos"
+ },
+ {
+  "id": "code_defi",
+  "mots_cles": [
+   "الكود",
+   "النمرة",
+   "code",
+   "chiffres",
+   "ورقة"
+  ],
+  "ar": "اكتب الأرقام اللي على الشاشة في ورقة، وحطّها حذا السلعة في التصويرة. هكّا نعرفو اللي التصويرة جديدة ومتاعك.",
+  "fr": "Écris les chiffres affichés sur un papier et pose-le à côté de ton stock sur la photo. Comme ça on sait que la photo est récente et que c'est bien chez toi.",
+  "humain": false
+ },
+ {
+  "id": "vie_privee",
+  "mots_cles": [
+   "شكون يشوف",
+   "خصوصية",
+   "الدار",
+   "vie privee",
+   "qui voit",
+   "confidentiel"
+  ],
+  "ar": "التصاور يشوفها كان المستشار متاع المؤسسة. نصوّرو كان الخدمة، موش الدار ولا الوجوه.",
+  "fr": "Seul le conseiller de l'institution voit les photos. On photographie seulement le travail, pas la maison ni les visages.",
+  "humain": false
+ },
+ {
+  "id": "securite",
+  "mots_cles": [
+   "آمنة",
+   "امان",
+   "تسرق",
+   "securite",
+   "vole",
+   "fiable"
+  ],
+  "ar": "فلوسك في الواليت متاعك إنتي، وحتّى حدّ ما ينجم ياخذها في بلاصتك. والمؤسسة مراقبة من البنك المركزي.",
+  "fr": "Ton argent est sur ton wallet à toi, personne ne peut le prendre à ta place. Et l'institution est contrôlée par la Banque centrale.",
+  "humain": false
+ },
+ {
+  "id": "code_secret",
+  "mots_cles": [
+   "الكود السرّي",
+   "الكود السري",
+   "mot de passe",
+   "code secret",
+   "pin"
+  ],
+  "ar": "ما تعطي الكود السرّي متاعك لحتّى حد، حتّى لو قالك من المؤسسة. أنا عمري ما نطلبو منك.",
+  "fr": "Ne donne jamais ton code secret à personne, même si on te dit venir de l'institution. Je ne te le demanderai jamais.",
+  "humain": false
+ },
+ {
+  "id": "relais",
+  "mots_cles": [
+   "حفيدي",
+   "ولدي",
+   "بنتي",
+   "يعاوني",
+   "petit-fils",
+   "aide",
+   "relais"
+  ],
+  "ar": "اللي يعاونك ينجم يصوّر معاك، أما إنتي بنفسك اللي توافق. والفلوس تدخل للواليت متاعك إنتي برك.",
+  "fr": "Celui qui t'aide peut prendre les photos avec toi, mais c'est toi qui acceptes. Et l'argent arrive uniquement sur ton wallet.",
+  "humain": false
+ },
+ {
+  "id": "plafond",
+  "mots_cles": [
+   "أكثر",
+   "اكثر",
+   "نزيد",
+   "السقف",
+   "plus",
+   "augmenter",
+   "plafond",
+   "5000"
+  ],
+  "ar": "باش تاخذ أكثر من بعد: خلّص فواتيرك بالواليت في وقتها، وأمّن السلعة متاعك. المبلغ يطلع خطوة بخطوة حتّى لخمسة آلاف دينار.",
+  "fr": "Pour obtenir plus ensuite : paie tes factures à temps avec le wallet et assure ton stock. Le montant monte étape par étape, jusqu'à 5 000 DT.",
+  "humain": false
+ },
+ {
+  "id": "delai",
+  "mots_cles": [
+   "وقتاش",
+   "قدّاش يستنّى",
+   "delai",
+   "quand",
+   "attendre"
+  ],
+  "ar": "المستشار يجاوبك اليوم في العادة. وكي يوافق، الفلوس تدخل للواليت متاعك طول.",
+  "fr": "Le conseiller répond en général le jour même. Dès qu'il accepte, l'argent arrive directement sur ton wallet.",
+  "humain": false
+ },
+ {
+  "id": "qui_decide",
+  "mots_cles": [
+   "شكون يقرّر",
+   "الماكينة",
+   "الذكاء",
+   "qui decide",
+   "machine",
+   "ia"
+  ],
+  "ar": "أنا نحضّر الملف برك. اللي يقرّر هو إنسان، مستشار في المؤسسة.",
+  "fr": "Moi je prépare seulement le dossier. C'est une personne, un conseiller de l'institution, qui décide.",
+  "humain": false
+ },
+ {
+  "id": "remboursement",
+  "mots_cles": [
+   "كيفاش نخلّص",
+   "كيفاش نرجّع",
+   "rembourser",
+   "comment payer",
+   "prelevement"
+  ],
+  "ar": "تخلّص وحدك من الواليت: يتخصم القسط كي تدخلّك فلوس. ما يلزمكش تمشي لحتّى بلاصة.",
+  "fr": "Tu rembourses automatiquement depuis ton wallet : la mensualité est prélevée quand tu reçois de l'argent. Tu n'as nulle part où aller.",
+  "humain": false
+ },
+ {
+  "id": "annuler",
+  "mots_cles": [
+   "نبطّل",
+   "نبطل",
+   "ما نحبش",
+   "annuler",
+   "changer d'avis",
+   "non merci"
+  ],
+  "ar": "ما فمّا حتّى مشكل. قبل ما توافق، تنجم تبطّل وقت ما تحب. وكان وافقت، كلّم المستشار وهو يعاونك.",
+  "fr": "Aucun problème. Avant d'accepter, tu peux arrêter quand tu veux. Si tu as déjà accepté, parle au conseiller, il t'aidera.",
+  "humain": false
+ },
+ {
+  "id": "difficulte",
+  "mots_cles": [
+   "ما نجمش نخلّص",
+   "ما نجمش نخلص",
+   "صعيب",
+   "ما عنديش فلوس",
+   "تأخير",
+   "retard",
+   "difficile",
+   "impaye"
+  ],
+  "ar": "ما تخافش، هذا يصير. خلّيني نبعث لمستشار باش يكلّمك ويلقالك حلّ قبل ما يصير أيّ مشكل.",
+  "fr": "N'aie pas peur, ça arrive. Je demande à un conseiller de t'appeler pour trouver une solution avant tout problème.",
+  "humain": true
+ },
+ {
+  "id": "pression",
+  "mots_cles": [
+   "يغصبني",
+   "يحب ياخذ",
+   "طلب مني",
+   "يهدّد",
+   "force",
+   "oblige",
+   "menace"
+  ],
+  "ar": "شكرا اللي قلتلي. ما تعمل شي توّا. مستشار باش يكلّمك في أقرب وقت، وفلوسك محمية.",
+  "fr": "Merci de me l'avoir dit. Ne fais rien pour l'instant. Un conseiller va t'appeler au plus vite, et ton argent est protégé.",
+  "humain": true
+ },
+ {
+  "id": "humain",
+  "mots_cles": [
+   "نحب نحكي مع",
+   "مستشار",
+   "إنسان",
+   "conseiller",
+   "humain",
+   "parler a quelqu'un",
+   "reclamation",
+   "شكاية"
+  ],
+  "ar": "باهي، نبعث طلبك لمستشار وهو يكلّمك.",
+  "fr": "D'accord, je transmets ta demande à un conseiller, il va t'appeler.",
+  "humain": true
+ },
+ {
+  "id": "ziyara",
+  "mots_cles": [
+   "زيارة",
+   "شنوّة هذا",
+   "شنوة هذا",
+   "ziyara",
+   "c'est quoi"
+  ],
+  "ar": "زيارة تخلّيك تاخذ تمويل لخدمتك من غير أوراق ومن غير ما تتحرّك: تحكي، تصوّر الخدمة، والمستشار يوافق.",
+  "fr": "ZIYARA te permet d'obtenir un financement pour ton activité sans papiers et sans te déplacer : tu parles, tu photographies ton atelier, et le conseiller valide.",
+  "humain": false
+ },
+ {
+  "id": "merci",
+  "mots_cles": [
+   "يعيشك",
+   "شكرا",
+   "بارك الله",
+   "merci",
+   "choukran"
+  ],
+  "ar": "بالسلامة خالتي بيّة، أنا ديما هوني كان تحتاجني.",
+  "fr": "Avec plaisir tata Baya, je suis toujours là si tu as besoin.",
+  "humain": false
+ },
+ {
+  "id": "envoyer",
+  "mots_cles": [
+   "نبعث",
+   "نبعّث",
+   "نحوّل",
+   "نحول",
+   "تحويل",
+   "نرسل",
+   "envoyer",
+   "virement",
+   "transfert"
+  ],
+  "ar": "باش تبعث فلوس: في الصفحة الأولى انزل على «📤 Envoyer»، اختار الشخص، اكتب المبلغ، ومن بعد أكّد بالكود السري متاعك. ما تعطي الكود لحتّى حد.",
+  "fr": "Pour envoyer de l'argent : sur l'accueil, touche « 📤 Envoyer », choisis la personne, écris le montant, puis confirme avec ton code secret. Ne donne ton code à personne.",
+  "humain": false
+ },
+ {
+  "id": "recevoir",
+  "mots_cles": [
+   "نقبض",
+   "نستقبل",
+   "يبعثلي",
+   "يبعثولي",
+   "recevoir",
+   "reçu"
+  ],
+  "ar": "باش تقبض فلوس: انزل على «📥 Recevoir» وورّي للشخص الرقم متاعك ولا الكود QR. الفلوس تدخل للواليت في الحين.",
+  "fr": "Pour recevoir de l'argent : touche « 📥 Recevoir » et montre ton numéro ou ton code QR. L'argent arrive tout de suite dans ton wallet.",
+  "humain": false
+ },
+ {
+  "id": "solde",
+  "mots_cles": [
+   "قدّاش عندي",
+   "قداش عندي",
+   "الصولد",
+   "صولد",
+   "solde",
+   "الرصيد",
+   "رصيد"
+  ],
+  "ar": "الصولد متاعك مكتوب بالكبير في أعلى الصفحة الأولى. وتحتو تلقى آخر العمليات اللي عملتهم.",
+  "fr": "Ton solde est écrit en grand en haut de l'accueil. Juste en dessous, tu vois tes dernières opérations.",
+  "humain": false
+ },
+ {
+  "id": "factures",
+  "mots_cles": [
+   "فاتورة",
+   "فاتورات",
+   "فواتير",
+   "الضو",
+   "الماء",
+   "الستاغ",
+   "الصوناد",
+   "facture",
+   "factures"
+  ],
+  "ar": "باش تخلّص فاتورة: انزل على «🧾 Factures»، اختار الضو ولا الماء ولا التليفون، وأكّد بالكود السري.",
+  "fr": "Pour payer une facture : touche « 🧾 Factures », choisis l'électricité, l'eau ou le téléphone, et confirme avec ton code secret.",
+  "humain": false
+ },
+ {
+  "id": "epargne",
+  "mots_cles": [
+   "نوفّر",
+   "نوفر",
+   "نخبّي",
+   "نخبي",
+   "توفير",
+   "épargne",
+   "epargne",
+   "économiser"
+  ],
+  "ar": "باش توفّر شويّة فلوس: انزل على «🐖 Épargne» واختار مبلغ صغير يتحطّ وحدو كل جمعة. شويّة بشويّة تولّي حاجة باهية.",
+  "fr": "Pour mettre de côté : touche « 🐖 Épargne » et choisis un petit montant mis de côté chaque semaine. Petit à petit, ça devient une belle somme.",
+  "humain": false
+ }
+]

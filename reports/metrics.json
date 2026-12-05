@@ -1,0 +1,169 @@
+{
+  "auc_test": 0.7303,
+  "n_train": 1498,
+  "n_test": 500,
+  "taux_defaut": 0.1196,
+  "paliers_test": {
+    "Micro": 150,
+    "Nano": 125,
+    "Non eligible": 125,
+    "Pro": 100
+  },
+  "importance_globale": [
+    {
+      "variable": "taux_factures_a_temps",
+      "libelle": "Factures payées à temps",
+      "shap_moyen_abs": 0.5406,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "cv_encaissements",
+      "libelle": "Irrégularité des rentrées d'argent",
+      "shap_moyen_abs": 0.4391,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "anciennete_wallet_mois",
+      "libelle": "Ancienneté du wallet",
+      "shap_moyen_abs": 0.3018,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "indice_eveil_financier",
+      "libelle": "Éveil financier (épargne, assurance, parrainage)",
+      "shap_moyen_abs": 0.2255,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "coherence_activite",
+      "libelle": "Activité cohérente sur les photos",
+      "shap_moyen_abs": 0.1712,
+      "moteur": "ZIYARA (photos)"
+    },
+    {
+      "variable": "ratio_retrait_cash",
+      "libelle": "Part retirée en espèces",
+      "shap_moyen_abs": 0.1585,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "valeur_stock_observee",
+      "libelle": "Stock vu sur les photos",
+      "shap_moyen_abs": 0.0931,
+      "moteur": "ZIYARA (photos)"
+    },
+    {
+      "variable": "score_fraude_photo",
+      "libelle": "Risque de fraude photo",
+      "shap_moyen_abs": 0.0918,
+      "moteur": "ZIYARA (photos)"
+    },
+    {
+      "variable": "ecart_stock_pct",
+      "libelle": "Écart stock déclaré / observé",
+      "shap_moyen_abs": 0.0854,
+      "moteur": "ZIYARA (photos)"
+    },
+    {
+      "variable": "montant_moyen_encaissement",
+      "libelle": "Montant moyen encaissé",
+      "shap_moyen_abs": 0.0809,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "nb_factures_payees_6m",
+      "libelle": "Factures payées via le wallet",
+      "shap_moyen_abs": 0.0792,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "regularite_epargne",
+      "libelle": "Régularité de l'épargne",
+      "shap_moyen_abs": 0.0644,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "revenu_mensuel_wallet",
+      "libelle": "Revenu mensuel via le wallet",
+      "shap_moyen_abs": 0.0528,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "nb_encaissements_mois",
+      "libelle": "Nombre d'encaissements par mois",
+      "shap_moyen_abs": 0.0503,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "recoit_diaspora",
+      "libelle": "Reçoit des transferts de la diaspora",
+      "shap_moyen_abs": 0.0303,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "montant_credit_demande",
+      "libelle": "Montant demandé",
+      "shap_moyen_abs": 0.0299,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "distance_gps_m",
+      "libelle": "Distance photo / adresse",
+      "shap_moyen_abs": 0.0297,
+      "moteur": "ZIYARA (photos)"
+    },
+    {
+      "variable": "nb_contreparties_uniques",
+      "libelle": "Diversité des clients",
+      "shap_moyen_abs": 0.0233,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "micro_assurance_active",
+      "libelle": "Micro-assurance active",
+      "shap_moyen_abs": 0.0232,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "duree_mois",
+      "libelle": "Durée du crédit",
+      "shap_moyen_abs": 0.0191,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "epargne_mensuelle_moy",
+      "libelle": "Épargne mensuelle",
+      "shap_moyen_abs": 0.0098,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "nb_parrainages_actifs",
+      "libelle": "Parrainages actifs",
+      "shap_moyen_abs": 0.006,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "a_objectif_epargne",
+      "libelle": "Objectif d'épargne actif",
+      "shap_moyen_abs": 0.0,
+      "moteur": "SANAD (wallet)"
+    },
+    {
+      "variable": "photo_dupliquee",
+      "libelle": "Photo déjà utilisée ailleurs",
+      "shap_moyen_abs": 0.0,
+      "moteur": "ZIYARA (photos)"
+    },
+    {
+      "variable": "exif_coherent",
+      "libelle": "Date et lieu des photos vérifiables",
+      "shap_moyen_abs": 0.0,
+      "moteur": "ZIYARA (photos)"
+    }
+  ],
+  "variables_exclues": [
+    "genre",
+    "zone",
+    "gouvernorat"
+  ]
+}

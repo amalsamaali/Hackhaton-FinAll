@@ -1,0 +1,130 @@
+{
+  "audit_id": "ZYR-20261205-ECBA8B",
+  "wallet_user_id": "USR-BAYA",
+  "horodatage_utc": "2026-12-05T14:53:01.392341+00:00",
+  "activite_declaree": "broderie_couture",
+  "inventaire": [
+    {
+      "article": "Machine à coudre et broder",
+      "categorie": "equipement",
+      "quantite_estimee": 1,
+      "etat": "bon",
+      "valeur_unitaire_tnd": 900,
+      "valeur_totale_tnd": 900,
+      "confiance": 0.9,
+      "photo_source": "_check_fraude.jpg"
+    },
+    {
+      "article": "Rouleaux de tissu (lin, coton)",
+      "categorie": "matiere_premiere",
+      "quantite_estimee": 12,
+      "etat": "neuf",
+      "valeur_unitaire_tnd": 45,
+      "valeur_totale_tnd": 540,
+      "confiance": 0.75,
+      "photo_source": "_check_fraude.jpg"
+    },
+    {
+      "article": "Bobines de fil à broder",
+      "categorie": "matiere_premiere",
+      "quantite_estimee": 80,
+      "etat": "neuf",
+      "valeur_unitaire_tnd": 2.5,
+      "valeur_totale_tnd": 200,
+      "confiance": 0.7,
+      "photo_source": "_check_fraude.jpg"
+    },
+    {
+      "article": "Sacs brodés finis",
+      "categorie": "produit_fini",
+      "quantite_estimee": 14,
+      "etat": "neuf",
+      "valeur_unitaire_tnd": 55,
+      "valeur_totale_tnd": 770,
+      "confiance": 0.85,
+      "photo_source": "_check_fraude.jpg"
+    }
+  ],
+  "activite_detectee": "broderie et confection de sacs",
+  "valeur_stock_declaree_tnd": 2600,
+  "valeur_stock_observee_tnd": 2410.0,
+  "fourchette_stock_tnd": [
+    1910.0,
+    2910.0
+  ],
+  "confiance_vision": 0.83,
+  "ecart_stock_pct": 7.9,
+  "coherence_activite": {
+    "score": 0.93,
+    "justification": "Machine, tissus, fils et produits finis coherents avec la broderie."
+  },
+  "qualite_photos": {
+    "score": 0.8,
+    "commentaire": "Photos nettes, eclairage correct."
+  },
+  "anti_fraude": {
+    "score_risque_fraude": 0.15,
+    "alertes": [
+      "1/1 photo(s) sans date ni position vérifiable"
+    ],
+    "photos": [
+      {
+        "fichier": "_check_fraude.jpg",
+        "sha256": "f02b59c9c2603c46da7282aaf593fb180a9fa0a211df474fdbf76587d2dd798f",
+        "phash": "8000000000000000",
+        "doublon_de": null,
+        "exif_present": false,
+        "date_prise": null,
+        "gps": null,
+        "distance_adresse_m": null,
+        "fraicheur_ok": null,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": null
+      }
+    ]
+  },
+  "micro_assurance": {
+    "eligible": true,
+    "partenaire": "Assureur partenaire (via API)",
+    "valeur_assuree_tnd": 1928.0,
+    "taux_annuel_indicatif": 0.02,
+    "prime_annuelle_tnd": 38.56,
+    "prime_mensuelle_tnd": 3.21,
+    "prelevement_wallet": {
+      "mode_recommande": "pourcentage_des_encaissements",
+      "option_mensuelle_fixe_tnd": 3.21,
+      "option_pourcentage_encaissements": 0.37,
+      "explication": "Prelevement automatique sur le wallet : la prime suit les rentrees d'argent (adapte aux revenus irreguliers)."
+    },
+    "mention": "Tarif indicatif de demonstration - tarification actuarielle a fournir par l'assureur."
+  },
+  "aide_decision": {
+    "recommandation": "eligible_sans_visite",
+    "raisons": [
+      "Actifs cohérents avec l'activité déclarée, aucun signal de fraude"
+    ],
+    "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"
+  },
+  "features_moteur_scoring": {
+    "nb_photos": 1,
+    "valeur_stock_declaree": 2600,
+    "valeur_stock_observee": 2410.0,
+    "ecart_stock_pct": 7.9,
+    "coherence_activite": 0.93,
+    "photo_dupliquee": 0,
+    "exif_coherent": 0,
+    "distance_gps_m": 0,
+    "score_fraude_photo": 0.15
+  },
+  "defi_photo": null,
+  "piste_audit": {
+    "mode_vision": "demo",
+    "modele_vision": null,
+    "version_prompt": "ziyara-v1.0",
+    "sha256_photos": [
+      "f02b59c9c2603c46da7282aaf593fb180a9fa0a211df474fdbf76587d2dd798f"
+    ],
+    "protection_donnees": "Personnes ignorees par la vision ; consentement requis ; photos limitees a l'espace professionnel."
+  }
+}

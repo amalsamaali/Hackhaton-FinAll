@@ -1,0 +1,50 @@
+[
+  {
+    "phash": "9293f0f02c2a4fcf",
+    "wallet_user_id": "USR-BAYA",
+    "audit_id": "ZYR-20261205-386824",
+    "fichier": "machine.jpg",
+    "lat": 36.89647718162392,
+    "lon": 10.193426742141162
+  },
+  {
+    "phash": "ec91bf9f54484c4a",
+    "wallet_user_id": "USR-BAYA",
+    "audit_id": "ZYR-20261205-386824",
+    "fichier": "tissus.jpg",
+    "lat": 36.89647718162392,
+    "lon": 10.193426742141162
+  },
+  {
+    "phash": "ec91bf9f54484c4a",
+    "wallet_user_id": "USR-BAYA",
+    "audit_id": "ZYR-20261205-386824",
+    "fichier": "produits.jpg",
+    "lat": 36.89647718162392,
+    "lon": 10.193426742141162
+  },
+  {
+    "phash": "9293f0f02c2a4fcf",
+    "wallet_user_id": "USR-BAYA",
+    "audit_id": "ZYR-20261205-6EED15",
+    "fichier": "machine.jpg",
+    "lat": 36.89647718162392,
+    "lon": 10.193426742141162
+  },
+  {
+    "phash": "ec91bf9f54484c4a",
+    "wallet_user_id": "USR-BAYA",
+    "audit_id": "ZYR-20261205-6EED15",
+    "fichier": "tissus.jpg",
+    "lat": 36.89647718162392,
+    "lon": 10.193426742141162
+  },
+  {
+    "phash": "ec91bf9f54484c4a",
+    "wallet_user_id": "USR-BAYA",
+    "audit_id": "ZYR-20261205-6EED15",
+    "fichier": "produits.jpg",
+    "lat": 36.89647718162392,
+    "lon": 10.193426742141162
+  }
+]

@@ -1,0 +1,120 @@
+{
+  "audit_id": "ZYR-20261205-54A769",
+  "wallet_user_id": "USR-BAYA",
+  "horodatage_utc": "2026-12-05T16:19:29.246148+00:00",
+  "activite_declaree": "broderie_couture",
+  "inventaire": [],
+  "activite_detectee": "aucune",
+  "valeur_stock_declaree_tnd": 0.0,
+  "valeur_stock_observee_tnd": 0.0,
+  "fourchette_stock_tnd": [
+    0.0,
+    0.0
+  ],
+  "confiance_vision": 0.0,
+  "ecart_stock_pct": null,
+  "comptage_produits": {
+    "declares": 0,
+    "vus": 0,
+    "prix_unitaire_tnd": 55.0,
+    "ok": true
+  },
+  "photos_vision": [
+    {
+      "photo": "photo_1.jpg",
+      "contenu": "Capture d'écran d'un document texte expliquant le projet ZIYARA et ses fonctionnalités.",
+      "pertinente": false
+    }
+  ],
+  "photos_hors_sujet": [
+    "photo_1.jpg"
+  ],
+  "coherence_activite": {
+    "score": 0.0,
+    "justification": "La photo ne montre aucun atelier, équipement ou matériel lié à la broderie/couture, mais uniquement une capture d'écran de texte d'une présentation ou documentation."
+  },
+  "qualite_photos": {
+    "score": 0.0,
+    "commentaire": "Photo non pertinente (capture d'écran de texte)."
+  },
+  "anti_fraude": {
+    "score_risque_fraude": 0.1,
+    "alertes": [
+      "Photo(s) sans rapport avec l'atelier : photo_1.jpg",
+      "Défi photo non réussi : le code 272 n'apparaît sur aucune photo",
+      "Vision : La photo est une capture d'écran de texte/document et ne montre aucun actif réel ni espace de travail."
+    ],
+    "photos": [
+      {
+        "fichier": "photo_1.jpg",
+        "sha256": "0e366c4b0997d6732f482fb0bc6bd57f4b105324e22aafe4f3f071012e3e27a5",
+        "phash": "d49f36c53ad46690",
+        "doublon_de": null,
+        "exif_present": true,
+        "date_prise": "2026-12-05T17:19:23.488000",
+        "gps": null,
+        "distance_adresse_m": null,
+        "fraicheur_ok": true,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": "appareil"
+      }
+    ]
+  },
+  "micro_assurance": {
+    "eligible": true,
+    "partenaire": "Assureur partenaire (via API)",
+    "valeur_assuree_tnd": 0.0,
+    "taux_annuel_indicatif": 0.02,
+    "prime_annuelle_tnd": 0.0,
+    "prime_mensuelle_tnd": 0.0,
+    "prelevement_wallet": {
+      "mode_recommande": "pourcentage_des_encaissements",
+      "option_mensuelle_fixe_tnd": 0.0,
+      "option_pourcentage_encaissements": 0.0,
+      "explication": "Prelevement automatique sur le wallet : la prime suit les rentrees d'argent (adapte aux revenus irreguliers)."
+    },
+    "mention": "Tarif indicatif de demonstration - tarification actuarielle a fournir par l'assureur."
+  },
+  "aide_decision": {
+    "recommandation": "visite_terrain_requise",
+    "raisons": [
+      "Photo(s) sans rapport avec l'atelier : photo_1.jpg",
+      "Défi photo non réussi : le code 272 n'apparaît sur aucune photo",
+      "Cohérence de l'activité faible (0.00)",
+      "Signaux suspects détectés par la vision : La photo est une capture d'écran de texte/document et ne montre aucun actif réel ni espace de travail."
+    ],
+    "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"
+  },
+  "features_moteur_scoring": {
+    "nb_photos": 1,
+    "valeur_stock_declaree": 0.0,
+    "valeur_stock_observee": 0.0,
+    "ecart_stock_pct": null,
+    "coherence_activite": 0.0,
+    "photo_dupliquee": 0,
+    "exif_coherent": 1,
+    "distance_gps_m": 0,
+    "score_fraude_photo": 0.1
+  },
+  "defi_photo": {
+    "code": "272",
+    "codes_lus": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "reussi": false
+  },
+  "piste_audit": {
+    "mode_vision": "reelle",
+    "modele_vision": "Gemini",
+    "version_prompt": "ziyara-v1.0",
+    "sha256_photos": [
+      "0e366c4b0997d6732f482fb0bc6bd57f4b105324e22aafe4f3f071012e3e27a5"
+    ],
+    "protection_donnees": "Personnes ignorees par la vision ; consentement requis ; photos limitees a l'espace professionnel."
+  }
+}

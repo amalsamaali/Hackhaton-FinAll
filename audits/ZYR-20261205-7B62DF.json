@@ -1,0 +1,145 @@
+{
+  "audit_id": "ZYR-20261205-7B62DF",
+  "wallet_user_id": "USR-BAYA",
+  "horodatage_utc": "2026-12-05T17:32:21.319619+00:00",
+  "activite_declaree": "broderie_couture",
+  "inventaire": [],
+  "activite_detectee": null,
+  "valeur_stock_declaree_tnd": 495.0,
+  "valeur_stock_observee_tnd": 0.0,
+  "fourchette_stock_tnd": [
+    0.0,
+    0.0
+  ],
+  "confiance_vision": 0.0,
+  "ecart_stock_pct": null,
+  "comptage_produits": {
+    "declares": 9,
+    "vus": 0,
+    "prix_unitaire_tnd": 55.0,
+    "ok": false
+  },
+  "photos_vision": [],
+  "photos_hors_sujet": [],
+  "detection_ia_generee": null,
+  "coherence_activite": {
+    "score": 0,
+    "justification": "Analyse IA indisponible"
+  },
+  "qualite_photos": {
+    "score": 0,
+    "commentaire": ""
+  },
+  "anti_fraude": {
+    "score_risque_fraude": 0.0,
+    "alertes": [
+      "Analyse IA des photos indisponible : vérification par le conseiller",
+      "Défi photo non réussi : le code 952 n'apparaît sur aucune photo"
+    ],
+    "photos": [
+      {
+        "fichier": "machine.jpg",
+        "sha256": "3c73858d9ccc3a9fbc20a87249630e5a2de8b4b3a49864cfc5f24d3c58cda060",
+        "phash": "fed4a5e2c80d3343",
+        "doublon_de": null,
+        "exif_present": true,
+        "date_prise": "2026-12-05T18:31:51.838000",
+        "gps": {
+          "lat": 36.89645758811992,
+          "lon": 10.193223621587137
+        },
+        "distance_adresse_m": 8,
+        "fraicheur_ok": true,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": "appareil"
+      },
+      {
+        "fichier": "tissus.jpg",
+        "sha256": "a83d23c0798df2e6233d21f898a11235c8ed44bc7588c01abacfbfac6d945469",
+        "phash": "8a32c57f700e7c78",
+        "doublon_de": null,
+        "exif_present": true,
+        "date_prise": "2026-12-05T18:31:51.838000",
+        "gps": {
+          "lat": 36.89645758811992,
+          "lon": 10.193223621587137
+        },
+        "distance_adresse_m": 8,
+        "fraicheur_ok": true,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": "appareil"
+      },
+      {
+        "fichier": "produits.jpg",
+        "sha256": "c82d32302205c91e34b422592fa7d3f3b9fd1c61cf3d9c0455614b7859b3bc3e",
+        "phash": "ec91bf9f54484c4a",
+        "doublon_de": null,
+        "exif_present": true,
+        "date_prise": "2026-12-05T18:31:51.838000",
+        "gps": {
+          "lat": 36.89645758811992,
+          "lon": 10.193223621587137
+        },
+        "distance_adresse_m": 8,
+        "fraicheur_ok": true,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": "appareil"
+      }
+    ]
+  },
+  "micro_assurance": {
+    "eligible": true,
+    "partenaire": "Assureur partenaire (via API)",
+    "valeur_assuree_tnd": 0.0,
+    "taux_annuel_indicatif": 0.02,
+    "prime_annuelle_tnd": 0.0,
+    "prime_mensuelle_tnd": 0.0,
+    "prelevement_wallet": {
+      "mode_recommande": "pourcentage_des_encaissements",
+      "option_mensuelle_fixe_tnd": 0.0,
+      "option_pourcentage_encaissements": 0.0,
+      "explication": "Prelevement automatique sur le wallet : la prime suit les rentrees d'argent (adapte aux revenus irreguliers)."
+    },
+    "mention": "Tarif indicatif de demonstration - tarification actuarielle a fournir par l'assureur."
+  },
+  "aide_decision": {
+    "recommandation": "visite_terrain_requise",
+    "raisons": [
+      "Analyse IA des photos indisponible : vérification par le conseiller",
+      "Défi photo non réussi : le code 952 n'apparaît sur aucune photo",
+      "Cohérence de l'activité faible (0.00)"
+    ],
+    "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"
+  },
+  "features_moteur_scoring": {
+    "nb_photos": 3,
+    "valeur_stock_declaree": 495.0,
+    "valeur_stock_observee": 0.0,
+    "ecart_stock_pct": null,
+    "coherence_activite": 0.0,
+    "photo_dupliquee": 0,
+    "exif_coherent": 1,
+    "distance_gps_m": 8,
+    "score_fraude_photo": 0.0
+  },
+  "defi_photo": {
+    "code": "952",
+    "codes_lus": [],
+    "reussi": false
+  },
+  "piste_audit": {
+    "mode_vision": "indisponible",
+    "erreur_vision": "ClientError : 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on",
+    "modele_vision": null,
+    "version_prompt": "ziyara-v1.0",
+    "sha256_photos": [
+      "3c73858d9ccc3a9fbc20a87249630e5a2de8b4b3a49864cfc5f24d3c58cda060",
+      "a83d23c0798df2e6233d21f898a11235c8ed44bc7588c01abacfbfac6d945469",
+      "c82d32302205c91e34b422592fa7d3f3b9fd1c61cf3d9c0455614b7859b3bc3e"
+    ],
+    "protection_donnees": "Personnes ignorees par la vision ; consentement requis ; photos limitees a l'espace professionnel."
+  }
+}

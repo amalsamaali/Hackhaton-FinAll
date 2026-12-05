@@ -1,0 +1,198 @@
+{
+  "audit_id": "ZYR-20261205-4740D2",
+  "wallet_user_id": "USR-00042",
+  "horodatage_utc": "2026-12-05T16:24:13.017589+00:00",
+  "activite_declaree": "broderie_couture",
+  "inventaire": [
+    {
+      "article": "Machine à coudre et broder",
+      "categorie": "equipement",
+      "quantite_estimee": 1,
+      "etat": "bon",
+      "valeur_unitaire_tnd": 900,
+      "valeur_totale_tnd": 900,
+      "confiance": 0.9,
+      "photo_source": "atelier_machine.jpg"
+    },
+    {
+      "article": "Rouleaux de tissu (lin, coton)",
+      "categorie": "matiere_premiere",
+      "quantite_estimee": 12,
+      "etat": "neuf",
+      "valeur_unitaire_tnd": 45,
+      "valeur_totale_tnd": 540,
+      "confiance": 0.75,
+      "photo_source": "stock_tissus.jpg"
+    },
+    {
+      "article": "Bobines de fil à broder",
+      "categorie": "matiere_premiere",
+      "quantite_estimee": 80,
+      "etat": "neuf",
+      "valeur_unitaire_tnd": 2.5,
+      "valeur_totale_tnd": 200,
+      "confiance": 0.7,
+      "photo_source": "stock_tissus.jpg"
+    },
+    {
+      "article": "Sacs brodés finis",
+      "categorie": "produit_fini",
+      "quantite_estimee": 14,
+      "etat": "neuf",
+      "valeur_unitaire_tnd": 55,
+      "valeur_totale_tnd": 770,
+      "confiance": 0.85,
+      "photo_source": "sacs_finis.jpg"
+    }
+  ],
+  "activite_detectee": "broderie et confection de sacs",
+  "valeur_stock_declaree_tnd": 6000,
+  "valeur_stock_observee_tnd": 2410.0,
+  "fourchette_stock_tnd": [
+    1910.0,
+    2910.0
+  ],
+  "confiance_vision": 0.83,
+  "ecart_stock_pct": 149.0,
+  "comptage_produits": null,
+  "photos_vision": [
+    {
+      "photo": "atelier_machine.jpg",
+      "contenu": "atelier de broderie",
+      "pertinente": true
+    },
+    {
+      "photo": "stock_tissus.jpg",
+      "contenu": "atelier de broderie",
+      "pertinente": true
+    },
+    {
+      "photo": "sacs_finis.jpg",
+      "contenu": "atelier de broderie",
+      "pertinente": true
+    }
+  ],
+  "photos_hors_sujet": [],
+  "coherence_activite": {
+    "score": 0.93,
+    "justification": "Machine, tissus, fils et produits finis coherents avec la broderie."
+  },
+  "qualite_photos": {
+    "score": 0.8,
+    "commentaire": "Photos nettes, eclairage correct."
+  },
+  "anti_fraude": {
+    "score_risque_fraude": 0.7,
+    "alertes": [
+      "atelier_machine.jpg : photo déjà utilisée par USR-BAYA",
+      "atelier_machine.jpg : prise à 263 km de l'adresse déclarée",
+      "stock_tissus.jpg : photo déjà utilisée par USR-BAYA",
+      "stock_tissus.jpg : prise à 263 km de l'adresse déclarée",
+      "sacs_finis.jpg : photo déjà utilisée par USR-BAYA",
+      "sacs_finis.jpg : prise à 263 km de l'adresse déclarée",
+      "Stock déclaré (6000 DT) incohérent avec les rentrées du wallet (328 DT/mois)",
+      "Lieu déjà photographié par un autre demandeur (boutique possiblement empruntée)"
+    ],
+    "photos": [
+      {
+        "fichier": "atelier_machine.jpg",
+        "sha256": "f46f2f57f092501bc181251915a8fcf2548c63d10ef7e668cfa48027b21b8f3c",
+        "phash": "8bf8dd8bc8c5c03c",
+        "doublon_de": "USR-BAYA",
+        "exif_present": true,
+        "date_prise": "2026-12-05T17:24:12",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": 262708,
+        "fraicheur_ok": true,
+        "meme_lieu_que": "USR-BAYA",
+        "heure_inhabituelle": false,
+        "source_position": "exif"
+      },
+      {
+        "fichier": "stock_tissus.jpg",
+        "sha256": "ef59ebe58ca1697b7fdcd04000903f0da9b817c493dc25a67e33b02fbe43f491",
+        "phash": "ebe1958bc3c5c185",
+        "doublon_de": "USR-BAYA",
+        "exif_present": true,
+        "date_prise": "2026-12-05T17:24:12",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": 262708,
+        "fraicheur_ok": true,
+        "meme_lieu_que": "USR-BAYA",
+        "heure_inhabituelle": false,
+        "source_position": "exif"
+      },
+      {
+        "fichier": "sacs_finis.jpg",
+        "sha256": "da7cae5af3403cc96e71077d422933ce7c6c2968a0e91d44ae971e7bff39783e",
+        "phash": "abe1909ac1e5d725",
+        "doublon_de": "USR-BAYA",
+        "exif_present": true,
+        "date_prise": "2026-12-05T17:24:12",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": 262708,
+        "fraicheur_ok": true,
+        "meme_lieu_que": "USR-BAYA",
+        "heure_inhabituelle": false,
+        "source_position": "exif"
+      }
+    ]
+  },
+  "micro_assurance": {
+    "eligible": false,
+    "partenaire": "Assureur partenaire (via API)",
+    "valeur_assuree_tnd": 1928.0,
+    "taux_annuel_indicatif": 0.02,
+    "prime_annuelle_tnd": 65.55,
+    "prime_mensuelle_tnd": 5.46,
+    "prelevement_wallet": {
+      "mode_recommande": "pourcentage_des_encaissements",
+      "option_mensuelle_fixe_tnd": 5.46,
+      "option_pourcentage_encaissements": 1.66,
+      "explication": "Prelevement automatique sur le wallet : la prime suit les rentrees d'argent (adapte aux revenus irreguliers)."
+    },
+    "mention": "Tarif indicatif de demonstration - tarification actuarielle a fournir par l'assureur."
+  },
+  "aide_decision": {
+    "recommandation": "visite_terrain_requise",
+    "raisons": [
+      "Stock déclaré (6000 DT) incohérent avec les rentrées du wallet (328 DT/mois)",
+      "Lieu déjà photographié par un autre demandeur (boutique possiblement empruntée)",
+      "Risque de fraude photo élevé (0.70)",
+      "Stock déclaré supérieur de 149 % au stock vu sur les photos"
+    ],
+    "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"
+  },
+  "features_moteur_scoring": {
+    "nb_photos": 3,
+    "valeur_stock_declaree": 6000,
+    "valeur_stock_observee": 2410.0,
+    "ecart_stock_pct": 149.0,
+    "coherence_activite": 0.93,
+    "photo_dupliquee": 1,
+    "exif_coherent": 1,
+    "distance_gps_m": 262708,
+    "score_fraude_photo": 0.7
+  },
+  "defi_photo": null,
+  "piste_audit": {
+    "mode_vision": "demo",
+    "modele_vision": null,
+    "version_prompt": "ziyara-v1.0",
+    "sha256_photos": [
+      "f46f2f57f092501bc181251915a8fcf2548c63d10ef7e668cfa48027b21b8f3c",
+      "ef59ebe58ca1697b7fdcd04000903f0da9b817c493dc25a67e33b02fbe43f491",
+      "da7cae5af3403cc96e71077d422933ce7c6c2968a0e91d44ae971e7bff39783e"
+    ],
+    "protection_donnees": "Personnes ignorees par la vision ; consentement requis ; photos limitees a l'espace professionnel."
+  }
+}

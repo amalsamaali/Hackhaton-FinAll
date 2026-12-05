@@ -1,0 +1,48 @@
+{
+  "genre": {
+    "groupes": {
+      "F": {
+        "effectif": 338,
+        "taux_defaut_reel": 0.1154,
+        "taux_defaut_predit_moyen": 0.0986,
+        "auc": 0.6964,
+        "taux_approbation": 0.7485,
+        "taux_approbation_bons_payeurs": 0.7826
+      },
+      "H": {
+        "effectif": 162,
+        "taux_defaut_reel": 0.1296,
+        "taux_defaut_predit_moyen": 0.0972,
+        "auc": 0.7889,
+        "taux_approbation": 0.7531,
+        "taux_approbation_bons_payeurs": 0.8085
+      }
+    },
+    "ratio_impact_disparate": 0.994,
+    "ecart_egalite_chances": 0.0259,
+    "conforme_regle_4_5": true
+  },
+  "zone": {
+    "groupes": {
+      "rural": {
+        "effectif": 177,
+        "taux_defaut_reel": 0.1525,
+        "taux_defaut_predit_moyen": 0.1059,
+        "auc": 0.7447,
+        "taux_approbation": 0.7288,
+        "taux_approbation_bons_payeurs": 0.7867
+      },
+      "urbain": {
+        "effectif": 323,
+        "taux_defaut_reel": 0.1022,
+        "taux_defaut_predit_moyen": 0.0939,
+        "auc": 0.7163,
+        "taux_approbation": 0.7616,
+        "taux_approbation_bons_payeurs": 0.7931
+      }
+    },
+    "ratio_impact_disparate": 0.957,
+    "ecart_egalite_chances": 0.0064,
+    "conforme_regle_4_5": true
+  }
+}

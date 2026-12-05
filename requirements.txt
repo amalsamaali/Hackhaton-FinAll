@@ -1,0 +1,17 @@
+streamlit
+pandas
+numpy
+scikit-learn
+lightgbm
+altair
+pillow
+imagehash
+fastapi
+uvicorn
+python-multipart
+anthropic
+edge-tts
+gTTS
+SpeechRecognition
+
+google-genai

@@ -1,0 +1,3334 @@
+{
+ "comptes": {
+  "USR-BAYA": {
+   "nom": "Khalti Baya",
+   "solde": 1812.5,
+   "operations": [
+    {
+     "date": "À l'instant",
+     "libelle": "Financement ZIYARA reçu",
+     "montant": 500.0
+    },
+    {
+     "date": "À l'instant",
+     "libelle": "Financement ZIYARA reçu",
+     "montant": 500.0
+    },
+    {
+     "date": "À l'instant",
+     "libelle": "Financement ZIYARA reçu",
+     "montant": 500.0
+    },
+    {
+     "date": "Aujourd'hui",
+     "libelle": "Paiement reçu · Salma (2 sacs)",
+     "montant": 90.0
+    },
+    {
+     "date": "Hier",
+     "libelle": "Facture STEG",
+     "montant": -38.4
+    },
+    {
+     "date": "Hier",
+     "libelle": "Paiement reçu · Boutique Dar Sonia",
+     "montant": 135.0
+    },
+    {
+     "date": "Lun.",
+     "libelle": "Épargne · objectif « tissus »",
+     "montant": -15.0
+    },
+    {
+     "date": "Lun.",
+     "libelle": "Paiement reçu · Amel",
+     "montant": 45.0
+    },
+    {
+     "date": "Sam.",
+     "libelle": "Recharge téléphone",
+     "montant": -5.0
+    }
+   ],
+   "adresse": {
+    "lat": 36.896465603842486,
+    "lon": 10.193311006201442,
+    "enregistree": "05/12/2026 18:29"
+   },
+   "defi": "184"
+  }
+ },
+ "dossiers": {
+  "ZYR-20261205-7B62DF": {
+   "audit_id": "ZYR-20261205-7B62DF",
+   "uid": "USR-BAYA",
+   "nom": "Khalti Baya · broderie · Béja",
+   "recu": "18:32",
+   "audit": {
+    "audit_id": "ZYR-20261205-7B62DF",
+    "wallet_user_id": "USR-BAYA",
+    "horodatage_utc": "2026-12-05T17:32:21.319619+00:00",
+    "activite_declaree": "broderie_couture",
+    "inventaire": [],
+    "activite_detectee": null,
+    "valeur_stock_declaree_tnd": 495.0,
+    "valeur_stock_observee_tnd": 0.0,
+    "fourchette_stock_tnd": [
+     0.0,
+     0.0
+    ],
+    "confiance_vision": 0.0,
+    "ecart_stock_pct": null,
+    "comptage_produits": {
+     "declares": 9,
+     "vus": 0,
+     "prix_unitaire_tnd": 55.0,
+     "ok": false
+    },
+    "photos_vision": [],
+    "photos_hors_sujet": [],
+    "detection_ia_generee": null,
+    "coherence_activite": {
+     "score": 0,
+     "justification": "Analyse IA indisponible"
+    },
+    "qualite_photos": {
+     "score": 0,
+     "commentaire": ""
+    },
+    "anti_fraude": {
+     "score_risque_fraude": 0.0,
+     "alertes": [
+      "Analyse IA des photos indisponible : vérification par le conseiller",
+      "Défi photo non réussi : le code 952 n'apparaît sur aucune photo"
+     ],
+     "photos": [
+      {
+       "fichier": "machine.jpg",
+       "sha256": "3c73858d9ccc3a9fbc20a87249630e5a2de8b4b3a49864cfc5f24d3c58cda060",
+       "phash": "fed4a5e2c80d3343",
+       "doublon_de": null,
+       "exif_present": true,
+       "date_prise": "2026-12-05T18:31:51.838000",
+       "gps": {
+        "lat": 36.89645758811992,
+        "lon": 10.193223621587137
+       },
+       "distance_adresse_m": 8,
+       "fraicheur_ok": true,
+       "meme_lieu_que": null,
+       "heure_inhabituelle": false,
+       "source_position": "appareil"
+      },
+      {
+       "fichier": "tissus.jpg",
+       "sha256": "a83d23c0798df2e6233d21f898a11235c8ed44bc7588c01abacfbfac6d945469",
+       "phash": "8a32c57f700e7c78",
+       "doublon_de": null,
+       "exif_present": true,
+       "date_prise": "2026-12-05T18:31:51.838000",
+       "gps": {
+        "lat": 36.89645758811992,
+        "lon": 10.193223621587137
+       },
+       "distance_adresse_m": 8,
+       "fraicheur_ok": true,
+       "meme_lieu_que": null,
+       "heure_inhabituelle": false,
+       "source_position": "appareil"
+      },
+      {
+       "fichier": "produits.jpg",
+       "sha256": "c82d32302205c91e34b422592fa7d3f3b9fd1c61cf3d9c0455614b7859b3bc3e",
+       "phash": "ec91bf9f54484c4a",
+       "doublon_de": null,
+       "exif_present": true,
+       "date_prise": "2026-12-05T18:31:51.838000",
+       "gps": {
+        "lat": 36.89645758811992,
+        "lon": 10.193223621587137
+       },
+       "distance_adresse_m": 8,
+       "fraicheur_ok": true,
+       "meme_lieu_que": null,
+       "heure_inhabituelle": false,
+       "source_position": "appareil"
+      }
+     ]
+    },
+    "micro_assurance": {
+     "eligible": true,
+     "partenaire": "Assureur partenaire (via API)",
+     "valeur_assuree_tnd": 0.0,
+     "taux_annuel_indicatif": 0.02,
+     "prime_annuelle_tnd": 0.0,
+     "prime_mensuelle_tnd": 0.0,
+     "prelevement_wallet": {
+      "mode_recommande": "pourcentage_des_encaissements",
+      "option_mensuelle_fixe_tnd": 0.0,
+      "option_pourcentage_encaissements": 0.0,
+      "explication": "Prelevement automatique sur le wallet : la prime suit les rentrees d'argent (adapte aux revenus irreguliers)."
+     },
+     "mention": "Tarif indicatif de demonstration - tarification actuarielle a fournir par l'assureur."
+    },
+    "aide_decision": {
+     "recommandation": "visite_terrain_requise",
+     "raisons": [
+      "Analyse IA des photos indisponible : vérification par le conseiller",
+      "Défi photo non réussi : le code 952 n'apparaît sur aucune photo",
+      "Cohérence de l'activité faible (0.00)"
+     ],
+     "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"
+    },
+    "features_moteur_scoring": {
+     "nb_photos": 3,
+     "valeur_stock_declaree": 495.0,
+     "valeur_stock_observee": 0.0,
+     "ecart_stock_pct": null,
+     "coherence_activite": 0.0,
+     "photo_dupliquee": 0,
+     "exif_coherent": 1,
+     "distance_gps_m": 8,
+     "score_fraude_photo": 0.0
+    },
+    "defi_photo": {
+     "code": "952",
+     "codes_lus": [],
+     "reussi": false
+    },
+    "piste_audit": {
+     "mode_vision": "indisponible",
+     "erreur_vision": "ClientError : 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on",
+     "modele_vision": null,
+     "version_prompt": "ziyara-v1.0",
+     "sha256_photos": [
+      "3c73858d9ccc3a9fbc20a87249630e5a2de8b4b3a49864cfc5f24d3c58cda060",
+      "a83d23c0798df2e6233d21f898a11235c8ed44bc7588c01abacfbfac6d945469",
+      "c82d32302205c91e34b422592fa7d3f3b9fd1c61cf3d9c0455614b7859b3bc3e"
+     ],
+     "protection_donnees": "Personnes ignorees par la vision ; consentement requis ; photos limitees a l'espace professionnel."
+    }
+   },
+   "paths": [
+    "data/uploads/f0d6aa9c/machine.jpg",
+    "data/uploads/f0d6aa9c/tissus.jpg",
+    "data/uploads/f0d6aa9c/produits.jpg"
+   ],
+   "row": {
+    "wallet_user_id": "USR-BAYA",
+    "genre": "F",
+    "age": 62,
+    "zone": "rural",
+    "gouvernorat": "Beja",
+    "secteur": "broderie_couture",
+    "anciennete_wallet_mois": 5,
+    "nb_encaissements_mois": 18,
+    "montant_moyen_encaissement": 48.0,
+    "revenu_mensuel_wallet": 864.0,
+    "cv_encaissements": 0.78,
+    "ratio_retrait_cash": 0.72,
+    "nb_factures_payees_6m": 6,
+    "taux_factures_a_temps": 0.9,
+    "a_objectif_epargne": 1,
+    "epargne_mensuelle_moy": 15.0,
+    "regularite_epargne": 0.6,
+    "nb_contreparties_uniques": 22,
+    "recoit_diaspora": 0,
+    "nb_parrainages_actifs": 2,
+    "micro_assurance_active": 0,
+    "indice_eveil_financier": 39.4,
+    "montant_credit_demande": 1500,
+    "duree_mois": 12,
+    "nb_photos": 6,
+    "valeur_stock_declaree": 2600.0,
+    "valeur_stock_observee": 2450.0,
+    "ecart_stock_pct": 6.1,
+    "coherence_activite": 0.93,
+    "photo_dupliquee": 0,
+    "exif_coherent": 1,
+    "distance_gps_m": 35.0,
+    "score_fraude_photo": 0.02,
+    "defaut": 0
+   },
+   "avant": {
+    "proba_defaut": 0.0788,
+    "score_sanad": 569,
+    "palier": "Nano",
+    "plafond_tnd": 500,
+    "pd_max": 0.121,
+    "explications": {
+     "forces": [
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5711
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.24
+      },
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1907
+      }
+     ],
+     "freins": [
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.8848
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.5,
+       "impact": 0.3652
+      },
+      {
+       "variable": "score_fraude_photo",
+       "libelle": "Risque de fraude photo",
+       "valeur": 0.2,
+       "impact": 0.2559
+      }
+     ],
+     "toutes": [
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1907
+      },
+      {
+       "variable": "nb_encaissements_mois",
+       "libelle": "Nombre d'encaissements par mois",
+       "valeur": 18,
+       "impact": -0.0935
+      },
+      {
+       "variable": "montant_moyen_encaissement",
+       "libelle": "Montant moyen encaissé",
+       "valeur": 48.0,
+       "impact": -0.0561
+      },
+      {
+       "variable": "revenu_mensuel_wallet",
+       "libelle": "Revenu mensuel via le wallet",
+       "valeur": 864.0,
+       "impact": -0.0404
+      },
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.8848
+      },
+      {
+       "variable": "ratio_retrait_cash",
+       "libelle": "Part retirée en espèces",
+       "valeur": 0.72,
+       "impact": -0.0529
+      },
+      {
+       "variable": "nb_factures_payees_6m",
+       "libelle": "Factures payées via le wallet",
+       "valeur": 6,
+       "impact": 0.0556
+      },
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5711
+      },
+      {
+       "variable": "a_objectif_epargne",
+       "libelle": "Objectif d'épargne actif",
+       "valeur": 1,
+       "impact": 0.0
+      },
+      {
+       "variable": "epargne_mensuelle_moy",
+       "libelle": "Épargne mensuelle",
+       "valeur": 15.0,
+       "impact": -0.0023
+      },
+      {
+       "variable": "regularite_epargne",
+       "libelle": "Régularité de l'épargne",
+       "valeur": 0.6,
+       "impact": -0.0785
+      },
+      {
+       "variable": "nb_contreparties_uniques",
+       "libelle": "Diversité des clients",
+       "valeur": 22,
+       "impact": -0.0214
+      },
+      {
+       "variable": "recoit_diaspora",
+       "libelle": "Reçoit des transferts de la diaspora",
+       "valeur": 0,
+       "impact": -0.0247
+      },
+      {
+       "variable": "nb_parrainages_actifs",
+       "libelle": "Parrainages actifs",
+       "valeur": 2,
+       "impact": -0.0077
+      },
+      {
+       "variable": "micro_assurance_active",
+       "libelle": "Micro-assurance active",
+       "valeur": 0,
+       "impact": 0.0144
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.24
+      },
+      {
+       "variable": "montant_credit_demande",
+       "libelle": "Montant demandé",
+       "valeur": 1500,
+       "impact": -0.0098
+      },
+      {
+       "variable": "duree_mois",
+       "libelle": "Durée du crédit",
+       "valeur": 12,
+       "impact": -0.0007
+      },
+      {
+       "variable": "valeur_stock_observee",
+       "libelle": "Stock vu sur les photos",
+       "valeur": 0.0,
+       "impact": 0.2041
+      },
+      {
+       "variable": "ecart_stock_pct",
+       "libelle": "Écart stock déclaré / observé",
+       "valeur": 0.0,
+       "impact": -0.0637
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.5,
+       "impact": 0.3652
+      },
+      {
+       "variable": "photo_dupliquee",
+       "libelle": "Photo déjà utilisée ailleurs",
+       "valeur": 0,
+       "impact": 0.0
+      },
+      {
+       "variable": "exif_coherent",
+       "libelle": "Date et lieu des photos vérifiables",
+       "valeur": 0,
+       "impact": 0.0
+      },
+      {
+       "variable": "distance_gps_m",
+       "libelle": "Distance photo / adresse",
+       "valeur": 0.0,
+       "impact": -0.0419
+      },
+      {
+       "variable": "score_fraude_photo",
+       "libelle": "Risque de fraude photo",
+       "valeur": 0.2,
+       "impact": 0.2559
+      }
+     ],
+     "base": -2.7428582352687427
+    },
+    "contrefactuels": {
+     "score_actuel": 569,
+     "palier_actuel": "Nano",
+     "palier_cible": "Micro",
+     "plafond_cible_tnd": 1500,
+     "plan": [
+      {
+       "action": "Activer l'assurance de ton stock (quelques DT par mois)",
+       "score_apres": 577,
+       "palier_apres": "Nano"
+      },
+      {
+       "action": "Payer tes fournisseurs depuis ton wallet au lieu de retirer en espèces",
+       "score_apres": 584,
+       "palier_apres": "Nano"
+      },
+      {
+       "action": "Payer toutes tes factures (STEG, SONEDE, téléphone) à temps via le wallet",
+       "score_apres": 587,
+       "palier_apres": "Nano"
+      }
+     ],
+     "objectif_atteint": false
+    }
+   },
+   "apres": {
+    "proba_defaut": 0.0607,
+    "score_sanad": 585,
+    "palier": "Nano",
+    "plafond_tnd": 500,
+    "pd_max": 0.121,
+    "explications": {
+     "forces": [
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5882
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.2604
+      },
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1986
+      }
+     ],
+     "freins": [
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.9113
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.0,
+       "impact": 0.4715
+      },
+      {
+       "variable": "valeur_stock_observee",
+       "libelle": "Stock vu sur les photos",
+       "valeur": 0.0,
+       "impact": 0.2034
+      }
+     ],
+     "toutes": [
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1986
+      },
+      {
+       "variable": "nb_encaissements_mois",
+       "libelle": "Nombre d'encaissements par mois",
+       "valeur": 18,
+       "impact": -0.0942
+      },
+      {
+       "variable": "montant_moyen_encaissement",
+       "libelle": "Montant moyen encaissé",
+       "valeur": 48.0,
+       "impact": -0.0517
+      },
+      {
+       "variable": "revenu_mensuel_wallet",
+       "libelle": "Revenu mensuel via le wallet",
+       "valeur": 864.0,
+       "impact": -0.0473
+      },
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.9113
+      },
+      {
+       "variable": "ratio_retrait_cash",
+       "libelle": "Part retirée en espèces",
+       "valeur": 0.72,
+       "impact": -0.06
+      },
+      {
+       "variable": "nb_factures_payees_6m",
+       "libelle": "Factures payées via le wallet",
+       "valeur": 6,
+       "impact": 0.0501
+      },
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5882
+      },
+      {
+       "variable": "a_objectif_epargne",
+       "libelle": "Objectif d'épargne actif",
+       "valeur": 1,
+       "impact": 0.0
+      },
+      {
+       "variable": "epargne_mensuelle_moy",
+       "libelle": "Épargne mensuelle",
+       "valeur": 15.0,
+       "impact": -0.0027
+      },
+      {
+       "variable": "regularite_epargne",
+       "libelle": "Régularité de l'épargne",
+       "valeur": 0.6,
+       "impact": -0.0911
+      },
+      {
+       "variable": "nb_contreparties_uniques",
+       "libelle": "Diversité des clients",
+       "valeur": 22,
+       "impact": -0.0232
+      },
+      {
+       "variable": "recoit_diaspora",
+       "libelle": "Reçoit des transferts de la diaspora",
+       "valeur": 0,
+       "impact": -0.0259
+      },
+      {
+       "variable": "nb_parrainages_actifs",
+       "libelle": "Parrainages actifs",
+       "valeur": 2,
+       "impact": -0.0077
+      },
+      {
+       "variable": "micro_assurance_active",
+       "libelle": "Micro-assurance active",
+       "valeur": 0,
+       "impact": 0.0144
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.2604
+      },
+      {
+       "variable": "montant_credit_demande",
+       "libelle": "Montant demandé",
+       "valeur": 1500,
+       "impact": -0.0077
+      },
+      {
+       "variable": "duree_mois",
+       "libelle": "Durée du crédit",
+       "valeur": 12,
+       "impact": -0.0006
+      },
+      {
+       "variable": "valeur_stock_observee",
+       "libelle": "Stock vu sur les photos",
+       "valeur": 0.0,
+       "impact": 0.2034
+      },
+      {
+       "variable": "ecart_stock_pct",
+       "libelle": "Écart stock déclaré / observé",
+       "valeur": 6.1,
+       "impact": -0.051
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.0,
+       "impact": 0.4715
+      },
+      {
+       "variable": "photo_dupliquee",
+       "libelle": "Photo déjà utilisée ailleurs",
+       "valeur": 0,
+       "impact": 0.0
+      },
+      {
+       "variable": "exif_coherent",
+       "libelle": "Date et lieu des photos vérifiables",
+       "valeur": 1,
+       "impact": 0.0
+      },
+      {
+       "variable": "distance_gps_m",
+       "libelle": "Distance photo / adresse",
+       "valeur": 8,
+       "impact": -0.0492
+      },
+      {
+       "variable": "score_fraude_photo",
+       "libelle": "Risque de fraude photo",
+       "valeur": 0.0,
+       "impact": -0.0883
+      }
+     ],
+     "base": -2.7428582352687427
+    },
+    "contrefactuels": {
+     "score_actuel": 585,
+     "palier_actuel": "Nano",
+     "palier_cible": "Micro",
+     "plafond_cible_tnd": 1500,
+     "plan": [
+      {
+       "action": "Activer l'assurance de ton stock (quelques DT par mois)",
+       "score_apres": 593,
+       "palier_apres": "Nano"
+      },
+      {
+       "action": "Payer tes fournisseurs depuis ton wallet au lieu de retirer en espèces",
+       "score_apres": 600,
+       "palier_apres": "Micro"
+      }
+     ],
+     "objectif_atteint": true
+    }
+   },
+   "eligible": false,
+   "relais": null,
+   "offre": {
+    "montant": 500,
+    "duree": 12,
+    "mensualite": 46,
+    "prime": 0.0,
+    "rythme": {
+     "pourcentage": 6,
+     "mini": 23,
+     "maxi": 69
+    }
+   },
+   "statut": "valide",
+   "consentement": null,
+   "decision": "valide",
+   "decision_heure": "18:34:38"
+  },
+  "ZYR-20261205-ECEFF3": {
+   "audit_id": "ZYR-20261205-ECEFF3",
+   "uid": "USR-BAYA",
+   "nom": "Khalti Baya · broderie · Béja",
+   "recu": "18:35",
+   "audit": {
+    "audit_id": "ZYR-20261205-ECEFF3",
+    "wallet_user_id": "USR-BAYA",
+    "horodatage_utc": "2026-12-05T17:35:37.418879+00:00",
+    "activite_declaree": "broderie_couture",
+    "inventaire": [],
+    "activite_detectee": null,
+    "valeur_stock_declaree_tnd": 220.0,
+    "valeur_stock_observee_tnd": 0.0,
+    "fourchette_stock_tnd": [
+     0.0,
+     0.0
+    ],
+    "confiance_vision": 0.0,
+    "ecart_stock_pct": null,
+    "comptage_produits": {
+     "declares": 4,
+     "vus": 0,
+     "prix_unitaire_tnd": 55.0,
+     "ok": false
+    },
+    "photos_vision": [],
+    "photos_hors_sujet": [],
+    "detection_ia_generee": null,
+    "coherence_activite": {
+     "score": 0,
+     "justification": "Analyse IA indisponible"
+    },
+    "qualite_photos": {
+     "score": 0,
+     "commentaire": ""
+    },
+    "anti_fraude": {
+     "score_risque_fraude": 0.0,
+     "alertes": [
+      "Analyse IA des photos indisponible : vérification par le conseiller",
+      "Défi photo non réussi : le code 507 n'apparaît sur aucune photo"
+     ],
+     "photos": [
+      {
+       "fichier": "machine.jpg",
+       "sha256": "3c73858d9ccc3a9fbc20a87249630e5a2de8b4b3a49864cfc5f24d3c58cda060",
+       "phash": "fed4a5e2c80d3343",
+       "doublon_de": null,
+       "exif_present": true,
+       "date_prise": "2026-12-05T18:35:32.062000",
+       "gps": {
+        "lat": 36.896450174299765,
+        "lon": 10.193305885816095
+       },
+       "distance_adresse_m": 2,
+       "fraicheur_ok": true,
+       "meme_lieu_que": null,
+       "heure_inhabituelle": false,
+       "source_position": "appareil"
+      },
+      {
+       "fichier": "tissus.jpg",
+       "sha256": "a83d23c0798df2e6233d21f898a11235c8ed44bc7588c01abacfbfac6d945469",
+       "phash": "8a32c57f700e7c78",
+       "doublon_de": null,
+       "exif_present": true,
+       "date_prise": "2026-12-05T18:35:32.062000",
+       "gps": {
+        "lat": 36.896450174299765,
+        "lon": 10.193305885816095
+       },
+       "distance_adresse_m": 2,
+       "fraicheur_ok": true,
+       "meme_lieu_que": null,
+       "heure_inhabituelle": false,
+       "source_position": "appareil"
+      },
+      {
+       "fichier": "produits.jpg",
+       "sha256": "c82d32302205c91e34b422592fa7d3f3b9fd1c61cf3d9c0455614b7859b3bc3e",
+       "phash": "ec91bf9f54484c4a",
+       "doublon_de": null,
+       "exif_present": true,
+       "date_prise": "2026-12-05T18:35:32.062000",
+       "gps": {
+        "lat": 36.896450174299765,
+        "lon": 10.193305885816095
+       },
+       "distance_adresse_m": 2,
+       "fraicheur_ok": true,
+       "meme_lieu_que": null,
+       "heure_inhabituelle": false,
+       "source_position": "appareil"
+      }
+     ]
+    },
+    "micro_assurance": {
+     "eligible": true,
+     "partenaire": "Assureur partenaire (via API)",
+     "valeur_assuree_tnd": 0.0,
+     "taux_annuel_indicatif": 0.02,
+     "prime_annuelle_tnd": 0.0,
+     "prime_mensuelle_tnd": 0.0,
+     "prelevement_wallet": {
+      "mode_recommande": "pourcentage_des_encaissements",
+      "option_mensuelle_fixe_tnd": 0.0,
+      "option_pourcentage_encaissements": 0.0,
+      "explication": "Prelevement automatique sur le wallet : la prime suit les rentrees d'argent (adapte aux revenus irreguliers)."
+     },
+     "mention": "Tarif indicatif de demonstration - tarification actuarielle a fournir par l'assureur."
+    },
+    "aide_decision": {
+     "recommandation": "visite_terrain_requise",
+     "raisons": [
+      "Analyse IA des photos indisponible : vérification par le conseiller",
+      "Défi photo non réussi : le code 507 n'apparaît sur aucune photo",
+      "Cohérence de l'activité faible (0.00)"
+     ],
+     "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"
+    },
+    "features_moteur_scoring": {
+     "nb_photos": 3,
+     "valeur_stock_declaree": 220.0,
+     "valeur_stock_observee": 0.0,
+     "ecart_stock_pct": null,
+     "coherence_activite": 0.0,
+     "photo_dupliquee": 0,
+     "exif_coherent": 1,
+     "distance_gps_m": 2,
+     "score_fraude_photo": 0.0
+    },
+    "defi_photo": {
+     "code": "507",
+     "codes_lus": [],
+     "reussi": false
+    },
+    "piste_audit": {
+     "mode_vision": "indisponible",
+     "erreur_vision": "ClientError : 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on",
+     "modele_vision": null,
+     "version_prompt": "ziyara-v1.0",
+     "sha256_photos": [
+      "3c73858d9ccc3a9fbc20a87249630e5a2de8b4b3a49864cfc5f24d3c58cda060",
+      "a83d23c0798df2e6233d21f898a11235c8ed44bc7588c01abacfbfac6d945469",
+      "c82d32302205c91e34b422592fa7d3f3b9fd1c61cf3d9c0455614b7859b3bc3e"
+     ],
+     "protection_donnees": "Personnes ignorees par la vision ; consentement requis ; photos limitees a l'espace professionnel."
+    }
+   },
+   "paths": [
+    "data/uploads/0d1a094b/machine.jpg",
+    "data/uploads/0d1a094b/tissus.jpg",
+    "data/uploads/0d1a094b/produits.jpg"
+   ],
+   "row": {
+    "wallet_user_id": "USR-BAYA",
+    "genre": "F",
+    "age": 62,
+    "zone": "rural",
+    "gouvernorat": "Beja",
+    "secteur": "broderie_couture",
+    "anciennete_wallet_mois": 5,
+    "nb_encaissements_mois": 18,
+    "montant_moyen_encaissement": 48.0,
+    "revenu_mensuel_wallet": 864.0,
+    "cv_encaissements": 0.78,
+    "ratio_retrait_cash": 0.72,
+    "nb_factures_payees_6m": 6,
+    "taux_factures_a_temps": 0.9,
+    "a_objectif_epargne": 1,
+    "epargne_mensuelle_moy": 15.0,
+    "regularite_epargne": 0.6,
+    "nb_contreparties_uniques": 22,
+    "recoit_diaspora": 0,
+    "nb_parrainages_actifs": 2,
+    "micro_assurance_active": 0,
+    "indice_eveil_financier": 39.4,
+    "montant_credit_demande": 1500,
+    "duree_mois": 12,
+    "nb_photos": 6,
+    "valeur_stock_declaree": 2600.0,
+    "valeur_stock_observee": 2450.0,
+    "ecart_stock_pct": 6.1,
+    "coherence_activite": 0.93,
+    "photo_dupliquee": 0,
+    "exif_coherent": 1,
+    "distance_gps_m": 35.0,
+    "score_fraude_photo": 0.02,
+    "defaut": 0
+   },
+   "avant": {
+    "proba_defaut": 0.0788,
+    "score_sanad": 569,
+    "palier": "Nano",
+    "plafond_tnd": 500,
+    "pd_max": 0.121,
+    "explications": {
+     "forces": [
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5711
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.24
+      },
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1907
+      }
+     ],
+     "freins": [
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.8848
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.5,
+       "impact": 0.3652
+      },
+      {
+       "variable": "score_fraude_photo",
+       "libelle": "Risque de fraude photo",
+       "valeur": 0.2,
+       "impact": 0.2559
+      }
+     ],
+     "toutes": [
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1907
+      },
+      {
+       "variable": "nb_encaissements_mois",
+       "libelle": "Nombre d'encaissements par mois",
+       "valeur": 18,
+       "impact": -0.0935
+      },
+      {
+       "variable": "montant_moyen_encaissement",
+       "libelle": "Montant moyen encaissé",
+       "valeur": 48.0,
+       "impact": -0.0561
+      },
+      {
+       "variable": "revenu_mensuel_wallet",
+       "libelle": "Revenu mensuel via le wallet",
+       "valeur": 864.0,
+       "impact": -0.0404
+      },
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.8848
+      },
+      {
+       "variable": "ratio_retrait_cash",
+       "libelle": "Part retirée en espèces",
+       "valeur": 0.72,
+       "impact": -0.0529
+      },
+      {
+       "variable": "nb_factures_payees_6m",
+       "libelle": "Factures payées via le wallet",
+       "valeur": 6,
+       "impact": 0.0556
+      },
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5711
+      },
+      {
+       "variable": "a_objectif_epargne",
+       "libelle": "Objectif d'épargne actif",
+       "valeur": 1,
+       "impact": 0.0
+      },
+      {
+       "variable": "epargne_mensuelle_moy",
+       "libelle": "Épargne mensuelle",
+       "valeur": 15.0,
+       "impact": -0.0023
+      },
+      {
+       "variable": "regularite_epargne",
+       "libelle": "Régularité de l'épargne",
+       "valeur": 0.6,
+       "impact": -0.0785
+      },
+      {
+       "variable": "nb_contreparties_uniques",
+       "libelle": "Diversité des clients",
+       "valeur": 22,
+       "impact": -0.0214
+      },
+      {
+       "variable": "recoit_diaspora",
+       "libelle": "Reçoit des transferts de la diaspora",
+       "valeur": 0,
+       "impact": -0.0247
+      },
+      {
+       "variable": "nb_parrainages_actifs",
+       "libelle": "Parrainages actifs",
+       "valeur": 2,
+       "impact": -0.0077
+      },
+      {
+       "variable": "micro_assurance_active",
+       "libelle": "Micro-assurance active",
+       "valeur": 0,
+       "impact": 0.0144
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.24
+      },
+      {
+       "variable": "montant_credit_demande",
+       "libelle": "Montant demandé",
+       "valeur": 1500,
+       "impact": -0.0098
+      },
+      {
+       "variable": "duree_mois",
+       "libelle": "Durée du crédit",
+       "valeur": 12,
+       "impact": -0.0007
+      },
+      {
+       "variable": "valeur_stock_observee",
+       "libelle": "Stock vu sur les photos",
+       "valeur": 0.0,
+       "impact": 0.2041
+      },
+      {
+       "variable": "ecart_stock_pct",
+       "libelle": "Écart stock déclaré / observé",
+       "valeur": 0.0,
+       "impact": -0.0637
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.5,
+       "impact": 0.3652
+      },
+      {
+       "variable": "photo_dupliquee",
+       "libelle": "Photo déjà utilisée ailleurs",
+       "valeur": 0,
+       "impact": 0.0
+      },
+      {
+       "variable": "exif_coherent",
+       "libelle": "Date et lieu des photos vérifiables",
+       "valeur": 0,
+       "impact": 0.0
+      },
+      {
+       "variable": "distance_gps_m",
+       "libelle": "Distance photo / adresse",
+       "valeur": 0.0,
+       "impact": -0.0419
+      },
+      {
+       "variable": "score_fraude_photo",
+       "libelle": "Risque de fraude photo",
+       "valeur": 0.2,
+       "impact": 0.2559
+      }
+     ],
+     "base": -2.7428582352687427
+    },
+    "contrefactuels": {
+     "score_actuel": 569,
+     "palier_actuel": "Nano",
+     "palier_cible": "Micro",
+     "plafond_cible_tnd": 1500,
+     "plan": [
+      {
+       "action": "Activer l'assurance de ton stock (quelques DT par mois)",
+       "score_apres": 577,
+       "palier_apres": "Nano"
+      },
+      {
+       "action": "Payer tes fournisseurs depuis ton wallet au lieu de retirer en espèces",
+       "score_apres": 584,
+       "palier_apres": "Nano"
+      },
+      {
+       "action": "Payer toutes tes factures (STEG, SONEDE, téléphone) à temps via le wallet",
+       "score_apres": 587,
+       "palier_apres": "Nano"
+      }
+     ],
+     "objectif_atteint": false
+    }
+   },
+   "apres": {
+    "proba_defaut": 0.0607,
+    "score_sanad": 585,
+    "palier": "Nano",
+    "plafond_tnd": 500,
+    "pd_max": 0.121,
+    "explications": {
+     "forces": [
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5882
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.2604
+      },
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1986
+      }
+     ],
+     "freins": [
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.9113
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.0,
+       "impact": 0.4715
+      },
+      {
+       "variable": "valeur_stock_observee",
+       "libelle": "Stock vu sur les photos",
+       "valeur": 0.0,
+       "impact": 0.2034
+      }
+     ],
+     "toutes": [
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1986
+      },
+      {
+       "variable": "nb_encaissements_mois",
+       "libelle": "Nombre d'encaissements par mois",
+       "valeur": 18,
+       "impact": -0.0942
+      },
+      {
+       "variable": "montant_moyen_encaissement",
+       "libelle": "Montant moyen encaissé",
+       "valeur": 48.0,
+       "impact": -0.0517
+      },
+      {
+       "variable": "revenu_mensuel_wallet",
+       "libelle": "Revenu mensuel via le wallet",
+       "valeur": 864.0,
+       "impact": -0.0473
+      },
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.9113
+      },
+      {
+       "variable": "ratio_retrait_cash",
+       "libelle": "Part retirée en espèces",
+       "valeur": 0.72,
+       "impact": -0.06
+      },
+      {
+       "variable": "nb_factures_payees_6m",
+       "libelle": "Factures payées via le wallet",
+       "valeur": 6,
+       "impact": 0.0501
+      },
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5882
+      },
+      {
+       "variable": "a_objectif_epargne",
+       "libelle": "Objectif d'épargne actif",
+       "valeur": 1,
+       "impact": 0.0
+      },
+      {
+       "variable": "epargne_mensuelle_moy",
+       "libelle": "Épargne mensuelle",
+       "valeur": 15.0,
+       "impact": -0.0027
+      },
+      {
+       "variable": "regularite_epargne",
+       "libelle": "Régularité de l'épargne",
+       "valeur": 0.6,
+       "impact": -0.0911
+      },
+      {
+       "variable": "nb_contreparties_uniques",
+       "libelle": "Diversité des clients",
+       "valeur": 22,
+       "impact": -0.0232
+      },
+      {
+       "variable": "recoit_diaspora",
+       "libelle": "Reçoit des transferts de la diaspora",
+       "valeur": 0,
+       "impact": -0.0259
+      },
+      {
+       "variable": "nb_parrainages_actifs",
+       "libelle": "Parrainages actifs",
+       "valeur": 2,
+       "impact": -0.0077
+      },
+      {
+       "variable": "micro_assurance_active",
+       "libelle": "Micro-assurance active",
+       "valeur": 0,
+       "impact": 0.0144
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.2604
+      },
+      {
+       "variable": "montant_credit_demande",
+       "libelle": "Montant demandé",
+       "valeur": 1500,
+       "impact": -0.0077
+      },
+      {
+       "variable": "duree_mois",
+       "libelle": "Durée du crédit",
+       "valeur": 12,
+       "impact": -0.0006
+      },
+      {
+       "variable": "valeur_stock_observee",
+       "libelle": "Stock vu sur les photos",
+       "valeur": 0.0,
+       "impact": 0.2034
+      },
+      {
+       "variable": "ecart_stock_pct",
+       "libelle": "Écart stock déclaré / observé",
+       "valeur": 6.1,
+       "impact": -0.051
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.0,
+       "impact": 0.4715
+      },
+      {
+       "variable": "photo_dupliquee",
+       "libelle": "Photo déjà utilisée ailleurs",
+       "valeur": 0,
+       "impact": 0.0
+      },
+      {
+       "variable": "exif_coherent",
+       "libelle": "Date et lieu des photos vérifiables",
+       "valeur": 1,
+       "impact": 0.0
+      },
+      {
+       "variable": "distance_gps_m",
+       "libelle": "Distance photo / adresse",
+       "valeur": 2,
+       "impact": -0.0492
+      },
+      {
+       "variable": "score_fraude_photo",
+       "libelle": "Risque de fraude photo",
+       "valeur": 0.0,
+       "impact": -0.0883
+      }
+     ],
+     "base": -2.7428582352687427
+    },
+    "contrefactuels": {
+     "score_actuel": 585,
+     "palier_actuel": "Nano",
+     "palier_cible": "Micro",
+     "plafond_cible_tnd": 1500,
+     "plan": [
+      {
+       "action": "Activer l'assurance de ton stock (quelques DT par mois)",
+       "score_apres": 593,
+       "palier_apres": "Nano"
+      },
+      {
+       "action": "Payer tes fournisseurs depuis ton wallet au lieu de retirer en espèces",
+       "score_apres": 600,
+       "palier_apres": "Micro"
+      }
+     ],
+     "objectif_atteint": true
+    }
+   },
+   "eligible": false,
+   "relais": null,
+   "offre": {
+    "montant": 500,
+    "duree": 12,
+    "mensualite": 46,
+    "prime": 0.0,
+    "rythme": {
+     "pourcentage": 6,
+     "mini": 23,
+     "maxi": 69
+    }
+   },
+   "statut": "valide",
+   "consentement": null,
+   "decision": "valide",
+   "decision_heure": "18:35:57"
+  },
+  "ZYR-20261205-23DEB8": {
+   "audit_id": "ZYR-20261205-23DEB8",
+   "uid": "USR-BAYA",
+   "nom": "Khalti Baya · broderie · Béja",
+   "recu": "18:50",
+   "audit": {
+    "audit_id": "ZYR-20261205-23DEB8",
+    "wallet_user_id": "USR-BAYA",
+    "horodatage_utc": "2026-12-05T17:50:16.314313+00:00",
+    "activite_declaree": "broderie_couture",
+    "inventaire": [],
+    "activite_detectee": null,
+    "valeur_stock_declaree_tnd": 165.0,
+    "valeur_stock_observee_tnd": 0.0,
+    "fourchette_stock_tnd": [
+     0.0,
+     0.0
+    ],
+    "confiance_vision": 0.0,
+    "ecart_stock_pct": null,
+    "comptage_produits": {
+     "declares": 3,
+     "vus": 0,
+     "prix_unitaire_tnd": 55.0,
+     "ok": false
+    },
+    "photos_vision": [],
+    "photos_hors_sujet": [],
+    "detection_ia_generee": null,
+    "coherence_activite": {
+     "score": 0,
+     "justification": "Analyse IA indisponible"
+    },
+    "qualite_photos": {
+     "score": 0,
+     "commentaire": ""
+    },
+    "anti_fraude": {
+     "score_risque_fraude": 0.0,
+     "alertes": [
+      "Analyse IA des photos indisponible : vérification par le conseiller",
+      "Défi photo non réussi : le code 705 n'apparaît sur aucune photo"
+     ],
+     "photos": [
+      {
+       "fichier": "machine.jpg",
+       "sha256": "25b22bdd133598b092f6666e4d08bfa63afbe461d3f7e6adc325e6d82dfa242e",
+       "phash": "955545020b2b3f7f",
+       "doublon_de": null,
+       "exif_present": true,
+       "date_prise": "2026-12-05T18:50:04.145000",
+       "gps": null,
+       "distance_adresse_m": null,
+       "fraicheur_ok": true,
+       "meme_lieu_que": null,
+       "heure_inhabituelle": false,
+       "source_position": "appareil"
+      },
+      {
+       "fichier": "tissus.jpg",
+       "sha256": "25b22bdd133598b092f6666e4d08bfa63afbe461d3f7e6adc325e6d82dfa242e",
+       "phash": "955545020b2b3f7f",
+       "doublon_de": null,
+       "exif_present": true,
+       "date_prise": "2026-12-05T18:50:04.145000",
+       "gps": null,
+       "distance_adresse_m": null,
+       "fraicheur_ok": true,
+       "meme_lieu_que": null,
+       "heure_inhabituelle": false,
+       "source_position": "appareil"
+      },
+      {
+       "fichier": "produits.jpg",
+       "sha256": "a83d23c0798df2e6233d21f898a11235c8ed44bc7588c01abacfbfac6d945469",
+       "phash": "8a32c57f700e7c78",
+       "doublon_de": null,
+       "exif_present": true,
+       "date_prise": "2026-12-05T18:50:04.145000",
+       "gps": null,
+       "distance_adresse_m": null,
+       "fraicheur_ok": true,
+       "meme_lieu_que": null,
+       "heure_inhabituelle": false,
+       "source_position": "appareil"
+      }
+     ]
+    },
+    "micro_assurance": {
+     "eligible": true,
+     "partenaire": "Assureur partenaire (via API)",
+     "valeur_assuree_tnd": 0.0,
+     "taux_annuel_indicatif": 0.02,
+     "prime_annuelle_tnd": 0.0,
+     "prime_mensuelle_tnd": 0.0,
+     "prelevement_wallet": {
+      "mode_recommande": "pourcentage_des_encaissements",
+      "option_mensuelle_fixe_tnd": 0.0,
+      "option_pourcentage_encaissements": 0.0,
+      "explication": "Prelevement automatique sur le wallet : la prime suit les rentrees d'argent (adapte aux revenus irreguliers)."
+     },
+     "mention": "Tarif indicatif de demonstration - tarification actuarielle a fournir par l'assureur."
+    },
+    "aide_decision": {
+     "recommandation": "visite_terrain_requise",
+     "raisons": [
+      "Analyse IA des photos indisponible : vérification par le conseiller",
+      "Défi photo non réussi : le code 705 n'apparaît sur aucune photo",
+      "Cohérence de l'activité faible (0.00)"
+     ],
+     "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"
+    },
+    "features_moteur_scoring": {
+     "nb_photos": 3,
+     "valeur_stock_declaree": 165.0,
+     "valeur_stock_observee": 0.0,
+     "ecart_stock_pct": null,
+     "coherence_activite": 0.0,
+     "photo_dupliquee": 0,
+     "exif_coherent": 1,
+     "distance_gps_m": 0,
+     "score_fraude_photo": 0.0
+    },
+    "defi_photo": {
+     "code": "705",
+     "codes_lus": [],
+     "reussi": false
+    },
+    "piste_audit": {
+     "mode_vision": "indisponible",
+     "erreur_vision": "RuntimeError : Quota Gemini épuisé sur toutes les clés et tous les modèles (None)",
+     "modele_vision": null,
+     "version_prompt": "ziyara-v1.0",
+     "sha256_photos": [
+      "25b22bdd133598b092f6666e4d08bfa63afbe461d3f7e6adc325e6d82dfa242e",
+      "25b22bdd133598b092f6666e4d08bfa63afbe461d3f7e6adc325e6d82dfa242e",
+      "a83d23c0798df2e6233d21f898a11235c8ed44bc7588c01abacfbfac6d945469"
+     ],
+     "protection_donnees": "Personnes ignorees par la vision ; consentement requis ; photos limitees a l'espace professionnel."
+    }
+   },
+   "paths": [
+    "data/uploads/c3461f1c/machine.jpg",
+    "data/uploads/c3461f1c/tissus.jpg",
+    "data/uploads/c3461f1c/produits.jpg"
+   ],
+   "row": {
+    "wallet_user_id": "USR-BAYA",
+    "genre": "F",
+    "age": 62,
+    "zone": "rural",
+    "gouvernorat": "Beja",
+    "secteur": "broderie_couture",
+    "anciennete_wallet_mois": 5,
+    "nb_encaissements_mois": 18,
+    "montant_moyen_encaissement": 48.0,
+    "revenu_mensuel_wallet": 864.0,
+    "cv_encaissements": 0.78,
+    "ratio_retrait_cash": 0.72,
+    "nb_factures_payees_6m": 6,
+    "taux_factures_a_temps": 0.9,
+    "a_objectif_epargne": 1,
+    "epargne_mensuelle_moy": 15.0,
+    "regularite_epargne": 0.6,
+    "nb_contreparties_uniques": 22,
+    "recoit_diaspora": 0,
+    "nb_parrainages_actifs": 2,
+    "micro_assurance_active": 0,
+    "indice_eveil_financier": 39.4,
+    "montant_credit_demande": 1500,
+    "duree_mois": 12,
+    "nb_photos": 6,
+    "valeur_stock_declaree": 2600.0,
+    "valeur_stock_observee": 2450.0,
+    "ecart_stock_pct": 6.1,
+    "coherence_activite": 0.93,
+    "photo_dupliquee": 0,
+    "exif_coherent": 1,
+    "distance_gps_m": 35.0,
+    "score_fraude_photo": 0.02,
+    "defaut": 0
+   },
+   "avant": {
+    "proba_defaut": 0.0788,
+    "score_sanad": 569,
+    "palier": "Nano",
+    "plafond_tnd": 500,
+    "pd_max": 0.121,
+    "explications": {
+     "forces": [
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5711
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.24
+      },
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1907
+      }
+     ],
+     "freins": [
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.8848
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.5,
+       "impact": 0.3652
+      },
+      {
+       "variable": "score_fraude_photo",
+       "libelle": "Risque de fraude photo",
+       "valeur": 0.2,
+       "impact": 0.2559
+      }
+     ],
+     "toutes": [
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1907
+      },
+      {
+       "variable": "nb_encaissements_mois",
+       "libelle": "Nombre d'encaissements par mois",
+       "valeur": 18,
+       "impact": -0.0935
+      },
+      {
+       "variable": "montant_moyen_encaissement",
+       "libelle": "Montant moyen encaissé",
+       "valeur": 48.0,
+       "impact": -0.0561
+      },
+      {
+       "variable": "revenu_mensuel_wallet",
+       "libelle": "Revenu mensuel via le wallet",
+       "valeur": 864.0,
+       "impact": -0.0404
+      },
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.8848
+      },
+      {
+       "variable": "ratio_retrait_cash",
+       "libelle": "Part retirée en espèces",
+       "valeur": 0.72,
+       "impact": -0.0529
+      },
+      {
+       "variable": "nb_factures_payees_6m",
+       "libelle": "Factures payées via le wallet",
+       "valeur": 6,
+       "impact": 0.0556
+      },
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5711
+      },
+      {
+       "variable": "a_objectif_epargne",
+       "libelle": "Objectif d'épargne actif",
+       "valeur": 1,
+       "impact": 0.0
+      },
+      {
+       "variable": "epargne_mensuelle_moy",
+       "libelle": "Épargne mensuelle",
+       "valeur": 15.0,
+       "impact": -0.0023
+      },
+      {
+       "variable": "regularite_epargne",
+       "libelle": "Régularité de l'épargne",
+       "valeur": 0.6,
+       "impact": -0.0785
+      },
+      {
+       "variable": "nb_contreparties_uniques",
+       "libelle": "Diversité des clients",
+       "valeur": 22,
+       "impact": -0.0214
+      },
+      {
+       "variable": "recoit_diaspora",
+       "libelle": "Reçoit des transferts de la diaspora",
+       "valeur": 0,
+       "impact": -0.0247
+      },
+      {
+       "variable": "nb_parrainages_actifs",
+       "libelle": "Parrainages actifs",
+       "valeur": 2,
+       "impact": -0.0077
+      },
+      {
+       "variable": "micro_assurance_active",
+       "libelle": "Micro-assurance active",
+       "valeur": 0,
+       "impact": 0.0144
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.24
+      },
+      {
+       "variable": "montant_credit_demande",
+       "libelle": "Montant demandé",
+       "valeur": 1500,
+       "impact": -0.0098
+      },
+      {
+       "variable": "duree_mois",
+       "libelle": "Durée du crédit",
+       "valeur": 12,
+       "impact": -0.0007
+      },
+      {
+       "variable": "valeur_stock_observee",
+       "libelle": "Stock vu sur les photos",
+       "valeur": 0.0,
+       "impact": 0.2041
+      },
+      {
+       "variable": "ecart_stock_pct",
+       "libelle": "Écart stock déclaré / observé",
+       "valeur": 0.0,
+       "impact": -0.0637
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.5,
+       "impact": 0.3652
+      },
+      {
+       "variable": "photo_dupliquee",
+       "libelle": "Photo déjà utilisée ailleurs",
+       "valeur": 0,
+       "impact": 0.0
+      },
+      {
+       "variable": "exif_coherent",
+       "libelle": "Date et lieu des photos vérifiables",
+       "valeur": 0,
+       "impact": 0.0
+      },
+      {
+       "variable": "distance_gps_m",
+       "libelle": "Distance photo / adresse",
+       "valeur": 0.0,
+       "impact": -0.0419
+      },
+      {
+       "variable": "score_fraude_photo",
+       "libelle": "Risque de fraude photo",
+       "valeur": 0.2,
+       "impact": 0.2559
+      }
+     ],
+     "base": -2.7428582352687427
+    },
+    "contrefactuels": {
+     "score_actuel": 569,
+     "palier_actuel": "Nano",
+     "palier_cible": "Micro",
+     "plafond_cible_tnd": 1500,
+     "plan": [
+      {
+       "action": "Activer l'assurance de ton stock (quelques DT par mois)",
+       "score_apres": 577,
+       "palier_apres": "Nano"
+      },
+      {
+       "action": "Payer tes fournisseurs depuis ton wallet au lieu de retirer en espèces",
+       "score_apres": 584,
+       "palier_apres": "Nano"
+      },
+      {
+       "action": "Payer toutes tes factures (STEG, SONEDE, téléphone) à temps via le wallet",
+       "score_apres": 587,
+       "palier_apres": "Nano"
+      }
+     ],
+     "objectif_atteint": false
+    }
+   },
+   "apres": {
+    "proba_defaut": 0.0607,
+    "score_sanad": 585,
+    "palier": "Nano",
+    "plafond_tnd": 500,
+    "pd_max": 0.121,
+    "explications": {
+     "forces": [
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5882
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.2604
+      },
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1986
+      }
+     ],
+     "freins": [
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.9113
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.0,
+       "impact": 0.4715
+      },
+      {
+       "variable": "valeur_stock_observee",
+       "libelle": "Stock vu sur les photos",
+       "valeur": 0.0,
+       "impact": 0.2034
+      }
+     ],
+     "toutes": [
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1986
+      },
+      {
+       "variable": "nb_encaissements_mois",
+       "libelle": "Nombre d'encaissements par mois",
+       "valeur": 18,
+       "impact": -0.0942
+      },
+      {
+       "variable": "montant_moyen_encaissement",
+       "libelle": "Montant moyen encaissé",
+       "valeur": 48.0,
+       "impact": -0.0517
+      },
+      {
+       "variable": "revenu_mensuel_wallet",
+       "libelle": "Revenu mensuel via le wallet",
+       "valeur": 864.0,
+       "impact": -0.0473
+      },
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.9113
+      },
+      {
+       "variable": "ratio_retrait_cash",
+       "libelle": "Part retirée en espèces",
+       "valeur": 0.72,
+       "impact": -0.06
+      },
+      {
+       "variable": "nb_factures_payees_6m",
+       "libelle": "Factures payées via le wallet",
+       "valeur": 6,
+       "impact": 0.0501
+      },
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5882
+      },
+      {
+       "variable": "a_objectif_epargne",
+       "libelle": "Objectif d'épargne actif",
+       "valeur": 1,
+       "impact": 0.0
+      },
+      {
+       "variable": "epargne_mensuelle_moy",
+       "libelle": "Épargne mensuelle",
+       "valeur": 15.0,
+       "impact": -0.0027
+      },
+      {
+       "variable": "regularite_epargne",
+       "libelle": "Régularité de l'épargne",
+       "valeur": 0.6,
+       "impact": -0.0911
+      },
+      {
+       "variable": "nb_contreparties_uniques",
+       "libelle": "Diversité des clients",
+       "valeur": 22,
+       "impact": -0.0232
+      },
+      {
+       "variable": "recoit_diaspora",
+       "libelle": "Reçoit des transferts de la diaspora",
+       "valeur": 0,
+       "impact": -0.0259
+      },
+      {
+       "variable": "nb_parrainages_actifs",
+       "libelle": "Parrainages actifs",
+       "valeur": 2,
+       "impact": -0.0077
+      },
+      {
+       "variable": "micro_assurance_active",
+       "libelle": "Micro-assurance active",
+       "valeur": 0,
+       "impact": 0.0144
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.2604
+      },
+      {
+       "variable": "montant_credit_demande",
+       "libelle": "Montant demandé",
+       "valeur": 1500,
+       "impact": -0.0077
+      },
+      {
+       "variable": "duree_mois",
+       "libelle": "Durée du crédit",
+       "valeur": 12,
+       "impact": -0.0006
+      },
+      {
+       "variable": "valeur_stock_observee",
+       "libelle": "Stock vu sur les photos",
+       "valeur": 0.0,
+       "impact": 0.2034
+      },
+      {
+       "variable": "ecart_stock_pct",
+       "libelle": "Écart stock déclaré / observé",
+       "valeur": 6.1,
+       "impact": -0.051
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.0,
+       "impact": 0.4715
+      },
+      {
+       "variable": "photo_dupliquee",
+       "libelle": "Photo déjà utilisée ailleurs",
+       "valeur": 0,
+       "impact": 0.0
+      },
+      {
+       "variable": "exif_coherent",
+       "libelle": "Date et lieu des photos vérifiables",
+       "valeur": 1,
+       "impact": 0.0
+      },
+      {
+       "variable": "distance_gps_m",
+       "libelle": "Distance photo / adresse",
+       "valeur": 0,
+       "impact": -0.0492
+      },
+      {
+       "variable": "score_fraude_photo",
+       "libelle": "Risque de fraude photo",
+       "valeur": 0.0,
+       "impact": -0.0883
+      }
+     ],
+     "base": -2.7428582352687427
+    },
+    "contrefactuels": {
+     "score_actuel": 585,
+     "palier_actuel": "Nano",
+     "palier_cible": "Micro",
+     "plafond_cible_tnd": 1500,
+     "plan": [
+      {
+       "action": "Activer l'assurance de ton stock (quelques DT par mois)",
+       "score_apres": 593,
+       "palier_apres": "Nano"
+      },
+      {
+       "action": "Payer tes fournisseurs depuis ton wallet au lieu de retirer en espèces",
+       "score_apres": 600,
+       "palier_apres": "Micro"
+      }
+     ],
+     "objectif_atteint": true
+    }
+   },
+   "eligible": false,
+   "relais": null,
+   "offre": {
+    "montant": 500,
+    "duree": 12,
+    "mensualite": 46,
+    "prime": 0.0,
+    "rythme": {
+     "pourcentage": 6,
+     "mini": 23,
+     "maxi": 69
+    }
+   },
+   "statut": "valide",
+   "consentement": null,
+   "decision": "valide",
+   "decision_heure": "18:50:53"
+  },
+  "ZYR-20261205-386824": {
+   "audit_id": "ZYR-20261205-386824",
+   "uid": "USR-BAYA",
+   "nom": "Khalti Baya · broderie · Béja",
+   "recu": "18:59",
+   "audit": {
+    "audit_id": "ZYR-20261205-386824",
+    "wallet_user_id": "USR-BAYA",
+    "horodatage_utc": "2026-12-05T17:59:54.084430+00:00",
+    "activite_declaree": "broderie_couture",
+    "inventaire": [],
+    "activite_detectee": null,
+    "valeur_stock_declaree_tnd": 275.0,
+    "valeur_stock_observee_tnd": 0.0,
+    "fourchette_stock_tnd": [
+     0.0,
+     0.0
+    ],
+    "confiance_vision": 0.0,
+    "ecart_stock_pct": null,
+    "comptage_produits": {
+     "declares": 5,
+     "vus": 0,
+     "prix_unitaire_tnd": 55.0,
+     "ok": false
+    },
+    "photos_vision": [],
+    "photos_hors_sujet": [],
+    "detection_ia_generee": null,
+    "coherence_activite": {
+     "score": 0,
+     "justification": "Analyse IA indisponible"
+    },
+    "qualite_photos": {
+     "score": 0,
+     "commentaire": ""
+    },
+    "anti_fraude": {
+     "score_risque_fraude": 0.0,
+     "alertes": [
+      "Analyse IA des photos indisponible : vérification par le conseiller",
+      "Défi photo non réussi : le code 184 n'apparaît sur aucune photo"
+     ],
+     "photos": [
+      {
+       "fichier": "machine.jpg",
+       "sha256": "2624c6368c2d2ca03a99d432d81d3645a75cda8ed16f573c7577b6b99db22238",
+       "phash": "9293f0f02c2a4fcf",
+       "doublon_de": null,
+       "exif_present": true,
+       "date_prise": "2026-12-05T18:59:45.254000",
+       "gps": {
+        "lat": 36.89647718162392,
+        "lon": 10.193426742141162
+       },
+       "distance_adresse_m": 10,
+       "fraicheur_ok": true,
+       "meme_lieu_que": null,
+       "heure_inhabituelle": false,
+       "source_position": "appareil"
+      },
+      {
+       "fichier": "tissus.jpg",
+       "sha256": "c82d32302205c91e34b422592fa7d3f3b9fd1c61cf3d9c0455614b7859b3bc3e",
+       "phash": "ec91bf9f54484c4a",
+       "doublon_de": null,
+       "exif_present": true,
+       "date_prise": "2026-12-05T18:59:45.254000",
+       "gps": {
+        "lat": 36.89647718162392,
+        "lon": 10.193426742141162
+       },
+       "distance_adresse_m": 10,
+       "fraicheur_ok": true,
+       "meme_lieu_que": null,
+       "heure_inhabituelle": false,
+       "source_position": "appareil"
+      },
+      {
+       "fichier": "produits.jpg",
+       "sha256": "c82d32302205c91e34b422592fa7d3f3b9fd1c61cf3d9c0455614b7859b3bc3e",
+       "phash": "ec91bf9f54484c4a",
+       "doublon_de": null,
+       "exif_present": true,
+       "date_prise": "2026-12-05T18:59:45.254000",
+       "gps": {
+        "lat": 36.89647718162392,
+        "lon": 10.193426742141162
+       },
+       "distance_adresse_m": 10,
+       "fraicheur_ok": true,
+       "meme_lieu_que": null,
+       "heure_inhabituelle": false,
+       "source_position": "appareil"
+      }
+     ]
+    },
+    "micro_assurance": {
+     "eligible": true,
+     "partenaire": "Assureur partenaire (via API)",
+     "valeur_assuree_tnd": 0.0,
+     "taux_annuel_indicatif": 0.02,
+     "prime_annuelle_tnd": 0.0,
+     "prime_mensuelle_tnd": 0.0,
+     "prelevement_wallet": {
+      "mode_recommande": "pourcentage_des_encaissements",
+      "option_mensuelle_fixe_tnd": 0.0,
+      "option_pourcentage_encaissements": 0.0,
+      "explication": "Prelevement automatique sur le wallet : la prime suit les rentrees d'argent (adapte aux revenus irreguliers)."
+     },
+     "mention": "Tarif indicatif de demonstration - tarification actuarielle a fournir par l'assureur."
+    },
+    "aide_decision": {
+     "recommandation": "visite_terrain_requise",
+     "raisons": [
+      "Analyse IA des photos indisponible : vérification par le conseiller",
+      "Défi photo non réussi : le code 184 n'apparaît sur aucune photo",
+      "Cohérence de l'activité faible (0.00)"
+     ],
+     "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"
+    },
+    "features_moteur_scoring": {
+     "nb_photos": 3,
+     "valeur_stock_declaree": 275.0,
+     "valeur_stock_observee": 0.0,
+     "ecart_stock_pct": null,
+     "coherence_activite": 0.0,
+     "photo_dupliquee": 0,
+     "exif_coherent": 1,
+     "distance_gps_m": 10,
+     "score_fraude_photo": 0.0
+    },
+    "defi_photo": {
+     "code": "184",
+     "codes_lus": [],
+     "reussi": false
+    },
+    "piste_audit": {
+     "mode_vision": "indisponible",
+     "erreur_vision": "RuntimeError : Quota Gemini épuisé sur toutes les clés et tous les modèles (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your cu)",
+     "modele_vision": null,
+     "version_prompt": "ziyara-v1.0",
+     "sha256_photos": [
+      "2624c6368c2d2ca03a99d432d81d3645a75cda8ed16f573c7577b6b99db22238",
+      "c82d32302205c91e34b422592fa7d3f3b9fd1c61cf3d9c0455614b7859b3bc3e",
+      "c82d32302205c91e34b422592fa7d3f3b9fd1c61cf3d9c0455614b7859b3bc3e"
+     ],
+     "protection_donnees": "Personnes ignorees par la vision ; consentement requis ; photos limitees a l'espace professionnel."
+    }
+   },
+   "paths": [
+    "data/uploads/50c53b89/machine.jpg",
+    "data/uploads/50c53b89/tissus.jpg",
+    "data/uploads/50c53b89/produits.jpg"
+   ],
+   "row": {
+    "wallet_user_id": "USR-BAYA",
+    "genre": "F",
+    "age": 62,
+    "zone": "rural",
+    "gouvernorat": "Beja",
+    "secteur": "broderie_couture",
+    "anciennete_wallet_mois": 5,
+    "nb_encaissements_mois": 18,
+    "montant_moyen_encaissement": 48.0,
+    "revenu_mensuel_wallet": 864.0,
+    "cv_encaissements": 0.78,
+    "ratio_retrait_cash": 0.72,
+    "nb_factures_payees_6m": 6,
+    "taux_factures_a_temps": 0.9,
+    "a_objectif_epargne": 1,
+    "epargne_mensuelle_moy": 15.0,
+    "regularite_epargne": 0.6,
+    "nb_contreparties_uniques": 22,
+    "recoit_diaspora": 0,
+    "nb_parrainages_actifs": 2,
+    "micro_assurance_active": 0,
+    "indice_eveil_financier": 39.4,
+    "montant_credit_demande": 1500,
+    "duree_mois": 12,
+    "nb_photos": 6,
+    "valeur_stock_declaree": 2600.0,
+    "valeur_stock_observee": 2450.0,
+    "ecart_stock_pct": 6.1,
+    "coherence_activite": 0.93,
+    "photo_dupliquee": 0,
+    "exif_coherent": 1,
+    "distance_gps_m": 35.0,
+    "score_fraude_photo": 0.02,
+    "defaut": 0
+   },
+   "avant": {
+    "proba_defaut": 0.0788,
+    "score_sanad": 569,
+    "palier": "Nano",
+    "plafond_tnd": 500,
+    "pd_max": 0.121,
+    "explications": {
+     "forces": [
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5711
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.24
+      },
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1907
+      }
+     ],
+     "freins": [
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.8848
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.5,
+       "impact": 0.3652
+      },
+      {
+       "variable": "score_fraude_photo",
+       "libelle": "Risque de fraude photo",
+       "valeur": 0.2,
+       "impact": 0.2559
+      }
+     ],
+     "toutes": [
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1907
+      },
+      {
+       "variable": "nb_encaissements_mois",
+       "libelle": "Nombre d'encaissements par mois",
+       "valeur": 18,
+       "impact": -0.0935
+      },
+      {
+       "variable": "montant_moyen_encaissement",
+       "libelle": "Montant moyen encaissé",
+       "valeur": 48.0,
+       "impact": -0.0561
+      },
+      {
+       "variable": "revenu_mensuel_wallet",
+       "libelle": "Revenu mensuel via le wallet",
+       "valeur": 864.0,
+       "impact": -0.0404
+      },
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.8848
+      },
+      {
+       "variable": "ratio_retrait_cash",
+       "libelle": "Part retirée en espèces",
+       "valeur": 0.72,
+       "impact": -0.0529
+      },
+      {
+       "variable": "nb_factures_payees_6m",
+       "libelle": "Factures payées via le wallet",
+       "valeur": 6,
+       "impact": 0.0556
+      },
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5711
+      },
+      {
+       "variable": "a_objectif_epargne",
+       "libelle": "Objectif d'épargne actif",
+       "valeur": 1,
+       "impact": 0.0
+      },
+      {
+       "variable": "epargne_mensuelle_moy",
+       "libelle": "Épargne mensuelle",
+       "valeur": 15.0,
+       "impact": -0.0023
+      },
+      {
+       "variable": "regularite_epargne",
+       "libelle": "Régularité de l'épargne",
+       "valeur": 0.6,
+       "impact": -0.0785
+      },
+      {
+       "variable": "nb_contreparties_uniques",
+       "libelle": "Diversité des clients",
+       "valeur": 22,
+       "impact": -0.0214
+      },
+      {
+       "variable": "recoit_diaspora",
+       "libelle": "Reçoit des transferts de la diaspora",
+       "valeur": 0,
+       "impact": -0.0247
+      },
+      {
+       "variable": "nb_parrainages_actifs",
+       "libelle": "Parrainages actifs",
+       "valeur": 2,
+       "impact": -0.0077
+      },
+      {
+       "variable": "micro_assurance_active",
+       "libelle": "Micro-assurance active",
+       "valeur": 0,
+       "impact": 0.0144
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.24
+      },
+      {
+       "variable": "montant_credit_demande",
+       "libelle": "Montant demandé",
+       "valeur": 1500,
+       "impact": -0.0098
+      },
+      {
+       "variable": "duree_mois",
+       "libelle": "Durée du crédit",
+       "valeur": 12,
+       "impact": -0.0007
+      },
+      {
+       "variable": "valeur_stock_observee",
+       "libelle": "Stock vu sur les photos",
+       "valeur": 0.0,
+       "impact": 0.2041
+      },
+      {
+       "variable": "ecart_stock_pct",
+       "libelle": "Écart stock déclaré / observé",
+       "valeur": 0.0,
+       "impact": -0.0637
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.5,
+       "impact": 0.3652
+      },
+      {
+       "variable": "photo_dupliquee",
+       "libelle": "Photo déjà utilisée ailleurs",
+       "valeur": 0,
+       "impact": 0.0
+      },
+      {
+       "variable": "exif_coherent",
+       "libelle": "Date et lieu des photos vérifiables",
+       "valeur": 0,
+       "impact": 0.0
+      },
+      {
+       "variable": "distance_gps_m",
+       "libelle": "Distance photo / adresse",
+       "valeur": 0.0,
+       "impact": -0.0419
+      },
+      {
+       "variable": "score_fraude_photo",
+       "libelle": "Risque de fraude photo",
+       "valeur": 0.2,
+       "impact": 0.2559
+      }
+     ],
+     "base": -2.7428582352687427
+    },
+    "contrefactuels": {
+     "score_actuel": 569,
+     "palier_actuel": "Nano",
+     "palier_cible": "Micro",
+     "plafond_cible_tnd": 1500,
+     "plan": [
+      {
+       "action": "Activer l'assurance de ton stock (quelques DT par mois)",
+       "score_apres": 577,
+       "palier_apres": "Nano"
+      },
+      {
+       "action": "Payer tes fournisseurs depuis ton wallet au lieu de retirer en espèces",
+       "score_apres": 584,
+       "palier_apres": "Nano"
+      },
+      {
+       "action": "Payer toutes tes factures (STEG, SONEDE, téléphone) à temps via le wallet",
+       "score_apres": 587,
+       "palier_apres": "Nano"
+      }
+     ],
+     "objectif_atteint": false
+    }
+   },
+   "apres": {
+    "proba_defaut": 0.0619,
+    "score_sanad": 584,
+    "palier": "Nano",
+    "plafond_tnd": 500,
+    "pd_max": 0.121,
+    "explications": {
+     "forces": [
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5882
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.2604
+      },
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1986
+      }
+     ],
+     "freins": [
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.9113
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.0,
+       "impact": 0.4731
+      },
+      {
+       "variable": "valeur_stock_observee",
+       "libelle": "Stock vu sur les photos",
+       "valeur": 0.0,
+       "impact": 0.2034
+      }
+     ],
+     "toutes": [
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1986
+      },
+      {
+       "variable": "nb_encaissements_mois",
+       "libelle": "Nombre d'encaissements par mois",
+       "valeur": 18,
+       "impact": -0.0942
+      },
+      {
+       "variable": "montant_moyen_encaissement",
+       "libelle": "Montant moyen encaissé",
+       "valeur": 48.0,
+       "impact": -0.0522
+      },
+      {
+       "variable": "revenu_mensuel_wallet",
+       "libelle": "Revenu mensuel via le wallet",
+       "valeur": 864.0,
+       "impact": -0.0489
+      },
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.9113
+      },
+      {
+       "variable": "ratio_retrait_cash",
+       "libelle": "Part retirée en espèces",
+       "valeur": 0.72,
+       "impact": -0.0601
+      },
+      {
+       "variable": "nb_factures_payees_6m",
+       "libelle": "Factures payées via le wallet",
+       "valeur": 6,
+       "impact": 0.0501
+      },
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5882
+      },
+      {
+       "variable": "a_objectif_epargne",
+       "libelle": "Objectif d'épargne actif",
+       "valeur": 1,
+       "impact": 0.0
+      },
+      {
+       "variable": "epargne_mensuelle_moy",
+       "libelle": "Épargne mensuelle",
+       "valeur": 15.0,
+       "impact": -0.0027
+      },
+      {
+       "variable": "regularite_epargne",
+       "libelle": "Régularité de l'épargne",
+       "valeur": 0.6,
+       "impact": -0.0911
+      },
+      {
+       "variable": "nb_contreparties_uniques",
+       "libelle": "Diversité des clients",
+       "valeur": 22,
+       "impact": -0.0232
+      },
+      {
+       "variable": "recoit_diaspora",
+       "libelle": "Reçoit des transferts de la diaspora",
+       "valeur": 0,
+       "impact": -0.0262
+      },
+      {
+       "variable": "nb_parrainages_actifs",
+       "libelle": "Parrainages actifs",
+       "valeur": 2,
+       "impact": -0.0077
+      },
+      {
+       "variable": "micro_assurance_active",
+       "libelle": "Micro-assurance active",
+       "valeur": 0,
+       "impact": 0.0144
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.2604
+      },
+      {
+       "variable": "montant_credit_demande",
+       "libelle": "Montant demandé",
+       "valeur": 1500,
+       "impact": -0.0077
+      },
+      {
+       "variable": "duree_mois",
+       "libelle": "Durée du crédit",
+       "valeur": 12,
+       "impact": -0.0006
+      },
+      {
+       "variable": "valeur_stock_observee",
+       "libelle": "Stock vu sur les photos",
+       "valeur": 0.0,
+       "impact": 0.2034
+      },
+      {
+       "variable": "ecart_stock_pct",
+       "libelle": "Écart stock déclaré / observé",
+       "valeur": 6.1,
+       "impact": -0.051
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.0,
+       "impact": 0.4731
+      },
+      {
+       "variable": "photo_dupliquee",
+       "libelle": "Photo déjà utilisée ailleurs",
+       "valeur": 0,
+       "impact": 0.0
+      },
+      {
+       "variable": "exif_coherent",
+       "libelle": "Date et lieu des photos vérifiables",
+       "valeur": 1,
+       "impact": 0.0
+      },
+      {
+       "variable": "distance_gps_m",
+       "libelle": "Distance photo / adresse",
+       "valeur": 10,
+       "impact": -0.0297
+      },
+      {
+       "variable": "score_fraude_photo",
+       "libelle": "Risque de fraude photo",
+       "valeur": 0.0,
+       "impact": -0.0852
+      }
+     ],
+     "base": -2.7428582352687427
+    },
+    "contrefactuels": {
+     "score_actuel": 584,
+     "palier_actuel": "Nano",
+     "palier_cible": "Micro",
+     "plafond_cible_tnd": 1500,
+     "plan": [
+      {
+       "action": "Activer l'assurance de ton stock (quelques DT par mois)",
+       "score_apres": 592,
+       "palier_apres": "Nano"
+      },
+      {
+       "action": "Payer tes fournisseurs depuis ton wallet au lieu de retirer en espèces",
+       "score_apres": 599,
+       "palier_apres": "Micro"
+      }
+     ],
+     "objectif_atteint": true
+    }
+   },
+   "eligible": false,
+   "relais": null,
+   "offre": {
+    "montant": 500,
+    "duree": 12,
+    "mensualite": 46,
+    "prime": 0.0,
+    "rythme": {
+     "pourcentage": 6,
+     "mini": 23,
+     "maxi": 69
+    }
+   },
+   "statut": "refuse",
+   "consentement": null,
+   "decision": "refuse",
+   "decision_heure": "19:01:55"
+  },
+  "ZYR-20261205-6EED15": {
+   "audit_id": "ZYR-20261205-6EED15",
+   "uid": "USR-BAYA",
+   "nom": "Khalti Baya · broderie · Béja",
+   "recu": "19:02",
+   "audit": {
+    "audit_id": "ZYR-20261205-6EED15",
+    "wallet_user_id": "USR-BAYA",
+    "horodatage_utc": "2026-12-05T18:02:21.982249+00:00",
+    "activite_declaree": "broderie_couture",
+    "inventaire": [],
+    "activite_detectee": null,
+    "valeur_stock_declaree_tnd": 275.0,
+    "valeur_stock_observee_tnd": 0.0,
+    "fourchette_stock_tnd": [
+     0.0,
+     0.0
+    ],
+    "confiance_vision": 0.0,
+    "ecart_stock_pct": null,
+    "comptage_produits": {
+     "declares": 5,
+     "vus": 0,
+     "prix_unitaire_tnd": 55.0,
+     "ok": false
+    },
+    "photos_vision": [],
+    "photos_hors_sujet": [],
+    "detection_ia_generee": null,
+    "coherence_activite": {
+     "score": 0,
+     "justification": "Analyse IA indisponible"
+    },
+    "qualite_photos": {
+     "score": 0,
+     "commentaire": ""
+    },
+    "anti_fraude": {
+     "score_risque_fraude": 0.0,
+     "alertes": [
+      "Analyse IA des photos indisponible : vérification par le conseiller",
+      "Défi photo non réussi : le code 184 n'apparaît sur aucune photo"
+     ],
+     "photos": [
+      {
+       "fichier": "machine.jpg",
+       "sha256": "2624c6368c2d2ca03a99d432d81d3645a75cda8ed16f573c7577b6b99db22238",
+       "phash": "9293f0f02c2a4fcf",
+       "doublon_de": null,
+       "exif_present": true,
+       "date_prise": "2026-12-05T18:59:45.254000",
+       "gps": {
+        "lat": 36.89647718162392,
+        "lon": 10.193426742141162
+       },
+       "distance_adresse_m": 10,
+       "fraicheur_ok": true,
+       "meme_lieu_que": null,
+       "heure_inhabituelle": false,
+       "source_position": "appareil"
+      },
+      {
+       "fichier": "tissus.jpg",
+       "sha256": "c82d32302205c91e34b422592fa7d3f3b9fd1c61cf3d9c0455614b7859b3bc3e",
+       "phash": "ec91bf9f54484c4a",
+       "doublon_de": null,
+       "exif_present": true,
+       "date_prise": "2026-12-05T18:59:45.254000",
+       "gps": {
+        "lat": 36.89647718162392,
+        "lon": 10.193426742141162
+       },
+       "distance_adresse_m": 10,
+       "fraicheur_ok": true,
+       "meme_lieu_que": null,
+       "heure_inhabituelle": false,
+       "source_position": "appareil"
+      },
+      {
+       "fichier": "produits.jpg",
+       "sha256": "c82d32302205c91e34b422592fa7d3f3b9fd1c61cf3d9c0455614b7859b3bc3e",
+       "phash": "ec91bf9f54484c4a",
+       "doublon_de": null,
+       "exif_present": true,
+       "date_prise": "2026-12-05T18:59:45.254000",
+       "gps": {
+        "lat": 36.89647718162392,
+        "lon": 10.193426742141162
+       },
+       "distance_adresse_m": 10,
+       "fraicheur_ok": true,
+       "meme_lieu_que": null,
+       "heure_inhabituelle": false,
+       "source_position": "appareil"
+      }
+     ]
+    },
+    "micro_assurance": {
+     "eligible": true,
+     "partenaire": "Assureur partenaire (via API)",
+     "valeur_assuree_tnd": 0.0,
+     "taux_annuel_indicatif": 0.02,
+     "prime_annuelle_tnd": 0.0,
+     "prime_mensuelle_tnd": 0.0,
+     "prelevement_wallet": {
+      "mode_recommande": "pourcentage_des_encaissements",
+      "option_mensuelle_fixe_tnd": 0.0,
+      "option_pourcentage_encaissements": 0.0,
+      "explication": "Prelevement automatique sur le wallet : la prime suit les rentrees d'argent (adapte aux revenus irreguliers)."
+     },
+     "mention": "Tarif indicatif de demonstration - tarification actuarielle a fournir par l'assureur."
+    },
+    "aide_decision": {
+     "recommandation": "visite_terrain_requise",
+     "raisons": [
+      "Analyse IA des photos indisponible : vérification par le conseiller",
+      "Défi photo non réussi : le code 184 n'apparaît sur aucune photo",
+      "Cohérence de l'activité faible (0.00)"
+     ],
+     "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"
+    },
+    "features_moteur_scoring": {
+     "nb_photos": 3,
+     "valeur_stock_declaree": 275.0,
+     "valeur_stock_observee": 0.0,
+     "ecart_stock_pct": null,
+     "coherence_activite": 0.0,
+     "photo_dupliquee": 0,
+     "exif_coherent": 1,
+     "distance_gps_m": 10,
+     "score_fraude_photo": 0.0
+    },
+    "defi_photo": {
+     "code": "184",
+     "codes_lus": [],
+     "reussi": false
+    },
+    "piste_audit": {
+     "mode_vision": "indisponible",
+     "erreur_vision": "RuntimeError : Quota Gemini épuisé sur toutes les clés et tous les modèles (nouvel essai dans 15 min)",
+     "modele_vision": null,
+     "version_prompt": "ziyara-v1.0",
+     "sha256_photos": [
+      "2624c6368c2d2ca03a99d432d81d3645a75cda8ed16f573c7577b6b99db22238",
+      "c82d32302205c91e34b422592fa7d3f3b9fd1c61cf3d9c0455614b7859b3bc3e",
+      "c82d32302205c91e34b422592fa7d3f3b9fd1c61cf3d9c0455614b7859b3bc3e"
+     ],
+     "protection_donnees": "Personnes ignorees par la vision ; consentement requis ; photos limitees a l'espace professionnel."
+    }
+   },
+   "paths": [
+    "data/uploads/5e83f888/machine.jpg",
+    "data/uploads/5e83f888/tissus.jpg",
+    "data/uploads/5e83f888/produits.jpg"
+   ],
+   "row": {
+    "wallet_user_id": "USR-BAYA",
+    "genre": "F",
+    "age": 62,
+    "zone": "rural",
+    "gouvernorat": "Beja",
+    "secteur": "broderie_couture",
+    "anciennete_wallet_mois": 5,
+    "nb_encaissements_mois": 18,
+    "montant_moyen_encaissement": 48.0,
+    "revenu_mensuel_wallet": 864.0,
+    "cv_encaissements": 0.78,
+    "ratio_retrait_cash": 0.72,
+    "nb_factures_payees_6m": 6,
+    "taux_factures_a_temps": 0.9,
+    "a_objectif_epargne": 1,
+    "epargne_mensuelle_moy": 15.0,
+    "regularite_epargne": 0.6,
+    "nb_contreparties_uniques": 22,
+    "recoit_diaspora": 0,
+    "nb_parrainages_actifs": 2,
+    "micro_assurance_active": 0,
+    "indice_eveil_financier": 39.4,
+    "montant_credit_demande": 1500,
+    "duree_mois": 12,
+    "nb_photos": 6,
+    "valeur_stock_declaree": 2600.0,
+    "valeur_stock_observee": 2450.0,
+    "ecart_stock_pct": 6.1,
+    "coherence_activite": 0.93,
+    "photo_dupliquee": 0,
+    "exif_coherent": 1,
+    "distance_gps_m": 35.0,
+    "score_fraude_photo": 0.02,
+    "defaut": 0
+   },
+   "avant": {
+    "proba_defaut": 0.0788,
+    "score_sanad": 569,
+    "palier": "Nano",
+    "plafond_tnd": 500,
+    "pd_max": 0.121,
+    "explications": {
+     "forces": [
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5711
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.24
+      },
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1907
+      }
+     ],
+     "freins": [
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.8848
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.5,
+       "impact": 0.3652
+      },
+      {
+       "variable": "score_fraude_photo",
+       "libelle": "Risque de fraude photo",
+       "valeur": 0.2,
+       "impact": 0.2559
+      }
+     ],
+     "toutes": [
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1907
+      },
+      {
+       "variable": "nb_encaissements_mois",
+       "libelle": "Nombre d'encaissements par mois",
+       "valeur": 18,
+       "impact": -0.0935
+      },
+      {
+       "variable": "montant_moyen_encaissement",
+       "libelle": "Montant moyen encaissé",
+       "valeur": 48.0,
+       "impact": -0.0561
+      },
+      {
+       "variable": "revenu_mensuel_wallet",
+       "libelle": "Revenu mensuel via le wallet",
+       "valeur": 864.0,
+       "impact": -0.0404
+      },
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.8848
+      },
+      {
+       "variable": "ratio_retrait_cash",
+       "libelle": "Part retirée en espèces",
+       "valeur": 0.72,
+       "impact": -0.0529
+      },
+      {
+       "variable": "nb_factures_payees_6m",
+       "libelle": "Factures payées via le wallet",
+       "valeur": 6,
+       "impact": 0.0556
+      },
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5711
+      },
+      {
+       "variable": "a_objectif_epargne",
+       "libelle": "Objectif d'épargne actif",
+       "valeur": 1,
+       "impact": 0.0
+      },
+      {
+       "variable": "epargne_mensuelle_moy",
+       "libelle": "Épargne mensuelle",
+       "valeur": 15.0,
+       "impact": -0.0023
+      },
+      {
+       "variable": "regularite_epargne",
+       "libelle": "Régularité de l'épargne",
+       "valeur": 0.6,
+       "impact": -0.0785
+      },
+      {
+       "variable": "nb_contreparties_uniques",
+       "libelle": "Diversité des clients",
+       "valeur": 22,
+       "impact": -0.0214
+      },
+      {
+       "variable": "recoit_diaspora",
+       "libelle": "Reçoit des transferts de la diaspora",
+       "valeur": 0,
+       "impact": -0.0247
+      },
+      {
+       "variable": "nb_parrainages_actifs",
+       "libelle": "Parrainages actifs",
+       "valeur": 2,
+       "impact": -0.0077
+      },
+      {
+       "variable": "micro_assurance_active",
+       "libelle": "Micro-assurance active",
+       "valeur": 0,
+       "impact": 0.0144
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.24
+      },
+      {
+       "variable": "montant_credit_demande",
+       "libelle": "Montant demandé",
+       "valeur": 1500,
+       "impact": -0.0098
+      },
+      {
+       "variable": "duree_mois",
+       "libelle": "Durée du crédit",
+       "valeur": 12,
+       "impact": -0.0007
+      },
+      {
+       "variable": "valeur_stock_observee",
+       "libelle": "Stock vu sur les photos",
+       "valeur": 0.0,
+       "impact": 0.2041
+      },
+      {
+       "variable": "ecart_stock_pct",
+       "libelle": "Écart stock déclaré / observé",
+       "valeur": 0.0,
+       "impact": -0.0637
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.5,
+       "impact": 0.3652
+      },
+      {
+       "variable": "photo_dupliquee",
+       "libelle": "Photo déjà utilisée ailleurs",
+       "valeur": 0,
+       "impact": 0.0
+      },
+      {
+       "variable": "exif_coherent",
+       "libelle": "Date et lieu des photos vérifiables",
+       "valeur": 0,
+       "impact": 0.0
+      },
+      {
+       "variable": "distance_gps_m",
+       "libelle": "Distance photo / adresse",
+       "valeur": 0.0,
+       "impact": -0.0419
+      },
+      {
+       "variable": "score_fraude_photo",
+       "libelle": "Risque de fraude photo",
+       "valeur": 0.2,
+       "impact": 0.2559
+      }
+     ],
+     "base": -2.7428582352687427
+    },
+    "contrefactuels": {
+     "score_actuel": 569,
+     "palier_actuel": "Nano",
+     "palier_cible": "Micro",
+     "plafond_cible_tnd": 1500,
+     "plan": [
+      {
+       "action": "Activer l'assurance de ton stock (quelques DT par mois)",
+       "score_apres": 577,
+       "palier_apres": "Nano"
+      },
+      {
+       "action": "Payer tes fournisseurs depuis ton wallet au lieu de retirer en espèces",
+       "score_apres": 584,
+       "palier_apres": "Nano"
+      },
+      {
+       "action": "Payer toutes tes factures (STEG, SONEDE, téléphone) à temps via le wallet",
+       "score_apres": 587,
+       "palier_apres": "Nano"
+      }
+     ],
+     "objectif_atteint": false
+    }
+   },
+   "apres": {
+    "proba_defaut": 0.0619,
+    "score_sanad": 584,
+    "palier": "Nano",
+    "plafond_tnd": 500,
+    "pd_max": 0.121,
+    "explications": {
+     "forces": [
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5882
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.2604
+      },
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1986
+      }
+     ],
+     "freins": [
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.9113
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.0,
+       "impact": 0.4731
+      },
+      {
+       "variable": "valeur_stock_observee",
+       "libelle": "Stock vu sur les photos",
+       "valeur": 0.0,
+       "impact": 0.2034
+      }
+     ],
+     "toutes": [
+      {
+       "variable": "anciennete_wallet_mois",
+       "libelle": "Ancienneté du wallet",
+       "valeur": 5,
+       "impact": -0.1986
+      },
+      {
+       "variable": "nb_encaissements_mois",
+       "libelle": "Nombre d'encaissements par mois",
+       "valeur": 18,
+       "impact": -0.0942
+      },
+      {
+       "variable": "montant_moyen_encaissement",
+       "libelle": "Montant moyen encaissé",
+       "valeur": 48.0,
+       "impact": -0.0522
+      },
+      {
+       "variable": "revenu_mensuel_wallet",
+       "libelle": "Revenu mensuel via le wallet",
+       "valeur": 864.0,
+       "impact": -0.0489
+      },
+      {
+       "variable": "cv_encaissements",
+       "libelle": "Irrégularité des rentrées d'argent",
+       "valeur": 0.78,
+       "impact": 0.9113
+      },
+      {
+       "variable": "ratio_retrait_cash",
+       "libelle": "Part retirée en espèces",
+       "valeur": 0.72,
+       "impact": -0.0601
+      },
+      {
+       "variable": "nb_factures_payees_6m",
+       "libelle": "Factures payées via le wallet",
+       "valeur": 6,
+       "impact": 0.0501
+      },
+      {
+       "variable": "taux_factures_a_temps",
+       "libelle": "Factures payées à temps",
+       "valeur": 0.9,
+       "impact": -0.5882
+      },
+      {
+       "variable": "a_objectif_epargne",
+       "libelle": "Objectif d'épargne actif",
+       "valeur": 1,
+       "impact": 0.0
+      },
+      {
+       "variable": "epargne_mensuelle_moy",
+       "libelle": "Épargne mensuelle",
+       "valeur": 15.0,
+       "impact": -0.0027
+      },
+      {
+       "variable": "regularite_epargne",
+       "libelle": "Régularité de l'épargne",
+       "valeur": 0.6,
+       "impact": -0.0911
+      },
+      {
+       "variable": "nb_contreparties_uniques",
+       "libelle": "Diversité des clients",
+       "valeur": 22,
+       "impact": -0.0232
+      },
+      {
+       "variable": "recoit_diaspora",
+       "libelle": "Reçoit des transferts de la diaspora",
+       "valeur": 0,
+       "impact": -0.0262
+      },
+      {
+       "variable": "nb_parrainages_actifs",
+       "libelle": "Parrainages actifs",
+       "valeur": 2,
+       "impact": -0.0077
+      },
+      {
+       "variable": "micro_assurance_active",
+       "libelle": "Micro-assurance active",
+       "valeur": 0,
+       "impact": 0.0144
+      },
+      {
+       "variable": "indice_eveil_financier",
+       "libelle": "Éveil financier (épargne, assurance, parrainage)",
+       "valeur": 39.4,
+       "impact": -0.2604
+      },
+      {
+       "variable": "montant_credit_demande",
+       "libelle": "Montant demandé",
+       "valeur": 1500,
+       "impact": -0.0077
+      },
+      {
+       "variable": "duree_mois",
+       "libelle": "Durée du crédit",
+       "valeur": 12,
+       "impact": -0.0006
+      },
+      {
+       "variable": "valeur_stock_observee",
+       "libelle": "Stock vu sur les photos",
+       "valeur": 0.0,
+       "impact": 0.2034
+      },
+      {
+       "variable": "ecart_stock_pct",
+       "libelle": "Écart stock déclaré / observé",
+       "valeur": 6.1,
+       "impact": -0.051
+      },
+      {
+       "variable": "coherence_activite",
+       "libelle": "Activité cohérente sur les photos",
+       "valeur": 0.0,
+       "impact": 0.4731
+      },
+      {
+       "variable": "photo_dupliquee",
+       "libelle": "Photo déjà utilisée ailleurs",
+       "valeur": 0,
+       "impact": 0.0
+      },
+      {
+       "variable": "exif_coherent",
+       "libelle": "Date et lieu des photos vérifiables",
+       "valeur": 1,
+       "impact": 0.0
+      },
+      {
+       "variable": "distance_gps_m",
+       "libelle": "Distance photo / adresse",
+       "valeur": 10,
+       "impact": -0.0297
+      },
+      {
+       "variable": "score_fraude_photo",
+       "libelle": "Risque de fraude photo",
+       "valeur": 0.0,
+       "impact": -0.0852
+      }
+     ],
+     "base": -2.7428582352687427
+    },
+    "contrefactuels": {
+     "score_actuel": 584,
+     "palier_actuel": "Nano",
+     "palier_cible": "Micro",
+     "plafond_cible_tnd": 1500,
+     "plan": [
+      {
+       "action": "Activer l'assurance de ton stock (quelques DT par mois)",
+       "score_apres": 592,
+       "palier_apres": "Nano"
+      },
+      {
+       "action": "Payer tes fournisseurs depuis ton wallet au lieu de retirer en espèces",
+       "score_apres": 599,
+       "palier_apres": "Micro"
+      }
+     ],
+     "objectif_atteint": true
+    }
+   },
+   "eligible": false,
+   "relais": null,
+   "offre": {
+    "montant": 500,
+    "duree": 12,
+    "mensualite": 46,
+    "prime": 0.0,
+    "rythme": {
+     "pourcentage": 6,
+     "mini": 23,
+     "maxi": 69
+    }
+   },
+   "statut": "verification",
+   "consentement": null,
+   "decision": null,
+   "decision_heure": null
+  }
+ }
+}

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4A6B3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Stouchi</title>
+<style>
+  :root { --v:#7FA05A; --vf:#4A6B3A; --vtf:#34502A; --acc:#E8C766; --clair:#EEF3E6; --or:#A67C1A; --sable:#E6DDC6; --a:#2B2B24; --g:#6B6A5E; --fond:#FAF6EC; --o:#C98A2B; }
+  .entete,.btn,.banniere,#splash,#login,#succes,.micro,.check b,.etape.fait b,.ecouter,.slot,.anneau { transition: background .7s ease, color .7s ease, border-color .7s ease; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; background:var(--vtf); transition:background .7s; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:var(--a); }
+  #app { position:relative; max-width:430px; height:100dvh; margin:0 auto; background:var(--fond); overflow:hidden; }
+  @media (min-width:500px){ #app{ height:880px; margin:20px auto; border-radius:44px; border:12px solid #111827; box-shadow:0 30px 60px rgba(0,0,0,.45);} }
+
+  .ecran { position:absolute; inset:0; display:flex; flex-direction:column; opacity:0; transform:translateX(40px);
+           pointer-events:none; transition:opacity .7s ease, transform .7s ease; overflow-y:auto; }
+  .ecran.actif { opacity:1; transform:none; pointer-events:auto; }
+  .ecran.sortie { opacity:0; transform:translateX(-40px); }
+  .pad { padding:18px 20px 28px; }
+
+  .barre { display:flex; justify-content:space-between; padding:10px 22px 0; font-size:.8rem; font-weight:600; color:#fff; }
+  .entete { background:linear-gradient(160deg,var(--vf),var(--v)); color:#fff; padding:6px 20px 26px; border-radius:0 0 28px 28px; }
+  .entete .haut { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
+  .logo { font-weight:900; font-size:1.45rem; letter-spacing:.3px; }
+  .logo span { color:var(--acc); }
+  .retour { background:rgba(255,255,255,.18); border:none; color:#fff; width:36px; height:36px; border-radius:12px; font-size:1.1rem; }
+
+  .btn { width:100%; border:none; border-radius:18px; padding:17px; font-size:1.08rem; font-weight:800; color:#fff;
+         background:var(--vf); box-shadow:0 8px 20px rgba(74,107,58,.28); transition:transform .12s; }
+  .btn:active { transform:scale(.97); }
+  .btn:disabled { background:#CBD5E1; box-shadow:none; color:#64748B; }
+  .btn.clair { background:#fff; color:var(--vf); box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  .lien { background:none; border:none; color:var(--vf); font-weight:700; text-decoration:underline; padding:12px; width:100%; }
+
+  .carte { background:#FFFDF8; border-radius:24px; padding:16px; box-shadow:0 4px 18px rgba(0,0,0,.05); }
+  .bulle { background:#FFFDF8; border-radius:22px 22px 22px 6px; padding:14px 16px; margin:12px 0; box-shadow:0 3px 12px rgba(0,0,0,.05);
+           animation:pop .45s ease both; }
+  .bulle.moi { background:#F6EBCB; border-radius:20px 20px 6px 20px; margin-left:28px; }
+  .ar { direction:rtl; text-align:right; font-size:1.3rem; line-height:1.95rem; font-weight:700; }
+  .fr { color:var(--g); font-size:.86rem; margin-top:6px; line-height:1.35; }
+  .ecouter { display:inline-flex; align-items:center; gap:6px; margin-top:8px; background:var(--clair); color:var(--vf);
+             border:none; border-radius:999px; padding:7px 13px; font-weight:700; font-size:.85rem; }
+  @keyframes pop { from{opacity:0; transform:translateY(14px) scale(.97);} to{opacity:1; transform:none;} }
+
+  /* Splash */
+  #splash { background:linear-gradient(160deg,var(--vtf),var(--v)); justify-content:center; align-items:center; color:#fff; }
+  #splash .grand { font-size:3rem; font-weight:900; animation:respire 1.6s ease infinite; }
+  #splash .grand span { color:var(--acc); }
+  @keyframes respire { 0%,100%{transform:scale(1);} 50%{transform:scale(1.06);} }
+
+  /* Login */
+  #login { background:linear-gradient(170deg,var(--vtf),var(--vf) 55%,var(--v)); color:#fff; align-items:center; }
+  .avatar { width:96px; height:96px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center;
+            font-size:3.2rem; margin:46px auto 12px; box-shadow:0 0 0 8px rgba(255,255,255,.15); }
+  .points { display:flex; gap:16px; justify-content:center; margin:22px 0 28px; }
+  .points i { width:16px; height:16px; border-radius:50%; border:2px solid #fff; transition:.2s; }
+  .points i.plein { background:#fff; transform:scale(1.15); }
+  .clavier { display:grid; grid-template-columns:repeat(3,72px); gap:16px 26px; justify-content:center; }
+  .clavier button { width:72px; height:72px; border-radius:50%; border:none; background:rgba(255,255,255,.16); color:#fff;
+                    font-size:1.6rem; font-weight:600; transition:background .15s; }
+  .clavier button:active { background:rgba(255,255,255,.35); }
+  .vide { visibility:hidden; }
+
+  /* Accueil */
+  .solde-lbl { opacity:.85; font-size:.9rem; margin-top:18px; }
+  .solde { font-size:2.5rem; font-weight:900; margin-top:2px; }
+  .solde small { font-size:1rem; font-weight:700; opacity:.85; }
+  .actions { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:-18px 20px 0; position:relative; }
+  .action { background:#fff; border-radius:18px; padding:12px 4px; text-align:center; font-size:.74rem; font-weight:700; color:var(--a);
+            box-shadow:0 6px 16px rgba(0,0,0,.08); border:none; }
+  .action b { display:block; font-size:1.45rem; margin-bottom:4px; }
+  .banniere { margin:18px 20px 0; border-radius:22px; padding:18px; color:#fff; position:relative; overflow:hidden;
+              background:linear-gradient(120deg,#8C6714,var(--or)); box-shadow:0 10px 24px rgba(140,103,20,.30); border:none; text-align:left; width:calc(100% - 40px); }
+  .banniere::after { content:""; position:absolute; top:0; left:-60%; width:50%; height:100%;
+                     background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent); animation:brille 2.8s ease infinite; }
+  @keyframes brille { 0%{left:-60%;} 60%,100%{left:120%;} }
+  .banniere .t1 { font-size:.78rem; font-weight:800; background:rgba(255,255,255,.2); display:inline-block; padding:3px 10px; border-radius:999px; }
+  .banniere .t2 { font-size:1.22rem; font-weight:900; margin-top:8px; }
+  .banniere .t3 { font-size:.86rem; opacity:.9; margin-top:3px; }
+  .ops { margin:18px 20px 24px; }
+  .ops h4 { margin:0 0 8px; }
+  .op { display:flex; justify-content:space-between; align-items:center; padding:13px 0; border-bottom:1px solid var(--sable); }
+  .op .l { font-size:1rem; font-weight:600; }
+  .op .d { font-size:.8rem; color:var(--g); }
+  .op .m { font-weight:800; }
+  .plus { color:var(--vf); } .moins { color:var(--a); }
+  .op.neuf { animation:surligne 2.5s ease; border-radius:12px; }
+  @keyframes surligne { 0%{background:var(--acc);} 100%{background:transparent;} }
+
+  /* Micro */
+  .micro-zone { display:flex; flex-direction:column; align-items:center; margin:18px 0 6px; }
+  .micro { width:110px; height:110px; border-radius:50%; border:none; background:var(--vf); color:#fff; font-size:2.8rem; position:relative;
+           box-shadow:0 12px 28px rgba(74,107,58,.4); }
+  .micro::before,.micro::after { content:""; position:absolute; inset:0; border-radius:50%; border:3px solid var(--v); animation:onde 2s ease-out infinite; }
+  .micro::after { animation-delay:1s; }
+  @keyframes onde { from{transform:scale(1); opacity:.8;} to{transform:scale(1.7); opacity:0;} }
+  .ondes { display:none; gap:5px; height:46px; align-items:center; margin-top:16px; }
+  .ondes.on { display:flex; }
+  .ondes i { width:6px; background:var(--v); border-radius:6px; animation:barre .9s ease-in-out infinite; }
+  .ondes i:nth-child(2){animation-delay:.1s}.ondes i:nth-child(3){animation-delay:.2s}.ondes i:nth-child(4){animation-delay:.3s}
+  .ondes i:nth-child(5){animation-delay:.4s}.ondes i:nth-child(6){animation-delay:.5s}.ondes i:nth-child(7){animation-delay:.6s}
+  @keyframes barre { 0%,100%{height:10px;} 50%{height:44px;} }
+  .aide { display:flex; align-items:center; gap:10px; background:#fff; border-radius:16px; padding:12px 14px; margin-top:12px; font-weight:700; }
+  .aide input { width:22px; height:22px; accent-color:var(--vf); }
+
+  /* Photos */
+  .slots { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0; }
+  .slot { aspect-ratio:3/4; border-radius:18px; border:2.5px dashed var(--acc); background:#fff; display:flex; flex-direction:column;
+          align-items:center; justify-content:center; font-size:.76rem; font-weight:700; color:var(--vf); position:relative; overflow:hidden; text-align:center; }
+  .slot b { font-size:1.9rem; }
+  .slot img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:pop .4s ease; }
+  .slot.ok { border:2.5px solid var(--v); }
+  .slot.ok::after { content:"✓"; position:absolute; top:6px; right:6px; width:24px; height:24px; border-radius:50%; background:var(--v);
+                    color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .slot input { position:absolute; inset:0; opacity:0; }
+
+  /* Analyse */
+  .scan { position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:16px 0; }
+  .scan img,.scan div { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:14px; background:var(--clair); }
+  .scan::after { content:""; position:absolute; left:0; right:0; height:4px; background:var(--v); box-shadow:0 0 18px var(--v);
+                 animation:balaye 1.6s ease-in-out infinite; border-radius:4px; }
+  @keyframes balaye { 0%{top:0;} 50%{top:calc(100% - 4px);} 100%{top:0;} }
+  .anneau { width:64px; height:64px; border-radius:50%; border:6px solid var(--clair); border-top-color:var(--vf); animation:tourne 1s linear infinite; margin:8px auto; }
+  @keyframes tourne { to{transform:rotate(360deg);} }
+  .check { display:flex; gap:10px; align-items:center; padding:10px 0; font-weight:600; opacity:0; transform:translateX(-12px); transition:.35s; }
+  .check.vu { opacity:1; transform:none; }
+  .check b { width:26px; height:26px; border-radius:50%; background:var(--v); color:#fff; display:flex; align-items:center; justify-content:center; flex:none; }
+  .check.ko b { background:var(--o); }
+
+  /* Offre */
+  .montant { text-align:center; font-size:3.4rem; font-weight:900; color:var(--vf); margin:4px 0; }
+  .ligne { display:flex; justify-content:space-between; padding:13px 2px; border-bottom:1px solid var(--sable); font-size:1.02rem; }
+  .ligne b { font-weight:800; }
+
+  /* Attente / succes */
+  .sablier { font-size:4rem; text-align:center; margin-top:40px; animation:bascule 2s ease-in-out infinite; }
+  @keyframes bascule { 0%,40%{transform:rotate(0);} 50%,90%{transform:rotate(180deg);} 100%{transform:rotate(360deg);} }
+  .etapes { margin-top:18px; }
+  .etape { display:flex; gap:12px; align-items:center; padding:10px 0; color:var(--g); font-weight:600; }
+  .etape b { width:28px; height:28px; border-radius:50%; background:#E5E7EB; display:flex; align-items:center; justify-content:center; color:#fff; flex:none; }
+  .etape.fait { color:var(--a); } .etape.fait b { background:var(--v); }
+  .etape.encours b { background:var(--o); animation:respire 1.2s infinite; }
+  #succes { background:linear-gradient(170deg,var(--vtf),var(--v)); color:#fff; }
+  .rond-ok { width:110px; height:110px; border-radius:50%; background:#fff; color:var(--vf); font-size:3.6rem; display:flex; align-items:center;
+             justify-content:center; margin:56px auto 14px; animation:rebond .8s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes rebond { from{transform:scale(0);} to{transform:scale(1);} }
+  .confetti { position:absolute; width:9px; height:14px; top:-20px; animation:tombe linear forwards; border-radius:2px; }
+  @keyframes tombe { to{ transform:translateY(960px) rotate(720deg); } }
+  .pied { text-align:center; font-size:.72rem; color:var(--g); margin-top:14px; }
+  .toast { position:absolute; left:50%; bottom:30px; transform:translateX(-50%) translateY(80px); background:var(--a); color:#fff; padding:11px 18px;
+           border-radius:14px; font-size:.86rem; font-weight:600; transition:.35s; z-index:9; white-space:nowrap; }
+  .toast.on { transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 1. Ecran de lancement -->
+  <section class="ecran actif" id="splash">
+    <div class="grand"><span class="nom-marque">stouchi</span><span>.</span></div>
+    <div style="opacity:.85;margin-top:8px">Ton argent, dans ta poche</div>
+  </section>
+
+  <!-- 2. Connexion -->
+  <section class="ecran" id="login">
+    <div class="barre" style="width:100%"><span class="heure"></span><span>📶 🔋</span></div>
+    <div class="avatar">👵</div>
+    <div style="font-size:1.35rem;font-weight:800">Bonjour Khalti Baya</div>
+    <div class="ar" style="text-align:center;font-size:1.15rem;margin-top:4px">عسلامة خالتي بيّة</div>
+    <div style="opacity:.8;font-size:.9rem;margin-top:10px">Entre ton code secret</div>
+    <div class="points" id="points"><i></i><i></i><i></i><i></i></div>
+    <div class="clavier" id="clavier"></div>
+    <div style="opacity:.6;font-size:.75rem;margin-top:18px">Démo : n'importe quel code à 4 chiffres</div>
+  </section>
+
+  <!-- 3. Accueil / compte -->
+  <section class="ecran" id="home">
+    <div class="entete">
+      <div class="barre" style="padding:4px 0 0"><span class="heure"></span><span>📶 🔋</span></div>
+      <div class="haut"><span class="logo"><span class="nom-marque" style="color:#fff">stouchi</span><span>.</span></span><span>👵 Khalti Baya</span></div>
+      <div class="solde-lbl">Mon solde</div>
+      <div class="solde"><span id="solde">0</span> <small>DT</small></div>
+    </div>
+    <div class="actions">
+      <button class="action" onclick="toast('Fonction du wallet (démo)')"><b>📤</b>Envoyer</button>
+      <button class="action" onclick="toast('Fonction du wallet (démo)')"><b>📥</b>Recevoir</button>
+      <button class="action" onclick="toast('Fonction du wallet (démo)')"><b>🧾</b>Factures</button>
+      <button class="action" onclick="toast('Fonction du wallet (démo)')"><b>🐖</b>Épargne</button>
+    </div>
+    <button class="banniere" onclick="va('demande')">
+      <span class="t1">✨ NOUVEAU · ZIYARA</span>
+      <div class="t2">Financer mon activité</div>
+      <div class="t3">Sans papiers, sans garantie, sans te déplacer →</div>
+    </button>
+    <div class="ops"><h4>Mes opérations</h4><div id="ops"></div></div>
+  </section>
+
+  <!-- 4. Demande vocale -->
+  <section class="ecran" id="demande">
+    <div class="entete" style="padding-bottom:18px">
+      <div class="haut"><button class="retour" onclick="va('home')">←</button><span class="logo">ZIYARA</span><span style="width:36px"></span></div>
+    </div>
+    <div class="pad">
+      <div id="b-accueil"></div>
+      <label class="aide"><input type="checkbox" id="aide"> 🤝 Mon petit-fils m'aide</label>
+      <div class="micro-zone">
+        <button class="micro" id="micro" onclick="ecoute()">🎙️</button>
+        <div class="ondes" id="ondes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div style="color:var(--g);font-weight:700;margin-top:10px" id="micro-txt">Appuie et parle</div>
+      </div>
+      <div id="b-dialogue"></div>
+      <button class="btn" id="vers-photos" style="display:none" onclick="va('photos')">📸 Montrer mon atelier</button>
+    </div>
+  </section>
+
+  <!-- 5. Photos -->
+  <section class="ecran" id="photos">
+    <div class="entete" style="padding-bottom:18px">
+      <div class="haut"><button class="retour" onclick="va('demande')">←</button><span class="logo">ZIYARA</span><span style="width:36px"></span></div>
+    </div>
+    <div class="pad">
+      <div id="b-photo"></div>
+      <div class="slots" id="slots"></div>
+      <button class="btn" id="envoyer" disabled onclick="envoyer(false)">Envoyer mes photos</button>
+      <button class="lien" onclick="envoyer(true)">Pas de caméra ? Utiliser les photos de démo</button>
+    </div>
+  </section>
+
+  <!-- 6. Analyse -->
+  <section class="ecran" id="analyse">
+    <div class="pad" style="padding-top:40px">
+      <div class="anneau"></div>
+      <h2 style="text-align:center;margin:6px 0 0">ZIYARA vérifie ton atelier…</h2>
+      <div style="text-align:center;color:var(--g);font-size:.9rem">L'IA remplace la visite de l'agent</div>
+      <div class="scan" id="scan"></div>
+      <div class="carte" id="checks"></div>
+    </div>
+  </section>
+
+  <!-- 7. Offre -->
+  <section class="ecran" id="offre">
+    <div class="entete" style="padding-bottom:18px">
+      <div class="haut"><span style="width:36px"></span><span class="logo">ZIYARA</span><span style="width:36px"></span></div>
+    </div>
+    <div class="pad" id="offre-contenu"></div>
+  </section>
+
+  <!-- 8. Attente -->
+  <section class="ecran" id="attente">
+    <div class="pad">
+      <div class="sablier">⏳</div>
+      <h2 style="text-align:center;margin:8px 0 0">Ta demande est chez l'agent</h2>
+      <div style="text-align:center;color:var(--g)">Pas besoin de te déplacer. Réponse aujourd'hui.</div>
+      <div class="carte etapes">
+        <div class="etape fait"><b>✓</b>Demande faite à la voix</div>
+        <div class="etape fait"><b>✓</b>Atelier vérifié par photos</div>
+        <div class="etape fait"><b>✓</b>Contrat compris et accepté</div>
+        <div class="etape encours" id="et-agent"><b>…</b>Validation par l'agent</div>
+        <div class="etape" id="et-argent"><b>💸</b>Argent sur ton wallet</div>
+      </div>
+      <div class="pied">Propulsé par ZIYARA · l'IA prépare, l'humain décide</div>
+    </div>
+  </section>
+
+  <!-- 9. Succes -->
+  <section class="ecran" id="succes">
+    <div class="pad" style="text-align:center">
+      <div class="rond-ok">✓</div>
+      <div style="font-size:1.2rem;font-weight:700;opacity:.9">Crédit accordé</div>
+      <div style="font-size:3.2rem;font-weight:900" id="recu">+0 DT</div>
+      <div style="opacity:.85;margin-top:16px">Nouveau solde</div>
+      <div style="font-size:2rem;font-weight:900" id="nouveau-solde">0 DT</div>
+      <div id="b-bravo" style="text-align:left;color:var(--a)"></div>
+      <button class="btn clair" onclick="retourCompte()">Retour à mon compte</button>
+    </div>
+  </section>
+
+  <!-- 10. Verification humaine -->
+  <section class="ecran" id="verif">
+    <div class="pad" style="padding-top:50px">
+      <div style="font-size:4rem;text-align:center">📞</div>
+      <h2 style="text-align:center">Un conseiller va te contacter</h2>
+      <div id="b-verif"></div>
+      <button class="btn" onclick="retourCompte()">Retour à mon compte</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+const UID = "USR-BAYA";
+let MSG = {}, compte = null, resultat = null, photos = [null, null, null], ecranActuel = "splash", suivi = null, audio = null;
+const $ = (id) => document.getElementById(id);
+
+// ---------- utilitaires ----------
+function heure() { const d = new Date(); document.querySelectorAll(".heure").forEach(e => e.textContent = d.toTimeString().slice(0, 5)); }
+setInterval(heure, 10000); heure();
+function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); setTimeout(() => e.classList.remove("on"), 2200); }
+function dt(x) { return Number(x).toLocaleString("fr-FR", { minimumFractionDigits: 3, maximumFractionDigits: 3 }); }
+function compteur(el, de, a, duree = 1200, fmt = dt) {
+  const t0 = performance.now();
+  function pas(t) { const p = Math.min(1, (t - t0) / duree), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(de + (a - de) * e); if (p < 1) requestAnimationFrame(pas); }
+  requestAnimationFrame(pas);
+}
+function joue(cle) {
+  try { if (audio) audio.pause(); audio = new Audio("/audio/" + cle + ".mp3"); audio.play().catch(() => {}); } catch (e) {}
+}
+function bulle(cible, cle, moi = false, valeurs = null, son = true) {
+  let m = valeurs || MSG[cle]; if (!m) return;
+  const d = document.createElement("div");
+  d.className = "bulle" + (moi ? " moi" : "");
+  d.innerHTML = `<div class="ar">${m.ar}</div><div class="fr">${m.fr}</div>` +
+    (moi ? "" : `<button class="ecouter" onclick="joue('${cle}')">🔊 Écouter</button>`);
+  $(cible).appendChild(d);
+  if (son && !moi) joue(cle);
+}
+function va(id) {
+  const ancien = $(ecranActuel), nouveau = $(id);
+  ancien.classList.remove("actif"); ancien.classList.add("sortie");
+  setTimeout(() => ancien.classList.remove("sortie"), 700);
+  nouveau.classList.add("actif"); nouveau.scrollTop = 0; ecranActuel = id;
+  if (id === "demande") entreeDemande();
+  if (id === "photos") entreePhotos();
+}
+
+
+// ---------- 1-2. Lancement et connexion ----------
+fetch("/v1/messages").then(r => r.json()).then(m => MSG = m);
+setTimeout(() => va("login"), 1600);
+let code = "";
+const touches = ["1","2","3","4","5","6","7","8","9","","0","⌫"];
+touches.forEach(t => {
+  const b = document.createElement("button"); b.textContent = t; if (!t) b.className = "vide";
+  b.onclick = () => {
+    if (t === "⌫") code = code.slice(0, -1); else if (code.length < 4) code += t;
+    document.querySelectorAll("#points i").forEach((p, i) => p.classList.toggle("plein", i < code.length));
+    if (code.length === 4) setTimeout(connexion, 250);
+  };
+  $("clavier").appendChild(b);
+});
+async function connexion() {
+  compte = await (await fetch("/v1/compte/" + UID)).json();
+  afficheCompte(0);
+  va("home");
+}
+function afficheCompte(depuis, neuf = false) {
+  compteur($("solde"), depuis, compte.solde);
+  $("ops").innerHTML = compte.operations.map((o, i) =>
+    `<div class="op ${neuf && i === 0 ? "neuf" : ""}"><div><div class="l">${o.libelle}</div><div class="d">${o.date}</div></div>
+     <div class="m ${o.montant >= 0 ? "plus" : "moins"}">${o.montant >= 0 ? "+" : ""}${dt(o.montant)}</div></div>`).join("");
+}
+
+// ---------- 4. Demande a la voix ----------
+let demandeFaite = false;
+function entreeDemande() {
+  if ($("b-accueil").children.length === 0) bulle("b-accueil", "accueil");
+}
+function ecoute() {
+  if (demandeFaite) return;
+  $("ondes").classList.add("on"); $("micro-txt").textContent = "Je t'écoute…";
+  setTimeout(() => {
+    $("ondes").classList.remove("on"); $("micro-txt").textContent = "Compris !";
+    bulle("b-dialogue", "demande", true);
+    setTimeout(() => { bulle("b-dialogue", "compris"); $("vers-photos").style.display = "block"; }, 900);
+    demandeFaite = true;
+  }, 2600);
+}
+
+// ---------- 5. Photos ----------
+const LIBELLES = [["🧵", "La machine"], ["🧶", "Tissus et fils"], ["👜", "Produits finis"]];
+function entreePhotos() {
+  if ($("b-photo").children.length === 0) bulle("b-photo", "photo");
+  if ($("slots").children.length) return;
+  LIBELLES.forEach(([ic, lib], i) => {
+    const s = document.createElement("label"); s.className = "slot"; s.id = "slot" + i;
+    s.innerHTML = `<b>${ic}</b>${lib}<input type="file" accept="image/*" capture="environment">`;
+    s.querySelector("input").onchange = (e) => prendPhoto(i, e.target.files[0]);
+    $("slots").appendChild(s);
+  });
+}
+function reduit(fichier) {      // redimensionne la photo sur le telephone (envoi rapide)
+  return new Promise((ok) => {
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1280 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = img.width * k; c.height = img.height * k;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => ok(b || fichier), "image/jpeg", 0.85);
+    };
+    img.onerror = () => ok(fichier);
+    img.src = URL.createObjectURL(fichier);
+  });
+}
+async function prendPhoto(i, f) {
+  if (!f) return;
+  photos[i] = await reduit(f);
+  const s = $("slot" + i); s.classList.add("ok");
+  let im = s.querySelector("img"); if (!im) { im = document.createElement("img"); s.appendChild(im); }
+  im.src = URL.createObjectURL(photos[i]);
+  $("envoyer").disabled = !photos.some(Boolean);
+}
+
+// ---------- 6. Envoi + analyse ----------
+async function envoyer(demo) {
+  va("analyse");
+  $("scan").innerHTML = (demo || !photos.some(Boolean))
+    ? "<div></div><div></div><div></div>"
+    : photos.filter(Boolean).map(p => `<img src="${URL.createObjectURL(p)}">`).join("");
+  $("checks").innerHTML = "";
+  const fd = new FormData();
+  fd.append("uid", UID); fd.append("aide", $("aide").checked); fd.append("demo", demo);
+  if (!demo) photos.filter(Boolean).forEach((p, i) => fd.append("photos", p, "photo" + i + ".jpg"));
+  const debut = Date.now();
+  try {
+    resultat = await (await fetch("/v1/demande", { method: "POST", body: fd })).json();
+  } catch (e) { toast("Connexion impossible avec le serveur"); va("photos"); return; }
+  const attente = Math.max(0, 1800 - (Date.now() - debut));
+  setTimeout(() => {
+    resultat.controles.forEach((c, i) => {
+      const d = document.createElement("div"); d.className = "check" + (c.ok ? "" : " ko");
+      d.innerHTML = `<b>${c.ok ? "✓" : "!"}</b>${c.texte}`; $("checks").appendChild(d);
+      setTimeout(() => d.classList.add("vu"), 120 + i * 650);
+    });
+    setTimeout(afficheOffre, 600 + resultat.controles.length * 650 + 700);
+  }, attente);
+}
+
+// ---------- 7. Offre ----------
+function afficheOffre() {
+  const c = $("offre-contenu"); c.innerHTML = "";
+  if (!resultat.eligible) {
+    va("verif"); $("b-verif").innerHTML = ""; bulle("b-verif", "verification", false, resultat.verification); return;
+  }
+  const o = resultat.offre;
+  c.innerHTML = `
+    <div style="text-align:center;color:var(--g);font-weight:700">Tu peux recevoir</div>
+    <div class="montant"><span id="m-offre">0</span> DT</div>
+    <div class="carte" style="margin-top:8px">
+      <div class="ligne"><span>📅 Remboursement</span><b>${o.duree} mois</b></div>
+      <div class="ligne"><span>💳 Chaque mois</span><b>≈ ${o.mensualite} DT</b></div>
+      <div class="ligne"><span>🛡️ Ton stock assuré</span><b>${o.prime} DT / mois</b></div>
+      <div class="ligne" style="border:none"><span>🚫 Frais cachés</span><b>0</b></div>
+    </div>
+    <div id="b-resume"></div><div id="b-relais"></div>
+    <button class="btn" id="accepte">✅ نعم — J'accepte</button>
+    <div class="pied">Montants indicatifs (taux de démo 20 %), confirmés par l'institution partenaire.</div>`;
+  va("offre");
+  compteur($("m-offre"), 0, o.montant, 1300, v => Math.round(v).toLocaleString("fr-FR"));
+  bulle("b-resume", "resume", false, resultat.resume);
+  const bouton = $("accepte");
+  if (resultat.relais) {
+    bulle("b-relais", "relais", false, resultat.relais, false);
+    const l = document.createElement("label"); l.className = "aide";
+    l.innerHTML = `<input type="checkbox" id="moi"> C'est moi, Baya, qui confirme`;
+    $("b-relais").appendChild(l); bouton.disabled = true;
+    $("moi").onchange = (e) => bouton.disabled = !e.target.checked;
+  }
+  bouton.onclick = accepter;
+}
+
+// ---------- 8. Attente de l'agent ----------
+async function accepter() {
+  await fetch(`/v1/demande/${resultat.audit_id}/accepter`, { method: "POST" });
+  va("attente");
+  clearInterval(suivi);
+  suivi = setInterval(async () => {
+    const s = await (await fetch(`/v1/demande/${resultat.audit_id}`)).json();
+    if (s.decision === "valide") { clearInterval(suivi); succes(s); }
+    else if (s.decision) { clearInterval(suivi); va("verif"); $("b-verif").innerHTML = ""; bulle("b-verif", "verification"); }
+  }, 2000);
+}
+
+// ---------- 9. Succes ----------
+function succes(s) {
+  $("et-agent").className = "etape fait"; $("et-agent").querySelector("b").textContent = "✓";
+  setTimeout(() => {
+    va("succes");
+    compteur($("recu"), 0, s.montant, 1300, v => "+" + Math.round(v).toLocaleString("fr-FR") + " DT");
+    compteur($("nouveau-solde"), compte.solde, s.solde, 1800, v => dt(v) + " DT");
+    confettis();
+    $("b-bravo").innerHTML = ""; setTimeout(() => bulle("b-bravo", "encouragement"), 1400);
+  }, 900);
+}
+function confettis() {
+  const couleurs = ["#E8C766", "#FAF6EC", "#FFFFFF", "#B5CC93", "#D9B44A"];
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement("div"); c.className = "confetti";
+    c.style.left = Math.random() * 100 + "%"; c.style.background = couleurs[i % couleurs.length];
+    c.style.animationDuration = 2 + Math.random() * 2 + "s"; c.style.animationDelay = Math.random() * .6 + "s";
+    $("succes").appendChild(c); setTimeout(() => c.remove(), 4800);
+  }
+}
+async function retourCompte() {
+  const avant = compte.solde;
+  compte = await (await fetch("/v1/compte/" + UID)).json();
+  afficheCompte(avant, compte.solde !== avant);
+  va("home");
+}
+</script>
+</body>
+</html>
