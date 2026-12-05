@@ -1,0 +1,101 @@
+{
+  "audit_id": "ZYR-20261205-CE2F87",
+  "wallet_user_id": "USR-BAYA",
+  "horodatage_utc": "2026-12-05T21:16:58.602836+00:00",
+  "activite_declaree": "broderie_couture",
+  "inventaire": [],
+  "activite_detectee": null,
+  "valeur_stock_declaree_tnd": 2600,
+  "valeur_stock_observee_tnd": 0.0,
+  "fourchette_stock_tnd": [
+    0.0,
+    0.0
+  ],
+  "confiance_vision": 0.0,
+  "ecart_stock_pct": null,
+  "comptage_produits": null,
+  "photos_vision": [],
+  "photos_hors_sujet": [],
+  "verification_photos": {
+    "type_image": null,
+    "indisponible": false,
+    "a_reprendre": [],
+    "photos": []
+  },
+  "detection_ia_generee": null,
+  "coherence_activite": {
+    "score": 0,
+    "justification": "Vérification simple"
+  },
+  "qualite_photos": {
+    "score": 0,
+    "commentaire": ""
+  },
+  "anti_fraude": {
+    "score_risque_fraude": 0.15,
+    "alertes": [
+      "1/1 photo(s) sans date ni position vérifiable"
+    ],
+    "photos": [
+      {
+        "fichier": "_check_fraude.jpg",
+        "sha256": "f02b59c9c2603c46da7282aaf593fb180a9fa0a211df474fdbf76587d2dd798f",
+        "phash": "8000000000000000",
+        "doublon_de": null,
+        "exif_present": false,
+        "date_prise": null,
+        "gps": null,
+        "distance_adresse_m": null,
+        "fraicheur_ok": null,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": null,
+        "capture_ecran_probable": false
+      }
+    ]
+  },
+  "micro_assurance": {
+    "eligible": true,
+    "partenaire": "Assureur partenaire (via API)",
+    "valeur_assuree_tnd": 0.0,
+    "taux_annuel_indicatif": 0.02,
+    "prime_annuelle_tnd": 0.0,
+    "prime_mensuelle_tnd": 0.0,
+    "prelevement_wallet": {
+      "mode_recommande": "pourcentage_des_encaissements",
+      "option_mensuelle_fixe_tnd": 0.0,
+      "option_pourcentage_encaissements": 0.0,
+      "explication": "Prelevement automatique sur le wallet : la prime suit les rentrees d'argent (adapte aux revenus irreguliers)."
+    },
+    "mention": "Tarif indicatif de demonstration - tarification actuarielle a fournir par l'assureur."
+  },
+  "aide_decision": {
+    "recommandation": "eligible_sans_visite",
+    "raisons": [
+      "Photos authentiques, prises chez la cliente, aucun signal de fraude"
+    ],
+    "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"
+  },
+  "features_moteur_scoring": {
+    "nb_photos": 1,
+    "valeur_stock_declaree": 2600,
+    "valeur_stock_observee": 0.0,
+    "ecart_stock_pct": null,
+    "coherence_activite": 0.0,
+    "photo_dupliquee": 0,
+    "exif_coherent": 0,
+    "distance_gps_m": 0,
+    "score_fraude_photo": 0.15
+  },
+  "defi_photo": null,
+  "piste_audit": {
+    "mode_vision": "simple",
+    "erreur_vision": null,
+    "modele_vision": null,
+    "version_prompt": "ziyara-v1.0",
+    "sha256_photos": [
+      "f02b59c9c2603c46da7282aaf593fb180a9fa0a211df474fdbf76587d2dd798f"
+    ],
+    "protection_donnees": "Personnes ignorees par la vision ; consentement requis ; photos limitees a l'espace professionnel."
+  }
+}

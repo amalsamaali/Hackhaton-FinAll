@@ -7,10 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
-<title>Stouchi</title>
+<title></title>
 <style>
   :root { --o:#4A6B3A; --oc:#7FA05A; --of:#34502A; --or:#A67C1A; --orc:#E8C766; --creme:#FAF6EC; --sable:#E6DDC6;
-          --pale:#EEF3E6; --encre:#2B2B24; --gris:#6B6A5E; --ambre:#C98A2B; --blanc:#FFFDF8; }
+          --pale:#EEF3E6; --encre:#2B2B24; --gris:#6B6A5E; --ambre:#C98A2B; --blanc:#FFFDF8; --rayon:20px; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { margin:0; height:100%; background:var(--of); color:var(--encre);
               font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
@@ -29,7 +29,7 @@
   .centre { text-align:center; }
   .petit { color:var(--gris); font-size:.9rem; }
 
-  .btn { width:100%; border:none; border-radius:20px; padding:18px; font-size:1.1rem; font-weight:800; color:#fff;
+  .btn { width:100%; border:none; border-radius:var(--rayon); padding:18px; font-size:1.1rem; font-weight:800; color:#fff;
          background:var(--o); box-shadow:0 8px 20px rgba(74,107,58,.28); transition:transform .15s, background .4s; }
   .btn:active { transform:scale(.97); }
   .btn:disabled { background:#CFC8B4; box-shadow:none; color:#7A7465; }
@@ -79,7 +79,35 @@
   .op.neuf { animation:surligne 2.6s ease; border-radius:12px; }
   @keyframes surligne { 0%{background:var(--orc);} 100%{background:transparent;} }
 
-  /* Barre ZIYARA */
+  /* Notifications */
+  .haut .droite { display:flex; align-items:center; gap:12px; }
+  .cloche { position:relative; background:rgba(255,255,255,.16); border:none; color:#fff; width:44px; height:44px; border-radius:50%; font-size:1.25rem; }
+  .cloche .pastille { position:absolute; top:-3px; right:-3px; min-width:22px; height:22px; padding:0 5px; border-radius:999px;
+                      background:var(--ambre); color:#fff; font-size:.72rem; font-weight:900; display:none; align-items:center; justify-content:center; }
+  .cloche .pastille.on { display:flex; }
+  .cloche.tremble { animation:tremble .6s ease; }
+  @keyframes tremble { 0%,100%{transform:rotate(0);} 20%{transform:rotate(-14deg);} 40%{transform:rotate(12deg);} 60%{transform:rotate(-8deg);} 80%{transform:rotate(5deg);} }
+  .banniere { position:absolute; top:-170px; left:14px; right:14px; background:var(--blanc); border:2px solid var(--orc);
+              border-radius:20px; padding:14px 16px; display:flex; gap:12px; align-items:center; box-shadow:0 14px 34px rgba(0,0,0,.22);
+              transition:top .6s cubic-bezier(.2,1,.3,1); z-index:11; }
+  .banniere.on { top:14px; }
+  .banniere .bi { font-size:1.9rem; }
+  .banniere .bt b { display:block; font-size:1.05rem; font-weight:900; line-height:1.3; }
+  .banniere .bt small { color:var(--gris); font-size:.82rem; }
+  .notif { display:flex; gap:12px; align-items:flex-start; background:var(--blanc); border-radius:18px; padding:15px 16px; margin:10px 0;
+           box-shadow:0 3px 12px rgba(0,0,0,.05); border:2px solid transparent; }
+  .notif.neuve { border-color:var(--orc); }
+  .notif .ni { font-size:1.8rem; flex:none; }
+  .notif .nt b { display:block; font-size:1.12rem; font-weight:900; line-height:1.35; }
+  .notif .nt .nar { direction:rtl; color:var(--gris); font-weight:700; font-size:.98rem; margin-top:4px; }
+  .notif .nt time { font-size:.75rem; color:var(--gris); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ecran, .banniere, .feuille { transition:none; }
+    .cloche.tremble { animation:none; }
+  }
+
+  /* Barre du parcours */
   .barre-z { display:flex; align-items:center; justify-content:space-between; padding:16px 20px 6px; }
   .retour { background:var(--pale); border:none; width:40px; height:40px; border-radius:14px; font-size:1.2rem; color:var(--o); }
   .etapes { display:flex; gap:6px; padding:0 24px; }
@@ -99,14 +127,11 @@
   @keyframes barre { 0%,100%{height:10px;} 50%{height:38px;} }
   .dit { background:#F6EBCB; border-radius:22px; padding:16px 18px; font-size:1.1rem; font-weight:700; animation:monte .6s ease both; }
   @keyframes monte { from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:none;} }
-  .aide { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:16px; font-weight:700; color:var(--gris); }
-  .aide input { width:22px; height:22px; accent-color:var(--o); }
-
   /* Photos */
   .cases { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:28px 0 18px; }
   .case { aspect-ratio:3/4; border-radius:22px; border:2.5px dashed var(--orc); background:var(--blanc); display:flex; flex-direction:column;
           align-items:center; justify-content:center; font-size:2.4rem; position:relative; overflow:hidden; }
-  .case span { font-size:.78rem; font-weight:800; color:var(--o); margin-top:6px; }
+  .case span { font-size:.78rem; font-weight:800; color:var(--o); margin-top:6px; padding:0 4px; text-align:center; }
   .case img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:monte .4s ease; }
   .case.ok { border:2.5px solid var(--o); }
   .case.ok::after { content:"✓"; position:absolute; top:7px; right:7px; width:26px; height:26px; border-radius:50%; background:var(--o);
@@ -145,7 +170,7 @@
            padding:11px 18px; border-radius:14px; font-size:.88rem; font-weight:700; transition:.4s; z-index:9; white-space:nowrap; }
   .toast.on { transform:translateX(-50%) translateY(0); }
 
-  /* Rafi9a : bulles de reponse et chat */
+  /* Assistante : bulles de reponse et chat */
   .rep { background:var(--blanc); border-radius:22px 22px 22px 6px; padding:14px 16px; text-align:left; margin-top:14px;
          box-shadow:0 3px 12px rgba(0,0,0,.05); animation:monte .5s ease both; }
   .rep .qui { font-size:.78rem; font-weight:800; color:var(--or); margin-bottom:4px; }
@@ -205,146 +230,150 @@
 <div id="app">
 
   <section class="ecran actif" id="lancement">
-    <div class="logo-g">stouchi<span>.</span></div>
+    <div class="logo-g" data-hote></div>
   </section>
 
   <section class="ecran" id="connexion">
     <div class="avatar">👵</div>
-    <div style="font-size:1.4rem;font-weight:800">Bonjour Khalti Baya</div>
-    <div class="ar" style="color:#E6EEDC">عسلامة خالتي بيّة</div>
+    <div style="font-size:1.4rem;font-weight:800" data-main="connexion_bonjour"></div>
+    <div class="ar" style="color:#E6EEDC" data-alt="connexion_bonjour"></div>
     <div class="points" id="points"><i></i><i></i><i></i><i></i></div>
     <div class="clavier" id="clavier"></div>
   </section>
 
   <section class="ecran" id="compte">
     <div class="entete">
-      <div class="haut"><span class="logo">stouchi<span>.</span></span><span>👵 Khalti Baya</span></div>
+      <div class="haut">
+        <span class="logo"><span data-logo></span> <span data-hote></span></span>
+        <span class="droite">👵 <span data-nom></span>
+          <button class="cloche" id="cloche" onclick="ouvreNotifs()" aria-label="Notifications">🔔<i class="pastille" id="badge-nb">0</i></button>
+        </span>
+      </div>
       <div class="solde"><span id="solde">0</span> <small>DT</small></div>
     </div>
     <div class="raccourcis">
-      <button class="raccourci" onclick="toast('Fonction du wallet')">📤<span>Envoyer</span></button>
-      <button class="raccourci" onclick="toast('Fonction du wallet')">📥<span>Recevoir</span></button>
-      <button class="raccourci" onclick="toast('Fonction du wallet')">🧾<span>Factures</span></button>
-      <button class="raccourci" onclick="toast('Fonction du wallet')">🐖<span>Épargne</span></button>
+      <button class="raccourci" onclick="tToast('compte_toast_wallet')">📤<span data-main="compte_envoyer"></span></button>
+      <button class="raccourci" onclick="tToast('compte_toast_wallet')">📥<span data-main="compte_recevoir"></span></button>
+      <button class="raccourci" onclick="tToast('compte_toast_wallet')">🧾<span data-main="compte_factures"></span></button>
+      <button class="raccourci" onclick="tToast('compte_toast_wallet')">🐖<span data-main="compte_epargne"></span></button>
     </div>
     <button class="module" onclick="va('besoin')">
-      <span class="badge">✦ ZIYARA</span>
-      <div class="titre">Crédit sans visite</div>
-      <div class="petit">Sans papiers. Sans garantie. Depuis chez toi.</div>
-      <span class="go">Commencer →</span>
+      <span class="badge" data-main="module_badge"></span>
+      <div class="titre" data-main="module_titre"></div>
+      <div class="petit" data-main="module_sous"></div>
+      <span class="go" data-main="module_go"></span>
     </button>
     <div class="ops" id="ops"></div>
   </section>
 
-  <!-- Parcours ZIYARA -->
+  <!-- Parcours du service -->
   <section class="ecran" id="besoin">
-    <div class="barre-z"><button class="retour" onclick="va('compte')">←</button><span class="badge">✦ ZIYARA</span><span style="width:40px"></span></div>
+    <div class="barre-z"><button class="retour" onclick="va('compte')">←</button><span class="badge" data-main="module_badge"></span><span style="width:40px"></span></div>
     <div class="etapes"><i class="fait"></i><i></i><i></i><i></i></div>
     <div class="corps centre">
-      <h1>Dis-moi ce dont tu as besoin</h1>
-      <div class="ar">قلّي شنوّة تحتاج</div>
-      <div><button class="son" onclick="joue('accueil')">🔊 Écouter</button></div>
+      <h1 data-main="besoin_titre"></h1>
+      <div class="ar" data-alt="besoin_titre"></div>
+      <div><button class="son" onclick="joue('accueil')" data-main="bouton_ecouter"></button></div>
       <button class="micro" id="micro" onclick="ecoute('besoin')">🎙️</button>
       <div class="ondes" id="ondes"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="ecoute-live" id="live"></div>
       <div class="saisie" id="saisie-besoin" style="display:none">
-        <input id="txt-besoin" placeholder="نحب نشري قماش…" dir="auto">
+        <input id="txt-besoin" data-ph="besoin_placeholder" dir="auto">
         <button onclick="envoyerTexte('besoin')">➤</button>
       </div>
       <div class="choix-besoin" id="choix-besoin">
-        <button onclick="choixBesoin('نحب نشري قماش وخيط للخدمة')">🧶<span>Tissus et fils</span></button>
-        <button onclick="choixBesoin('نحب نشري ماكينة خياطة')">🧵<span>Une machine</span></button>
-        <button onclick="choixBesoin('عندي كوموند كبيرة ونحتاج فلوس باش نخدمها')">📦<span>Une commande</span></button>
+        <button onclick="choixBesoin(T.besoin_choix1_texte)">🧶<span data-main="besoin_choix1"></span></button>
+        <button onclick="choixBesoin(T.besoin_choix2_texte)">🧵<span data-main="besoin_choix2"></span></button>
+        <button onclick="choixBesoin(T.besoin_choix3_texte)">📦<span data-main="besoin_choix3"></span></button>
       </div>
       <div id="dit"></div>
       <div class="pousse"></div>
-      <label class="aide"><input type="checkbox" id="aide"> 🤝 Mon petit-fils m'aide</label>
-      <button class="btn" id="suite1" style="display:none;margin-top:16px" onclick="va('atelier')">Continuer</button>
+      <button class="btn" id="suite1" style="display:none;margin-top:16px" onclick="va('atelier')" data-main="bouton_continuer"></button>
     </div>
   </section>
 
   <section class="ecran" id="atelier">
-    <div class="barre-z"><button class="retour" onclick="va('besoin')">←</button><span class="badge">✦ ZIYARA</span><span style="width:40px"></span></div>
+    <div class="barre-z"><button class="retour" onclick="va('besoin')">←</button><span class="badge" data-main="module_badge"></span><span style="width:40px"></span></div>
     <div class="etapes"><i class="fait"></i><i class="fait"></i><i></i><i></i></div>
     <div class="corps centre">
-      <h1>Montre ton atelier</h1>
-      <div class="ar">ورّيني بلاصة الخدمة متاعك</div>
-      <div><button class="son" onclick="joue('photo')">🔊 Écouter</button></div>
+      <h1 data-main="atelier_titre"></h1>
+      <div class="ar" data-alt="atelier_titre"></div>
+      <div><button class="son" onclick="joue('photo')" data-main="bouton_ecouter"></button></div>
       <div class="defi" id="defi" style="display:none">
-        <div class="petit">Écris ce code sur un papier et mets-le sur la photo 👜 Produits</div>
+        <div class="petit" id="defi-txt" data-main="atelier_defi"></div>
         <div class="code" id="code-defi">···</div>
-        <div class="ar" style="margin-top:0">اكتب الأرقام هذي في ورقة وحطّها حذا السلعة</div>
+        <div class="ar" id="defi-ar" style="margin-top:0" data-alt="atelier_defi"></div>
       </div>
       <div class="cases" id="cases"></div>
       <div class="compteur-prod">
-        <div><b>👜 Produits prêts à vendre</b><div class="ar" style="margin:0">قدّاش عندك من ساك واجد؟</div></div>
+        <div><b id="cpt-fr"></b><div class="ar" id="cpt-ar" style="margin:0"></div></div>
         <div class="pas"><button onclick="changeProduits(-1)">−</button><span id="nb-prod">0</span><button onclick="changeProduits(1)">+</button></div>
       </div>
       <div class="pousse"></div>
-      <button class="btn" id="verifier" disabled onclick="envoyer(false)">Vérifier mon atelier</button>
-      <button class="lien" onclick="envoyer(true)">Photos de démonstration</button>
+      <button class="btn" id="verifier" disabled onclick="envoyer(false)" data-main="atelier_verifier"></button>
+      <button class="lien" onclick="envoyer(true)" data-main="atelier_demo"></button>
     </div>
   </section>
 
   <section class="ecran" id="verification">
-    <div class="barre-z"><span style="width:40px"></span><span class="badge">✦ ZIYARA</span><span style="width:40px"></span></div>
+    <div class="barre-z"><span style="width:40px"></span><span class="badge" data-main="module_badge"></span><span style="width:40px"></span></div>
     <div class="etapes"><i class="fait"></i><i class="fait"></i><i class="fait"></i><i></i></div>
     <div class="corps centre">
       <div class="scanner">🔍</div>
-      <h1>Je vérifie ton atelier</h1>
-      <div class="ar">نثبتو في الخدمة متاعك</div>
+      <h1 data-main="verif_titre"></h1>
+      <div class="ar" data-alt="verif_titre"></div>
       <div class="coches" id="coches" style="text-align:left"></div>
       <div class="vu-ia" id="vu-ia"></div>
       <div class="mode" id="mode-vision"></div>
       <div class="pousse"></div>
       <div class="alerte-code" id="alerte-code" style="display:none"></div>
-      <button class="btn" id="reprendre" style="display:none" onclick="reprendrePhoto()">📸 Reprendre la photo avec le code</button>
-      <button class="btn" id="voir-offre" style="display:none" onclick="montrerOffre()">Continuer</button>
+      <button class="btn" id="reprendre" style="display:none" onclick="reprendrePhoto()" data-main="verif_reprendre"></button>
+      <button class="btn" id="reessayer" style="display:none" onclick="envoyer(false)" data-main="verif_reessayer"></button>
+      <button class="btn" id="voir-offre" style="display:none" onclick="montrerOffre()" data-main="verif_continuer"></button>
     </div>
   </section>
 
   <section class="ecran" id="offre">
-    <div class="barre-z"><span style="width:40px"></span><span class="badge">✦ ZIYARA</span><span style="width:40px"></span></div>
+    <div class="barre-z"><span style="width:40px"></span><span class="badge" data-main="module_badge"></span><span style="width:40px"></span></div>
     <div class="etapes"><i class="fait"></i><i class="fait"></i><i class="fait"></i><i class="fait"></i></div>
     <div class="corps centre">
-      <div class="petit" style="margin-top:14px">Tu peux recevoir</div>
-      <div class="ar" style="margin-top:2px">تنجم تاخذ</div>
+      <div class="petit" id="o-tete" style="margin-top:14px" data-main="offre_tete"></div>
+      <div class="ar" id="o-tete-ar" style="margin-top:2px" data-alt="offre_tete"></div>
       <div class="montant"><span id="m-offre">0</span> DT</div>
       <div class="lignes" style="text-align:left">
-        <div class="ligne"><span>💳 Par mois</span><b id="o-mois"></b></div>
-        <div class="ligne"><span>📅 Durée</span><b id="o-duree"></b></div>
-        <div class="ligne"><span>🛡️ Stock assuré</span><b id="o-prime"></b></div>
-        <div class="ligne"><span>🚫 Frais cachés</span><b>0</b></div>
-        <div class="ligne" id="l-rythme"><span>📈 Ou selon tes ventes</span><b id="o-rythme"></b></div>
+        <div class="ligne" id="l-mois"><span data-main="offre_par_mois"></span><b id="o-mois"></b></div>
+        <div class="ligne" id="l-duree"><span data-main="offre_duree"></span><b id="o-duree"></b></div>
+        <div class="ligne" id="l-prime"><span data-main="offre_prime"></span><b id="o-prime"></b></div>
+        <div class="ligne"><span data-main="offre_frais"></span><b>0</b></div>
+        <div class="ligne" id="l-rythme"><span data-main="offre_rythme"></span><b id="o-rythme"></b></div>
       </div>
-      <div><button class="son" onclick="joue('resume')">🔊 Écouter le contrat</button></div>
+      <div class="petit" id="o-par" data-main="offre_propose_par"></div>
+      <div><button class="son" onclick="joue('resume')" data-main="offre_ecouter"></button></div>
       <div class="pousse"></div>
-      <label class="aide" id="confirme-zone" style="display:none"><input type="checkbox" id="moi"> C'est moi, Baya, qui confirme</label>
-      <button class="btn" id="accepte" style="margin-top:14px" onclick="va('signature')">J'accepte</button>
+      <button class="btn" id="accepte" style="margin-top:14px" onclick="va('signature')" data-main="offre_accepter"></button>
     </div>
   </section>
 
   <section class="ecran" id="signature">
-    <div class="barre-z"><button class="retour" onclick="va('offre')">←</button><span class="badge">✦ ZIYARA</span><span style="width:40px"></span></div>
+    <div class="barre-z"><button class="retour" onclick="va('offre')">←</button><span class="badge" data-main="module_badge"></span><span style="width:40px"></span></div>
     <div class="corps centre">
-      <h1>Signe avec ta voix</h1>
-      <div class="petit" style="margin-top:6px">Appuie et dis :</div>
-      <div class="phrase">أنا بيّة، موافقة</div>
-      <div class="petit">« Ana Baya, mouwef9a »</div>
+      <h1 data-main="signature_titre"></h1>
+      <div class="petit" style="margin-top:6px" data-main="signature_appuie"></div>
+      <div class="phrase" data-leg="phrase_signature_ar"></div>
       <button class="rec" id="rec" onclick="signer()">🎙️</button>
       <div class="ecoute-live" id="live-sig"></div>
       <div class="pousse"></div>
-      <button class="btn" id="valider-sig" style="display:none" onclick="accepter(true)">Valider ma signature</button>
-      <button class="lien" onclick="accepter(false)">Accepter sans enregistrement</button>
+      <button class="btn" id="valider-sig" style="display:none" onclick="accepter(true)" data-main="signature_valider"></button>
+      <button class="lien" onclick="accepter(false)" data-main="signature_sans"></button>
     </div>
   </section>
 
   <section class="ecran" id="attente">
     <div class="corps centre">
       <div class="sablier">⏳</div>
-      <h1 style="margin-top:12px">Ta demande est chez l'agent</h1>
-      <div class="ar">الملف متاعك عند المستشار</div>
-      <div class="petit" style="margin-top:10px">Pas besoin de te déplacer</div>
+      <h1 style="margin-top:12px" data-main="attente_titre"></h1>
+      <div class="ar" data-alt="attente_titre"></div>
+      <div class="petit" style="margin-top:10px" data-main="attente_sous"></div>
     </div>
   </section>
 
@@ -352,36 +381,46 @@
     <div class="corps centre">
       <div class="rond">✓</div>
       <div style="font-size:3.2rem;font-weight:900" id="recu">+0 DT</div>
-      <div class="ar" style="color:#EEF3E6;font-size:1.2rem">مبروك خالتي بيّة</div>
-      <div style="margin-top:26px;opacity:.85">Nouveau solde</div>
+      <div class="ar" style="color:#EEF3E6;font-size:1.2rem" data-alt="succes_bravo"></div>
+      <div style="margin-top:26px;opacity:.85" data-main="succes_solde"></div>
       <div style="font-size:1.9rem;font-weight:900" id="nouveau">0 DT</div>
       <div class="pousse"></div>
-      <button class="btn clair" onclick="retourCompte()">Voir mon compte</button>
+      <button class="btn clair" onclick="retourCompte()" data-main="bouton_voir_compte"></button>
     </div>
   </section>
 
   <section class="ecran" id="conseiller">
     <div class="corps centre">
       <div style="font-size:4.4rem;margin-top:70px" id="c-icone">📞</div>
-      <h1 style="margin-top:12px" id="c-titre">Un conseiller va t'appeler</h1>
-      <div class="ar" id="c-ar">مستشار باش يكلّمك</div>
-      <div class="petit" style="margin-top:10px" id="c-petit">C'est normal, c'est pour te protéger</div>
-      <div><button class="son" onclick="joue('verification')">🔊 Écouter</button></div>
+      <h1 style="margin-top:12px" id="c-titre"></h1>
+      <div class="ar" id="c-ar"></div>
+      <div class="petit" style="margin-top:10px" id="c-petit" data-main="conseiller_rappel"></div>
+      <div><button class="son" onclick="joue('verification')" data-main="bouton_ecouter"></button></div>
       <div class="pousse"></div>
-      <button class="btn" onclick="retourCompte()">Voir mon compte</button>
+      <button class="btn" onclick="retourCompte()" data-main="bouton_voir_compte"></button>
     </div>
   </section>
 
-  <button class="bulle-chat" id="bulle-chat" onclick="ouvreChat()" aria-label="Parler à Rafi9a">💬</button>
+  <button class="bulle-chat" id="bulle-chat" onclick="ouvreChat()">💬</button>
   <div class="feuille" id="feuille">
-    <div class="tete"><b style="font-size:1.15rem">💬 Rafi9a</b><button class="retour" onclick="fermeChat()">✕</button></div>
+    <div class="tete"><b style="font-size:1.15rem" data-main="chat_titre"></b><button class="retour" onclick="fermeChat()">✕</button></div>
     <div class="fil" id="fil"></div>
     <div class="ecoute-live" id="live-chat" style="padding:0 18px"></div>
     <div class="bas">
       <button class="petit-micro" id="micro-chat" onclick="ecoute('chat')">🎙️</button>
-      <input id="txt-chat" placeholder="اسأل رفيقة…" dir="auto" style="flex:1;border:1.5px solid var(--sable);border-radius:16px;padding:13px;font-size:1rem">
+      <input id="txt-chat" data-ph="chat_placeholder" dir="auto" style="flex:1;border:1.5px solid var(--sable);border-radius:16px;padding:13px;font-size:1rem">
       <button class="petit-micro" onclick="envoyerTexte('chat')">➤</button>
     </div>
+  </div>
+
+  <div class="banniere" id="banniere">
+    <span class="bi" id="banniere-ic">🔔</span>
+    <div class="bt"><b id="banniere-titre"></b><small id="banniere-texte"></small></div>
+  </div>
+
+  <div class="feuille" id="feuille-notifs">
+    <div class="tete"><b style="font-size:1.15rem" data-main="notifs_titre"></b><button class="retour" onclick="fermeNotifs()">✕</button></div>
+    <div class="fil" id="liste-notifs"></div>
   </div>
 
   <div class="toast" id="toast"></div>

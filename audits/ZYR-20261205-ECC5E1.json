@@ -1,0 +1,143 @@
+{
+  "audit_id": "ZYR-20261205-ECC5E1",
+  "wallet_user_id": "USR-BAYA",
+  "horodatage_utc": "2026-12-05T19:04:21.590793+00:00",
+  "activite_declaree": "broderie_couture",
+  "inventaire": [],
+  "activite_detectee": null,
+  "valeur_stock_declaree_tnd": 2600,
+  "valeur_stock_observee_tnd": 0.0,
+  "fourchette_stock_tnd": [
+    0.0,
+    0.0
+  ],
+  "confiance_vision": 0.0,
+  "ecart_stock_pct": null,
+  "comptage_produits": null,
+  "photos_vision": [],
+  "photos_hors_sujet": [],
+  "verification_photos": {
+    "type_image": null,
+    "indisponible": true,
+    "a_reprendre": [],
+    "photos": []
+  },
+  "detection_ia_generee": null,
+  "coherence_activite": {
+    "score": 0,
+    "justification": "Analyse IA indisponible"
+  },
+  "qualite_photos": {
+    "score": 0,
+    "commentaire": ""
+  },
+  "anti_fraude": {
+    "score_risque_fraude": 0.0,
+    "alertes": [
+      "Analyse IA des photos indisponible : vérification par le conseiller"
+    ],
+    "photos": [
+      {
+        "fichier": "atelier_machine.jpg",
+        "sha256": "d9d7badbac019cc4659177085a3fb16dacd24d30cf7c0ae57de186049c1ff6c9",
+        "phash": "8bf8dd8bc8c5c03c",
+        "doublon_de": null,
+        "exif_present": true,
+        "date_prise": "2026-12-05T20:04:17",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": 0,
+        "fraicheur_ok": true,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": "exif",
+        "capture_ecran_probable": false
+      },
+      {
+        "fichier": "stock_tissus.jpg",
+        "sha256": "751fbe61c54429f7503dbe8e851d96bade3f1bbb375e59728b0bf864dafd4459",
+        "phash": "ebe1958bc3c5c185",
+        "doublon_de": null,
+        "exif_present": true,
+        "date_prise": "2026-12-05T20:04:17",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": 0,
+        "fraicheur_ok": true,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": "exif",
+        "capture_ecran_probable": false
+      },
+      {
+        "fichier": "sacs_finis.jpg",
+        "sha256": "0e81406a10283c3ef4416576b149c844074634bfaf1cb1a2a38c24a3fa075863",
+        "phash": "abe1909ac1e5d725",
+        "doublon_de": null,
+        "exif_present": true,
+        "date_prise": "2026-12-05T20:04:17",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": 0,
+        "fraicheur_ok": true,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": "exif",
+        "capture_ecran_probable": false
+      }
+    ]
+  },
+  "micro_assurance": {
+    "eligible": true,
+    "partenaire": "Assureur partenaire (via API)",
+    "valeur_assuree_tnd": 0.0,
+    "taux_annuel_indicatif": 0.02,
+    "prime_annuelle_tnd": 0.0,
+    "prime_mensuelle_tnd": 0.0,
+    "prelevement_wallet": {
+      "mode_recommande": "pourcentage_des_encaissements",
+      "option_mensuelle_fixe_tnd": 0.0,
+      "option_pourcentage_encaissements": 0.0,
+      "explication": "Prelevement automatique sur le wallet : la prime suit les rentrees d'argent (adapte aux revenus irreguliers)."
+    },
+    "mention": "Tarif indicatif de demonstration - tarification actuarielle a fournir par l'assureur."
+  },
+  "aide_decision": {
+    "recommandation": "visite_terrain_requise",
+    "raisons": [
+      "Analyse IA des photos indisponible : vérification par le conseiller",
+      "Cohérence de l'activité faible (0.00)"
+    ],
+    "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"
+  },
+  "features_moteur_scoring": {
+    "nb_photos": 3,
+    "valeur_stock_declaree": 2600,
+    "valeur_stock_observee": 0.0,
+    "ecart_stock_pct": null,
+    "coherence_activite": 0.0,
+    "photo_dupliquee": 0,
+    "exif_coherent": 1,
+    "distance_gps_m": 0,
+    "score_fraude_photo": 0.0
+  },
+  "defi_photo": null,
+  "piste_audit": {
+    "mode_vision": "indisponible",
+    "erreur_vision": "RuntimeError : Quota Gemini épuisé sur toutes les clés et tous les modèles (429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your cu)",
+    "modele_vision": null,
+    "version_prompt": "ziyara-v1.0",
+    "sha256_photos": [
+      "d9d7badbac019cc4659177085a3fb16dacd24d30cf7c0ae57de186049c1ff6c9",
+      "751fbe61c54429f7503dbe8e851d96bade3f1bbb375e59728b0bf864dafd4459",
+      "0e81406a10283c3ef4416576b149c844074634bfaf1cb1a2a38c24a3fa075863"
+    ],
+    "protection_donnees": "Personnes ignorees par la vision ; consentement requis ; photos limitees a l'espace professionnel."
+  }
+}

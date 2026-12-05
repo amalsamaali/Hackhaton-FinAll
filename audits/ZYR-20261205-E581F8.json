@@ -1,0 +1,144 @@
+{
+  "audit_id": "ZYR-20261205-E581F8",
+  "wallet_user_id": "USR-BAYA",
+  "horodatage_utc": "2026-12-05T20:48:27.163032+00:00",
+  "activite_declaree": "broderie_couture",
+  "inventaire": [
+    {
+      "article": "Machine",
+      "categorie": "equipement",
+      "quantite_estimee": 1,
+      "etat": "bon",
+      "valeur_unitaire_tnd": 900,
+      "valeur_totale_tnd": 900,
+      "confiance": 0.9,
+      "photo_source": "machine.jpg"
+    }
+  ],
+  "activite_detectee": "broderie",
+  "valeur_stock_declaree_tnd": 2600,
+  "valeur_stock_observee_tnd": 900.0,
+  "fourchette_stock_tnd": [
+    730.0,
+    1070.0
+  ],
+  "confiance_vision": 0.9,
+  "ecart_stock_pct": 188.9,
+  "comptage_produits": null,
+  "photos_vision": [],
+  "photos_hors_sujet": [],
+  "verification_photos": {
+    "type_image": "photo_reelle",
+    "indisponible": false,
+    "a_reprendre": [],
+    "photos": []
+  },
+  "detection_ia_generee": null,
+  "coherence_activite": {
+    "score": 0.92,
+    "justification": "ok"
+  },
+  "qualite_photos": {
+    "score": 0.9,
+    "commentaire": ""
+  },
+  "anti_fraude": {
+    "score_risque_fraude": 0.15,
+    "alertes": [
+      "3/3 photo(s) sans date ni position vérifiable"
+    ],
+    "photos": [
+      {
+        "fichier": "_zyr_machine.jpg",
+        "sha256": "795f3c641815e002b4bc1c99608b928f01f6b7025e0f255f23b5185a4b352439",
+        "phash": "aa3195c8cd85e0fe",
+        "doublon_de": null,
+        "exif_present": false,
+        "date_prise": null,
+        "gps": null,
+        "distance_adresse_m": null,
+        "fraicheur_ok": null,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": null,
+        "capture_ecran_probable": false
+      },
+      {
+        "fichier": "_zyr_tissus.jpg",
+        "sha256": "e2942b53313931567978b25b9f4df13867945781a80a89c1b537dc3d0c69064c",
+        "phash": "aa319fc8cde7e084",
+        "doublon_de": null,
+        "exif_present": false,
+        "date_prise": null,
+        "gps": null,
+        "distance_adresse_m": null,
+        "fraicheur_ok": null,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": null,
+        "capture_ecran_probable": false
+      },
+      {
+        "fichier": "_zyr_produits.jpg",
+        "sha256": "7c115fbe5e3d867c96f62b5c4161020c0585d1963edeb3f4bb455df8620a3025",
+        "phash": "af389dcaeca4f084",
+        "doublon_de": null,
+        "exif_present": false,
+        "date_prise": null,
+        "gps": null,
+        "distance_adresse_m": null,
+        "fraicheur_ok": null,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": null,
+        "capture_ecran_probable": false
+      }
+    ]
+  },
+  "micro_assurance": {
+    "eligible": true,
+    "partenaire": "Assureur partenaire (via API)",
+    "valeur_assuree_tnd": 720.0,
+    "taux_annuel_indicatif": 0.02,
+    "prime_annuelle_tnd": 14.4,
+    "prime_mensuelle_tnd": 1.2,
+    "prelevement_wallet": {
+      "mode_recommande": "pourcentage_des_encaissements",
+      "option_mensuelle_fixe_tnd": 1.2,
+      "option_pourcentage_encaissements": null,
+      "explication": "Prelevement automatique sur le wallet : la prime suit les rentrees d'argent (adapte aux revenus irreguliers)."
+    },
+    "mention": "Tarif indicatif de demonstration - tarification actuarielle a fournir par l'assureur."
+  },
+  "aide_decision": {
+    "recommandation": "visite_terrain_requise",
+    "raisons": [
+      "Stock déclaré supérieur de 189 % au stock vu sur les photos"
+    ],
+    "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"
+  },
+  "features_moteur_scoring": {
+    "nb_photos": 3,
+    "valeur_stock_declaree": 2600,
+    "valeur_stock_observee": 900.0,
+    "ecart_stock_pct": 188.9,
+    "coherence_activite": 0.92,
+    "photo_dupliquee": 0,
+    "exif_coherent": 0,
+    "distance_gps_m": 0,
+    "score_fraude_photo": 0.15
+  },
+  "defi_photo": null,
+  "piste_audit": {
+    "mode_vision": "reelle",
+    "erreur_vision": null,
+    "modele_vision": "Gemini",
+    "version_prompt": "ziyara-v1.0",
+    "sha256_photos": [
+      "795f3c641815e002b4bc1c99608b928f01f6b7025e0f255f23b5185a4b352439",
+      "e2942b53313931567978b25b9f4df13867945781a80a89c1b537dc3d0c69064c",
+      "7c115fbe5e3d867c96f62b5c4161020c0585d1963edeb3f4bb455df8620a3025"
+    ],
+    "protection_donnees": "Personnes ignorees par la vision ; consentement requis ; photos limitees a l'espace professionnel."
+  }
+}

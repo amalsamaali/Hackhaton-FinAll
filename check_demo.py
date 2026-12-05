@@ -164,15 +164,63 @@ def c_fraude():
                                           f"doublon={doublon}, visite={visite}")
 
 
-@controle("10. API")
+@controle("10. API, PIN et securite des routes")
 def c_api():
     from fastapi.testclient import TestClient
     import api
     c = TestClient(api.app)
+    soucis = []
+
+    # a. Routes publiques B2B
     h = c.get("/v1/health").status_code
     s = c.get("/v1/score/USR-BAYA").status_code
     n = c.get("/v1/score/INCONNU").status_code
-    (ok if (h, s, n) == (200, 200, 404) else echec)("10. API (health, score, 404)", f"{h} {s} {n}")
+    if (h, s, n) != (200, 200, 404):
+        soucis.append(f"routes publiques : {h} {s} {n}")
+
+    # b. /v1/compte sans jeton -> 401
+    sans_jeton = c.get("/v1/compte/USR-BAYA").status_code
+    if sans_jeton != 401:
+        soucis.append(f"/v1/compte sans jeton = {sans_jeton} (attendu 401)")
+
+    # c. identifiant interdit -> 400 (protection contre « ../../ »)
+    mauvais_uid = c.post("/v1/connexion", json={"uid": "../../etc", "pin": "1234"}).status_code
+    if mauvais_uid != 400:
+        soucis.append(f"uid « ../../etc » = {mauvais_uid} (attendu 400)")
+
+    # d. Connexion avec le bon PIN -> jeton de session
+    try:
+        api.limiter.reset()
+    except Exception:  # noqa: BLE001
+        pass
+    r = c.post("/v1/connexion", json={"uid": "USR-BAYA", "pin": "1234"})
+    jeton = r.json().get("jeton") if r.status_code == 200 else None
+    if not jeton:
+        soucis.append(f"connexion PIN 1234 = {r.status_code}")
+
+    # e. Fichier texte renomme .jpg -> 400 (vraie image exigee)
+    if jeton:
+        faux = c.post("/v1/demande", data={"uid": "USR-BAYA", "besoin": "test"},
+                      files={"photos": ("machine.jpg", b"ceci n'est pas une image", "image/jpeg")},
+                      headers={"Authorization": "Bearer " + jeton})
+        if faux.status_code != 400:
+            soucis.append(f"fichier texte « .jpg » = {faux.status_code} (attendu 400)")
+
+    # f. 5 PIN faux -> compte bloque 10 minutes
+    try:
+        api.limiter.reset()
+    except Exception:  # noqa: BLE001
+        pass
+    codes = [c.post("/v1/connexion", json={"uid": "USR-BAYA", "pin": "0000"}).status_code for _ in range(5)]
+    bloque = "USR-BAYA" in api._BLOCAGES_PIN
+    if codes[-1] != 429 or not bloque:
+        soucis.append(f"5 PIN faux : codes {codes}, bloque={bloque}")
+    api._BLOCAGES_PIN.clear()          # ne pas genier la suite des controles
+    api._TENTATIVES_PIN.clear()
+
+    detail = (" ; ".join(soucis) if soucis else
+              "routes publiques OK · /v1/compte sans jeton 401 · image 400 · uid interdit 400 · 5 PIN faux bloques")
+    (echec if soucis else ok)("10. API, PIN et securite des routes", detail)
 
 
 @controle("11. Messages darija")
@@ -206,10 +254,8 @@ def c_app():
     def clic(label):
         [b for b in at.button if b.label.startswith(label)][0].click().run()
 
-    at.checkbox(key="relais_cb").check().run()
     clic("🎙️")
     clic("📸")
-    at.checkbox(key="confirme").check().run()
     clic("✅  نعم")
     clic("✅ Approuver")
     clic("＋ Recevoir un dossier suspect")
@@ -220,16 +266,75 @@ def c_app():
     if os.path.exists(va.HASH_REGISTRY):
         os.remove(va.HASH_REGISTRY)
     if erreurs or not baya_ok or not suspect_ok:
-        echec("13. Interface : Baya (avec relais) + dossier suspect",
+        echec("13. Interface : Baya + dossier suspect",
               f"erreurs={erreurs} baya_ok={bool(baya_ok)} suspect_ok={suspect_ok}")
     else:
-        ok("13. Interface : Baya (avec relais) + dossier suspect",
+        ok("13. Interface : Baya + dossier suspect",
            f"Baya {d['USR-BAYA']['apres']['score_sanad']} valide ; suspect -> verification sur place")
+
+
+@controle("14. Marque blanche (4 packs, mobile/ sans nom en dur, vocabulaire islamique)")
+def c_marque_blanche():
+    import marques as mq
+    from fastapi.testclient import TestClient
+    import api
+    soucis = []
+    # 1. Les 4 packs de marque donnent des noms et des couleurs differents via /v1/marque.
+    c = TestClient(api.app)
+    initial = mq.id_actif()
+    noms, couleurs = {}, []
+    try:
+        for p in mq.lister():
+            mq.activer(p)
+            r = c.get("/v1/marque").json()
+            noms[p["id"]] = r["noms"]["app_hote"]
+            couleurs.append(r["theme"]["primaire"])
+    finally:
+        mq.activer(initial)
+    if len(noms) < 4:
+        soucis.append(f"seulement {len(noms)} pack(s) de marque")
+    if len(set(couleurs)) != len(couleurs):
+        soucis.append(f"couleurs non distinctes : {couleurs}")
+    if len(set(noms.values())) != len(noms):
+        soucis.append(f"noms d'application non distincts : {sorted(noms.values())}")
+    # 2. Plus aucun nom en dur dans mobile/ (hors config/).
+    interdits = ("ZIYARA", "Rafi9a", "SANAD", "Stouchi")
+    trouves = []
+    for racine, _, fichiers in os.walk("mobile"):
+        for f in fichiers:
+            if f.endswith((".html", ".js", ".css")):
+                txt = open(os.path.join(racine, f), encoding="utf-8").read()
+                trouves += [f"{os.path.join(racine, f)}:{m}" for m in interdits if m in txt]
+    if trouves:
+        soucis.append("nom(s) en dur dans mobile/ : " + ", ".join(trouves))
+    # 3. Vocabulaire islamique : jamais « interet » ni « taux d'interet ».
+    restes = mq.mots_interdits(mq.charger("banque_islamique_demo"))
+    if restes:
+        soucis.append(f"mot interdit en mode islamique : {restes[:2]}")
+    detail = " | ".join(soucis) if soucis else f"{len(noms)} packs · couleurs {sorted(set(couleurs))}"
+    (echec if soucis else ok)("14. Marque blanche (4 packs, mobile/ sans nom en dur, vocabulaire islamique)", detail)
+
+
+@controle("15. Espace agent protege (rien sans connexion)")
+def c_agent_verrou():
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file("agent.py", default_timeout=90).run()
+    if at.exception:
+        echec("15. Espace agent protege (rien sans connexion)", str(at.exception[0].value)[:200])
+        return
+    # Sans mot de passe saisi, AUCUN element du tableau de bord ne doit apparaitre
+    # (pas de metriques, pas d'onglets) : uniquement l'ecran de connexion (ou une erreur de configuration).
+    tableau_visible = bool(at.metric) or bool(at.tabs)
+    if tableau_visible:
+        echec("15. Espace agent protege (rien sans connexion)",
+              "des elements de l'espace agent s'affichent sans connexion")
+    else:
+        ok("15. Espace agent protege (rien sans connexion)", "ecran de connexion seulement")
 
 
 if __name__ == "__main__":
     for c in [c_fichiers, c_syntaxe, c_marques, c_data, c_train, c_features, c_equite,
-              c_baya, c_fraude, c_api, c_darija, c_voix, c_app]:
+              c_baya, c_fraude, c_api, c_darija, c_voix, c_app, c_marque_blanche, c_agent_verrou]:
         c()
         statut, nom, detail = RESULTATS[-1]
         icone = {"OK": "✅", "ECHEC": "❌", "ATTENTION": "⚠️ "}[statut]

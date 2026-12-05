@@ -1,0 +1,61 @@
+{
+  "id": "banque_demo",
+  "niveau": "co-branding",
+  "noms": {
+    "service": "ZIYARA",
+    "assistante": "Rafi9a",
+    "score": "SANAD",
+    "institution": "Banque Démo",
+    "app_hote": "Banque Démo"
+  },
+  "assistante": {
+    "genre": "f",
+    "voix_tts": "ar-TN-ReemNeural",
+    "salutation_ar": "عسلامة! أنا رفيقة، المستشارة الرقمية متاع البنك. كيفاش نعاونك اليوم؟",
+    "salutation_fr": "Bonjour ! Je suis Rafi9a, l'assistante numérique de la banque. Comment puis-je vous aider ?",
+    "ton": "professionnel",
+    "faq": "donnees_agent/faq_{id}.json"
+  },
+  "theme": {
+    "primaire": "#1F3A6E",
+    "accent": "#4C7BC4",
+    "fond": "#F4F7FC",
+    "texte": "#1B2430",
+    "police": "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif",
+    "rayon": "14px",
+    "logo": "🏦",
+    "emoji_service": "✦"
+  },
+  "vocabulaire": "classique",
+  "langues": [
+    "fr",
+    "ar",
+    "ar-TN"
+  ],
+  "langue_defaut": "fr",
+  "metiers": [
+    "broderie",
+    "epicerie",
+    "couture",
+    "agriculture",
+    "coiffure"
+  ],
+  "regles": {
+    "score_min": 600,
+    "montant_max": 5000,
+    "montant_defaut": 3000,
+    "duree_mois": 24,
+    "remboursement_pourcentage": false,
+    "visite_obligatoire": false
+  },
+  "textes_legaux": {
+    "consentement_fr": "J'accepte l'offre de financement présentée et je confirme l'exactitude des informations.",
+    "consentement_ar": "أنا موافقة على عرض التمويل ونأكّد صحّة المعلومات.",
+    "phrase_signature_ar": "أنا موافقة على العرض"
+  },
+  "notifications": [
+    "app",
+    "sms"
+  ],
+  "mention_ziyara": true
+}

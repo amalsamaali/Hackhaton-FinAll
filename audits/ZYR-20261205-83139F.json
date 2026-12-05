@@ -1,0 +1,151 @@
+{
+  "audit_id": "ZYR-20261205-83139F",
+  "wallet_user_id": "USR-00042",
+  "horodatage_utc": "2026-12-05T22:51:34.130429+00:00",
+  "activite_declaree": "broderie_couture",
+  "inventaire": [],
+  "activite_detectee": null,
+  "valeur_stock_declaree_tnd": 6000,
+  "valeur_stock_observee_tnd": 0.0,
+  "fourchette_stock_tnd": [
+    0.0,
+    0.0
+  ],
+  "confiance_vision": 0.0,
+  "ecart_stock_pct": null,
+  "comptage_produits": null,
+  "photos_vision": [],
+  "photos_hors_sujet": [],
+  "verification_photos": {
+    "type_image": null,
+    "indisponible": false,
+    "a_reprendre": [],
+    "photos": []
+  },
+  "detection_ia_generee": null,
+  "coherence_activite": {
+    "score": 0,
+    "justification": "Vérification simple"
+  },
+  "qualite_photos": {
+    "score": 0,
+    "commentaire": ""
+  },
+  "anti_fraude": {
+    "score_risque_fraude": 0.7,
+    "alertes": [
+      "atelier_machine.jpg : photo déjà utilisée par USR-BAYA",
+      "atelier_machine.jpg : prise à 263 km de l'adresse déclarée",
+      "stock_tissus.jpg : photo déjà utilisée par USR-BAYA",
+      "stock_tissus.jpg : prise à 263 km de l'adresse déclarée",
+      "sacs_finis.jpg : photo déjà utilisée par USR-BAYA",
+      "sacs_finis.jpg : prise à 263 km de l'adresse déclarée",
+      "Stock déclaré (6000 DT) incohérent avec les rentrées du wallet (328 DT/mois)",
+      "Lieu déjà photographié par un autre demandeur (boutique possiblement empruntée)"
+    ],
+    "photos": [
+      {
+        "fichier": "atelier_machine.jpg",
+        "sha256": "6266fddaef6baa828aa8d66c4f2f6068a772ee6377945cce208b36a644d40cd7",
+        "phash": "8bf8dd8bc8c5c03c",
+        "doublon_de": "USR-BAYA",
+        "exif_present": true,
+        "date_prise": "2026-12-05T20:51:34",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": 262708,
+        "fraicheur_ok": true,
+        "meme_lieu_que": "USR-BAYA",
+        "heure_inhabituelle": false,
+        "source_position": "exif",
+        "capture_ecran_probable": false
+      },
+      {
+        "fichier": "stock_tissus.jpg",
+        "sha256": "2f2af720501de5d9a49979aa6d4d2bac769083cf9213cc6e8eb43c4aed114ede",
+        "phash": "ebe1958bc3c5c185",
+        "doublon_de": "USR-BAYA",
+        "exif_present": true,
+        "date_prise": "2026-12-05T20:51:34",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": 262708,
+        "fraicheur_ok": true,
+        "meme_lieu_que": "USR-BAYA",
+        "heure_inhabituelle": false,
+        "source_position": "exif",
+        "capture_ecran_probable": false
+      },
+      {
+        "fichier": "sacs_finis.jpg",
+        "sha256": "8896ded07386e8fe00032f85b3ade90a1f733bf1efaeb294fc01ce61fb972d6b",
+        "phash": "abe1909ac1e5d725",
+        "doublon_de": "USR-BAYA",
+        "exif_present": true,
+        "date_prise": "2026-12-05T20:51:34",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": 262708,
+        "fraicheur_ok": true,
+        "meme_lieu_que": "USR-BAYA",
+        "heure_inhabituelle": false,
+        "source_position": "exif",
+        "capture_ecran_probable": false
+      }
+    ]
+  },
+  "micro_assurance": {
+    "eligible": false,
+    "partenaire": "Assureur partenaire (via API)",
+    "valeur_assuree_tnd": 0.0,
+    "taux_annuel_indicatif": 0.02,
+    "prime_annuelle_tnd": 0.0,
+    "prime_mensuelle_tnd": 0.0,
+    "prelevement_wallet": {
+      "mode_recommande": "pourcentage_des_encaissements",
+      "option_mensuelle_fixe_tnd": 0.0,
+      "option_pourcentage_encaissements": 0.0,
+      "explication": "Prelevement automatique sur le wallet : la prime suit les rentrees d'argent (adapte aux revenus irreguliers)."
+    },
+    "mention": "Tarif indicatif de demonstration - tarification actuarielle a fournir par l'assureur."
+  },
+  "aide_decision": {
+    "recommandation": "visite_terrain_requise",
+    "raisons": [
+      "Stock déclaré (6000 DT) incohérent avec les rentrées du wallet (328 DT/mois)",
+      "Lieu déjà photographié par un autre demandeur (boutique possiblement empruntée)",
+      "Risque de fraude photo élevé (0.70)"
+    ],
+    "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"
+  },
+  "features_moteur_scoring": {
+    "nb_photos": 3,
+    "valeur_stock_declaree": 6000,
+    "valeur_stock_observee": 0.0,
+    "ecart_stock_pct": null,
+    "coherence_activite": 0.0,
+    "photo_dupliquee": 1,
+    "exif_coherent": 1,
+    "distance_gps_m": 262708,
+    "score_fraude_photo": 0.7
+  },
+  "defi_photo": null,
+  "piste_audit": {
+    "mode_vision": "simple",
+    "erreur_vision": null,
+    "modele_vision": null,
+    "version_prompt": "ziyara-v1.0",
+    "sha256_photos": [
+      "6266fddaef6baa828aa8d66c4f2f6068a772ee6377945cce208b36a644d40cd7",
+      "2f2af720501de5d9a49979aa6d4d2bac769083cf9213cc6e8eb43c4aed114ede",
+      "8896ded07386e8fe00032f85b3ade90a1f733bf1efaeb294fc01ce61fb972d6b"
+    ],
+    "protection_donnees": "Personnes ignorees par la vision ; consentement requis ; photos limitees a l'espace professionnel."
+  }
+}

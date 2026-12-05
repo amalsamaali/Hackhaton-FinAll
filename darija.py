@@ -64,14 +64,6 @@ MESSAGES = {
               "{prime} dinars par mois, prélevés automatiquement quand tu reçois de l'argent. "
               "Aucun frais caché. Si tu es d'accord, appuie sur le bouton vert.",
     },
-    "relais": {
-        "ar": "خالتي بيّة، إنتي بنفسك موافقة؟ الفلوس باش تدخل للواليت متاعك إنتي، موش لحدّ آخر. "
-              "حتّى حدّ ما ينجم ياخذها في بلاصتك.",
-        "tr": "Khalti Baya, enti b nafsek mouwef9a? El flous bech tod5ol lel wallet mte3ek enti, "
-              "mouch l 7add ekher. 7atta 7add ma ynajjem yekhouha fi blastek.",
-        "fr": "Tata Baya, est-ce bien toi qui es d'accord ? L'argent arrivera sur TON wallet, à "
-              "personne d'autre. Personne ne peut le prendre à ta place.",
-    },
     "encouragement": {
         "ar": "يعطيك الصحّة خالتي بيّة! كي تخلّص الفورنيسور بالواليت وتأمّن السلعة متاعك، "
               "المبلغ اللي تنجم تاخذو يطلع خطوة بخطوة، حتّى لخمسة آلاف دينار.",

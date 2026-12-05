@@ -9,6 +9,8 @@ imagehash
 fastapi
 uvicorn
 python-multipart
+slowapi
+bcrypt
 anthropic
 edge-tts
 gTTS

@@ -1,0 +1,196 @@
+{
+  "audit_id": "ZYR-20261205-4676D3",
+  "wallet_user_id": "USR-BAYA",
+  "horodatage_utc": "2026-12-05T19:06:52.351707+00:00",
+  "activite_declaree": "broderie_couture",
+  "inventaire": [],
+  "activite_detectee": "broderie",
+  "valeur_stock_declaree_tnd": 2600,
+  "valeur_stock_observee_tnd": 0.0,
+  "fourchette_stock_tnd": [
+    0.0,
+    0.0
+  ],
+  "confiance_vision": 0.0,
+  "ecart_stock_pct": null,
+  "comptage_produits": null,
+  "photos_vision": [
+    {
+      "photo": "machine.jpg",
+      "contenu": "machine a coudre",
+      "pertinente": true,
+      "raison": "ok"
+    },
+    {
+      "photo": "tissus.jpg",
+      "contenu": "rouleaux de tissu",
+      "pertinente": true,
+      "raison": "ok"
+    },
+    {
+      "photo": "produits.jpg",
+      "contenu": "capture d'ecran d'un profil Facebook",
+      "pertinente": false,
+      "raison": "capture d'ecran, pas des sacs"
+    }
+  ],
+  "photos_hors_sujet": [
+    "produits.jpg"
+  ],
+  "verification_photos": {
+    "type_image": "capture_ecran",
+    "indisponible": false,
+    "a_reprendre": [
+      {
+        "role": "produits",
+        "raison": "capture d'ecran, pas des sacs"
+      }
+    ],
+    "photos": [
+      {
+        "photo": "machine.jpg",
+        "contenu": "machine a coudre",
+        "pertinente": true,
+        "raison": "ok"
+      },
+      {
+        "photo": "tissus.jpg",
+        "contenu": "rouleaux de tissu",
+        "pertinente": true,
+        "raison": "ok"
+      },
+      {
+        "photo": "produits.jpg",
+        "contenu": "capture d'ecran d'un profil Facebook",
+        "pertinente": false,
+        "raison": "capture d'ecran, pas des sacs"
+      }
+    ]
+  },
+  "detection_ia_generee": null,
+  "coherence_activite": {
+    "score": 0.9,
+    "justification": "ok"
+  },
+  "qualite_photos": {
+    "score": 0.8,
+    "commentaire": ""
+  },
+  "anti_fraude": {
+    "score_risque_fraude": 0.25,
+    "alertes": [
+      "machine.jpg : prise à 92 km de l'adresse déclarée",
+      "tissus.jpg : prise à 92 km de l'adresse déclarée",
+      "produits.jpg : prise à 92 km de l'adresse déclarée",
+      "Photo(s) sans rapport avec l'atelier : produits.jpg",
+      "Défi photo non réussi : le code 119 n'apparaît sur aucune photo"
+    ],
+    "photos": [
+      {
+        "fichier": "machine.jpg",
+        "sha256": "7462849d82a7fee68f860f585639a973da8c41ca792c94c9830b3c638b7fa50e",
+        "phash": "8bf8dd8bc8c5c03c",
+        "doublon_de": null,
+        "exif_present": true,
+        "date_prise": "2026-12-05T20:06:51",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": 92040,
+        "fraicheur_ok": true,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": "exif",
+        "capture_ecran_probable": false
+      },
+      {
+        "fichier": "tissus.jpg",
+        "sha256": "2583b1eb8c6ef5d52be598060bf691d895bc384349524a621977859038cd6850",
+        "phash": "ebe1958bc3c5c185",
+        "doublon_de": null,
+        "exif_present": true,
+        "date_prise": "2026-12-05T20:06:51",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": 92040,
+        "fraicheur_ok": true,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": "exif",
+        "capture_ecran_probable": false
+      },
+      {
+        "fichier": "produits.jpg",
+        "sha256": "134c70bedb6b9087735b2ef232220c6cb57035fa89e079e6da87a8b5f9aceaee",
+        "phash": "abe1909ac1e5d725",
+        "doublon_de": null,
+        "exif_present": true,
+        "date_prise": "2026-12-05T20:06:51",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": 92040,
+        "fraicheur_ok": true,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": "exif",
+        "capture_ecran_probable": false
+      }
+    ]
+  },
+  "micro_assurance": {
+    "eligible": true,
+    "partenaire": "Assureur partenaire (via API)",
+    "valeur_assuree_tnd": 0.0,
+    "taux_annuel_indicatif": 0.02,
+    "prime_annuelle_tnd": 0.0,
+    "prime_mensuelle_tnd": 0.0,
+    "prelevement_wallet": {
+      "mode_recommande": "pourcentage_des_encaissements",
+      "option_mensuelle_fixe_tnd": 0.0,
+      "option_pourcentage_encaissements": 0.0,
+      "explication": "Prelevement automatique sur le wallet : la prime suit les rentrees d'argent (adapte aux revenus irreguliers)."
+    },
+    "mention": "Tarif indicatif de demonstration - tarification actuarielle a fournir par l'assureur."
+  },
+  "aide_decision": {
+    "recommandation": "visite_terrain_requise",
+    "raisons": [
+      "Photo(s) sans rapport avec l'atelier : produits.jpg",
+      "Défi photo non réussi : le code 119 n'apparaît sur aucune photo"
+    ],
+    "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"
+  },
+  "features_moteur_scoring": {
+    "nb_photos": 3,
+    "valeur_stock_declaree": 2600,
+    "valeur_stock_observee": 0.0,
+    "ecart_stock_pct": null,
+    "coherence_activite": 0.9,
+    "photo_dupliquee": 0,
+    "exif_coherent": 1,
+    "distance_gps_m": 92040,
+    "score_fraude_photo": 0.25
+  },
+  "defi_photo": {
+    "code": "119",
+    "codes_lus": [],
+    "reussi": false
+  },
+  "piste_audit": {
+    "mode_vision": "reelle",
+    "erreur_vision": null,
+    "modele_vision": "Gemini",
+    "version_prompt": "ziyara-v1.0",
+    "sha256_photos": [
+      "7462849d82a7fee68f860f585639a973da8c41ca792c94c9830b3c638b7fa50e",
+      "2583b1eb8c6ef5d52be598060bf691d895bc384349524a621977859038cd6850",
+      "134c70bedb6b9087735b2ef232220c6cb57035fa89e079e6da87a8b5f9aceaee"
+    ],
+    "protection_donnees": "Personnes ignorees par la vision ; consentement requis ; photos limitees a l'espace professionnel."
+  }
+}

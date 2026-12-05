@@ -1,0 +1,73 @@
+{
+  "note": "Un prereglage par TYPE d'institution. Le type pre-coche les champs du contrat ; l'institution ajuste ensuite et indique le nom de SES colonnes. Noms de demonstration uniquement (aucune vraie marque).",
+  "types": {
+    "wallet": {
+      "nom": "Wallet Démo",
+      "couleur_principale": "#4A6B3A",
+      "logo": "👛",
+      "produit": "credit",
+      "visite_virtuelle_obligatoire": false,
+      "description": "Transactions, factures et epargne riches.",
+      "seuils": {"score_min": 550, "montant_max": 1500},
+      "champs": [
+        "identite.id_client_pseudonyme",
+        "transactions.date",
+        "transactions.montant_millimes",
+        "transactions.sens",
+        "transactions.type",
+        "factures.date_paiement",
+        "epargne.solde_millimes",
+        "epargne.epargne_automatique"
+      ]
+    },
+    "banque": {
+      "nom": "Banque Démo",
+      "couleur_principale": "#34502A",
+      "logo": "🏦",
+      "produit": "credit",
+      "visite_virtuelle_obligatoire": false,
+      "description": "Transactions de compte + credits passes.",
+      "seuils": {"score_min": 600, "montant_max": 5000},
+      "champs": [
+        "identite.id_client_pseudonyme",
+        "identite.date_ouverture_compte",
+        "transactions.date",
+        "transactions.montant_millimes",
+        "transactions.sens",
+        "transactions.type",
+        "credits_passes.montant_millimes"
+      ]
+    },
+    "microfinance": {
+      "nom": "Microfinance Démo",
+      "couleur_principale": "#7FA05A",
+      "logo": "🤝",
+      "produit": "credit",
+      "visite_virtuelle_obligatoire": true,
+      "description": "Credits passes + visite virtuelle obligatoire.",
+      "seuils": {"score_min": 500, "montant_max": 1500},
+      "champs": [
+        "identite.id_client_pseudonyme",
+        "credits_passes.montant_millimes",
+        "credits_passes.date_octroi",
+        "credits_passes.statut",
+        "credits_passes.retard_max_jours"
+      ]
+    },
+    "assurance": {
+      "nom": "Assurance Démo",
+      "couleur_principale": "#A67C1A",
+      "logo": "🛡️",
+      "produit": "micro-assurance",
+      "visite_virtuelle_obligatoire": true,
+      "description": "Assurance + visite virtuelle : la visite estime le stock a assurer.",
+      "seuils": {"score_min": 0, "montant_max": 10000},
+      "champs": [
+        "identite.id_client_pseudonyme",
+        "assurance.contrat_actif",
+        "assurance.prime_payee_a_temps",
+        "assurance.nb_sinistres"
+      ]
+    }
+  }
+}

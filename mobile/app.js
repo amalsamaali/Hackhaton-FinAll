@@ -1,19 +1,31 @@
 // =====================================================================
-// Stouchi + extension ZIYARA - application mobile (vraies API)
+// Application mobile du wallet partenaire + extension de credit sans visite
+//  - marque blanche : TOUT (noms, couleurs, logo, textes, langue) vient de
+//    GET /v1/marque (pack choisi par l'institution). Aucun nom en dur ici.
 //  - micro : reconnaissance vocale du navigateur (arabe de Tunisie)
-//  - Rafi9a : agent IA en darija (POST /v1/agent), voix (POST /v1/tts)
+//  - assistante : agent IA en darija (POST /v1/agent), voix (POST /v1/tts)
 //  - photos : camera + GPS + heure du telephone + defi photo
 //  - signature vocale : enregistrement audio envoye avec l'acceptation
 // =====================================================================
 const UID = "USR-BAYA";
 let compte = null, resultat = null, photos = [null, null, null], actuel = "lancement", suivi = null, audio = null;
-let config = { vision_reelle: false, agent_reel: false }, historique = [], posPhotos = null, heurePhotos = null;
+let jeton = null;   // jeton de session : garde en MEMOIRE seulement (jamais localStorage)
+function auth() { return jeton ? { "Authorization": "Bearer " + jeton } : {}; }
+let config = { vision_reelle: false, agent_reel: false, verification: "simple" }, historique = [], posPhotos = null, heurePhotos = null;
 let enregistreur = null, morceaux = [], blobSignature = null, texteSignature = "", reco = null;
+let besoin = "", roleAReprendre = null;   // besoin choisi par la cliente + photo a refaire
+let majTimer = null, dernierNotifId = null, retourAuto = null, banniereTimer = null;
+
+// --- marque blanche (pack de l'institution acheteuse) ---
+let marque = null, nomClient = "";
+let T = {}, T2 = {}, LEG = {}, MOTS = {};          // textes (langue du pack), textes secondaires, textes legaux
+let ROLES = [], PRIM_AR = false;                    // roles photo du metier + la langue du pack est-elle arabe ?
 const $ = (id) => document.getElementById(id);
 const ECRANS_CHAT = ["compte", "atelier", "offre", "attente", "signature", "succes", "conseiller"];
 
 // ---------------- utilitaires ----------------
 function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); setTimeout(() => e.classList.remove("on"), 2400); }
+function tToast(cle) { toast(T[cle] || ""); }
 function dt(x) { return Number(x).toLocaleString("fr-FR", { minimumFractionDigits: 3, maximumFractionDigits: 3 }); }
 function compteur(el, de, a, duree, fmt) {
   const t0 = performance.now();
@@ -23,6 +35,8 @@ function compteur(el, de, a, duree, fmt) {
 function joue(cle) { try { if (audio) audio.pause(); audio = new Audio("/audio/" + cle + ".mp3"); audio.play().catch(() => {}); } catch (e) {} }
 function vibre(m) { try { navigator.vibrate && navigator.vibrate(m); } catch (e) {} }
 function esc(t) { const d = document.createElement("div"); d.textContent = t || ""; return d.innerHTML; }
+function R(s) { return (s == null ? "" : String(s)).replace(/\{nom\}/g, nomClient); }   // {nom} = nom du compte client
+function fmt(s, vars) { return R(s).replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] != null ? vars[k] : m)); }
 function melodie() {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -41,8 +55,234 @@ async function dire(texteAr) {
                                              body: JSON.stringify({ texte: texteAr }) })).json();
     if (r.url) { if (audio) audio.pause(); audio = new Audio(r.url); await audio.play(); return; }
   } catch (e) {}
-  try { const u = new SpeechSynthesisUtterance(texteAr); u.lang = "ar-TN"; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  try { const u = new SpeechSynthesisUtterance(texteAr); u.lang = marque && marque.langue ? marque.langue : "ar-TN"; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
+
+// ---------------- marque blanche ----------------
+function quiNom() { const n = (marque && marque.noms) || {}; return ((marque && marque.theme && marque.theme.emoji_service) || "✦") + " " + (n.assistante || ""); }
+function roles() {
+  const liste = (marque && marque.metiers) || [];
+  const m = liste.find(x => x.id === marque.metier) || liste[0] || {};
+  return m.roles || [];
+}
+function libelle(role, ar) { return ar ? (role.libelle_ar || role.libelle_fr) : (role.libelle_fr || role.libelle_ar); }
+function appliqueMarque() {
+  const t = marque.theme || {}, n = marque.noms || {}, r = document.documentElement.style;
+  const set = (k, v) => { if (v) r.setProperty(k, v); };
+  set("--o", t.primaire); set("--of", t.primaire); set("--oc", t.accent);   // boutons + degrade du pack
+  set("--creme", t.fond); set("--encre", t.texte); set("--rayon", t.rayon);
+  if (t.police) document.body.style.fontFamily = t.police;
+  const meta = document.querySelector('meta[name="theme-color"]'); if (meta && t.primaire) meta.setAttribute("content", t.primaire);
+  T = marque.textes || {}; T2 = marque.textes_secondaires || {}; LEG = marque.textes_legaux || {}; MOTS = marque.mots || {};
+  PRIM_AR = !!marque.rtl;
+  document.documentElement.lang = marque.langue || "fr";
+  if (PRIM_AR) $("app").setAttribute("dir", "rtl");
+  document.title = R(T.app_titre) || n.app_hote || "";
+  document.querySelectorAll("[data-hote]").forEach(el => el.innerHTML = esc(n.app_hote) + '<span>.</span>');
+  document.querySelectorAll("[data-logo]").forEach(el => el.textContent = t.logo || "");
+  const emo = t.emoji_service || "✦", fav = document.querySelector('link[rel="icon"]');
+  if (fav) fav.href = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">' + emo + '</text></svg>');
+  const bulle = $("bulle-chat"); if (bulle) bulle.setAttribute("aria-label", n.assistante || "");
+  appliqueTextes();
+}
+function appliqueTextes() {
+  document.querySelectorAll("[data-main]").forEach(el => {
+    const v = T[el.dataset.main]; if (v != null) el.textContent = R(v);
+    el.dir = PRIM_AR ? "rtl" : "ltr";
+  });
+  document.querySelectorAll("[data-alt]").forEach(el => {
+    const v = T2[el.dataset.alt]; if (v != null) el.textContent = R(v);
+    el.style.direction = marque.rtl_secondaire ? "rtl" : "ltr";
+  });
+  document.querySelectorAll("[data-leg]").forEach(el => { const v = LEG[el.dataset.leg]; if (v != null) el.textContent = R(v); });
+  document.querySelectorAll("[data-ph]").forEach(el => { const v = T[el.dataset.ph]; if (v != null) el.placeholder = R(v); });
+  document.querySelectorAll("[data-nom]").forEach(el => el.textContent = nomClient);
+}
+
+// ---------------- lancement et connexion ----------------
+(async function demarre() {
+  try { marque = await (await fetch("/v1/marque")).json(); } catch (e) { marque = null; }
+  try { config = await (await fetch("/v1/config")).json(); } catch (e) {}
+  if (marque) appliqueMarque();
+})();
+setTimeout(() => va("connexion"), 1500);
+let code = "";
+["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(t => {
+  const b = document.createElement("button"); b.textContent = t; if (!t) b.className = "vide";
+  b.onclick = () => {
+    if (t === "⌫") code = code.slice(0, -1); else if (code.length < 4) code += t;
+    document.querySelectorAll("#points i").forEach((p, i) => p.classList.toggle("plein", i < code.length));
+    if (code.length === 4) setTimeout(entrer, 250);
+  };
+  $("clavier").appendChild(b);
+});
+async function entrer() {
+  // Le PIN est verifie par le SERVEUR ; il renvoie un jeton de session (garde en memoire).
+  let j;
+  try {
+    const r = await fetch("/v1/connexion", { method: "POST", headers: { "Content-Type": "application/json" },
+                                             body: JSON.stringify({ uid: UID, pin: code }) });
+    j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      code = ""; document.querySelectorAll("#points i").forEach(p => p.classList.remove("plein"));
+      toast(j.detail || T.toast_connexion || "");
+      return;
+    }
+  } catch (e) {
+    code = ""; document.querySelectorAll("#points i").forEach(p => p.classList.remove("plein"));
+    toast(T.toast_connexion || "");
+    return;
+  }
+  jeton = j.jeton;
+  compte = await (await fetch("/v1/compte/" + UID, { headers: auth() })).json();
+  if (compte && compte.nom) { nomClient = compte.nom; appliqueTextes(); }
+  majBadge(compte.non_lues || 0);
+  dernierNotifId = ((compte.notifications || [])[0] || {}).id || null;   // ne pas notifier celles deja la
+  afficheCompte(0); va("compte"); demarrePolling();
+}
+function afficheCompte(depuis, neuf = false) {
+  compteur($("solde"), depuis, compte.solde, 1200, dt);
+  $("ops").innerHTML = compte.operations.slice(0, 3).map((o, i) =>
+    `<div class="op ${neuf && i === 0 ? "neuf" : ""}"><span>${esc(o.libelle)}</span>
+     <span class="m ${o.montant >= 0 ? "plus" : ""}">${o.montant >= 0 ? "+" : ""}${dt(o.montant)}</span></div>`).join("");
+}
+function va(id) {
+  const a = $(actuel), n = $(id);
+  a.classList.remove("actif"); a.classList.add("sortie"); setTimeout(() => a.classList.remove("sortie"), 700);
+  n.classList.add("actif"); n.scrollTop = 0; actuel = id;
+  $("bulle-chat").classList.toggle("on", ECRANS_CHAT.includes(id));
+  if (id === "besoin") entreeBesoin();
+  if (id === "atelier") entreeAtelier();
+  if (id === "signature") entreeSignature();
+}
+
+// ---------------- notifications ----------------
+function demarrePolling() { clearInterval(majTimer); majTimer = setInterval(synchroniseCompte, 4000); }
+function majBadge(n) { const b = $("badge-nb"); b.textContent = n; b.classList.toggle("on", (n || 0) > 0); }
+function iconeDe(txt) { const c = ((txt || "").codePointAt(0) || 0); return c > 0x2100 ? String.fromCodePoint(c) : "🔔"; }
+function sansIcone(txt) { const i = (txt || "").indexOf(" "); return (i > 0 && (txt.codePointAt(0) || 0) > 0x2100) ? txt.slice(i + 1) : (txt || ""); }
+async function synchroniseCompte() {
+  let c; try { c = await (await fetch("/v1/compte/" + UID, { headers: auth() })).json(); } catch (e) { return; }
+  if (!c || c.solde === undefined) return;
+  const avant = compte ? compte.solde : c.solde;
+  compte = c; majBadge(c.non_lues || 0);
+  if (actuel === "compte") afficheCompte(avant, c.solde !== avant);
+  const n = (c.notifications || [])[0];
+  if (n && n.id !== dernierNotifId && actuel === "compte") { dernierNotifId = n.id; montreBanniere(n); }
+}
+function montreBanniere(n) {
+  $("banniere-ic").textContent = iconeDe(n.titre_fr);
+  $("banniere-titre").textContent = sansIcone(n.titre_fr);
+  $("banniere-texte").textContent = n.texte_fr || "";
+  $("banniere").classList.add("on");
+  vibre([40, 30, 40]); dire(n.titre_ar || "");
+  const cl = $("cloche"); cl.classList.add("tremble"); setTimeout(() => cl.classList.remove("tremble"), 700);
+  clearTimeout(banniereTimer); banniereTimer = setTimeout(() => $("banniere").classList.remove("on"), 3000);
+}
+async function ouvreNotifs() {
+  afficheNotifs(); $("feuille-notifs").classList.add("on");
+  try { await fetch(`/v1/compte/${UID}/notifications/lues`, { method: "POST", headers: auth() }); } catch (e) {}
+  if (compte && compte.notifications) compte.notifications.forEach(x => x.lue = true);
+  majBadge(0); afficheNotifs();
+}
+function fermeNotifs() { $("feuille-notifs").classList.remove("on"); }
+function afficheNotifs() {
+  const liste = (compte && compte.notifications) || [];
+  if (!liste.length) { $("liste-notifs").innerHTML = `<div class="petit centre" style="padding:34px 0">${esc(T.notifs_vide || "")}</div>`; return; }
+  $("liste-notifs").innerHTML = liste.map(n =>
+    `<div class="notif ${n.lue ? "" : "neuve"}"><span class="ni">${iconeDe(n.titre_fr)}</span>
+     <div class="nt"><b>${esc(sansIcone(n.titre_fr))}</b><div class="nar">${esc(n.titre_ar || "")}</div>
+     <time>${esc(n.heure || "")}</time></div></div>`).join("");
+}
+
+// ---------------- reconnaissance vocale (vraie) ----------------
+const Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
+function microDisponible() { return !!Reco && window.isSecureContext; }
+function ecoute(cible) {
+  const live = cible === "chat" ? $("live-chat") : $("live");
+  if (!microDisponible()) {
+    if (cible === "besoin") { $("saisie-besoin").style.display = "flex"; $("txt-besoin").focus(); }
+    else $("txt-chat").focus();
+    toast(T.toast_micro_indispo || "");
+    return;
+  }
+  try { if (reco) reco.abort(); } catch (e) {}
+  reco = new Reco(); reco.lang = "ar-TN"; reco.interimResults = true; reco.maxAlternatives = 1;
+  let final = "";
+  if (cible === "besoin") $("ondes").classList.add("on"); else $("micro-chat").classList.add("on");
+  live.textContent = "…"; vibre(30);
+  reco.onresult = (e) => {
+    let txt = ""; for (const r of e.results) txt += r[0].transcript;
+    live.textContent = txt; final = txt;
+  };
+  reco.onerror = (e) => { live.textContent = ""; if (e.error === "not-allowed") toast(T.toast_micro_autorise || ""); };
+  reco.onend = () => {
+    $("ondes").classList.remove("on"); $("micro-chat").classList.remove("on");
+    live.textContent = "";
+    if (final.trim()) parlerAgent(final.trim(), cible);
+    else if (cible === "besoin") $("saisie-besoin").style.display = "flex";
+  };
+  reco.start();
+}
+function envoyerTexte(cible) {
+  const champ = cible === "chat" ? $("txt-chat") : $("txt-besoin");
+  const t = champ.value.trim(); if (!t) return; champ.value = ""; parlerAgent(t, cible);
+}
+
+// ---------------- assistante (agent IA) ----------------
+async function parlerAgent(texte, cible) {
+  if (cible === "besoin") besoin = texte;      // le besoin (bouton, phrase dite ou ecrite) guide la verification
+  const zone = cible === "chat" ? $("fil") : $("dit");
+  zone.insertAdjacentHTML("beforeend", `<div class="moi">${esc(texte)}</div>`);
+  const att = document.createElement("div"); att.className = "rep"; att.innerHTML = `<div class="qui">${esc(quiNom())}</div>…`;
+  zone.appendChild(att); zone.scrollTop = zone.scrollHeight;
+  let r;
+  try {
+    r = await (await fetch("/v1/agent", { method: "POST", headers: { ...auth(), "Content-Type": "application/json" },
+      body: JSON.stringify({ uid: UID, message: texte, historique, etape: actuel, audit_id: resultat ? resultat.audit_id : null }) })).json();
+  } catch (e) { r = { ar: "عذرًا، انقطع الاتصال. أعيدي المحاولة بعد قليل.", fr: "Pardon, pas de connexion. Réessaie.", humain: false }; }
+  historique.push({ role: "user", texte }, { role: "assistant", texte: r.ar });
+  att.className = "rep" + (r.humain ? " humain" : "");
+  att.innerHTML = `<div class="qui">${esc(quiNom())}${r.humain ? esc(T.conseiller_appel_suffix || "") : ""}</div>
+    <div class="t-ar">${esc(r.ar)}</div><div class="t-fr">${esc(r.fr)}</div>`;
+  zone.scrollTop = zone.scrollHeight;
+  dire(r.ar);
+  if (cible === "besoin") { $("suite1").style.display = "block"; if (r.action === "photos") vibre(40); }
+}
+function suggestions() { return [1, 2, 3, 4].map(i => [T["chat_sugg" + i] || "", T2["chat_sugg" + i] || ""]); }
+function ouvreChat() {
+  $("feuille").classList.add("on");
+  if (!$("fil").children.length) {
+    const a = (marque && marque.assistante) || {};
+    const salP = R(PRIM_AR ? a.salutation_ar : a.salutation_fr);
+    const salS = R(PRIM_AR ? a.salutation_fr : a.salutation_ar);
+    $("fil").innerHTML = `<div class="rep"><div class="qui">${esc(quiNom())}</div>
+      <div class="t-ar"${PRIM_AR ? "" : ' style="direction:ltr;text-align:left"'} >${esc(salP)}</div>
+      <div class="t-fr">${esc(salS)}</div></div>
+      <div class="puces" id="puces">${suggestions().map(([big, small]) =>
+        `<button class="puce" data-q="${esc(big)}">${esc(big)}<small>${esc(small)}</small></button>`).join("")}</div>`;
+    document.querySelectorAll(".puce").forEach(b => b.onclick = () => { $("puces").remove(); parlerAgent(b.dataset.q, "chat"); });
+  }
+}
+function fermeChat() { $("feuille").classList.remove("on"); }
+
+// ---------------- 1. Besoin ----------------
+function choixBesoin(texte) { vibre(30); parlerAgent(texte, "besoin"); }
+let adresseFaite = false;
+async function entreeBesoin() {
+  if (!adresseFaite) {
+  const p = await position();                 // adresse de l'atelier (enregistree la 1re fois)
+  if (p) {
+    adresseFaite = true;
+    const fd = new FormData(); fd.append("lat", p.lat); fd.append("lon", p.lon);
+    fetch(`/v1/compte/${UID}/adresse`, { method: "POST", headers: auth(), body: fd }).catch(() => {});
+  }
+  }
+  if (!microDisponible()) $("saisie-besoin").style.display = "flex";
+}
+
+// ---------------- 2. Atelier : defi + photos + GPS ----------------
 // Position GPS du telephone (null si refusee ou indisponible)
 let dernierePos = null;                       // derniere position obtenue (avec son heure)
 function essaiPosition(options) {
@@ -60,135 +300,35 @@ async function position() {
   if (dernierePos && Date.now() - dernierePos.t < 15 * 60000) return { lat: dernierePos.lat, lon: dernierePos.lon };
   return null;
 }
-function va(id) {
-  const a = $(actuel), n = $(id);
-  a.classList.remove("actif"); a.classList.add("sortie"); setTimeout(() => a.classList.remove("sortie"), 700);
-  n.classList.add("actif"); n.scrollTop = 0; actuel = id;
-  $("bulle-chat").classList.toggle("on", ECRANS_CHAT.includes(id));
-  if (id === "besoin") entreeBesoin();
-  if (id === "atelier") entreeAtelier();
-  if (id === "signature") entreeSignature();
-}
-
-// ---------------- lancement et connexion ----------------
-fetch("/v1/config").then(r => r.json()).then(c => config = c).catch(() => {});
-setTimeout(() => va("connexion"), 1500);
-let code = "";
-["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(t => {
-  const b = document.createElement("button"); b.textContent = t; if (!t) b.className = "vide";
-  b.onclick = () => {
-    if (t === "⌫") code = code.slice(0, -1); else if (code.length < 4) code += t;
-    document.querySelectorAll("#points i").forEach((p, i) => p.classList.toggle("plein", i < code.length));
-    if (code.length === 4) setTimeout(entrer, 250);
-  };
-  $("clavier").appendChild(b);
-});
-async function entrer() { compte = await (await fetch("/v1/compte/" + UID)).json(); afficheCompte(0); va("compte"); }
-function afficheCompte(depuis, neuf = false) {
-  compteur($("solde"), depuis, compte.solde, 1200, dt);
-  $("ops").innerHTML = compte.operations.slice(0, 3).map((o, i) =>
-    `<div class="op ${neuf && i === 0 ? "neuf" : ""}"><span>${esc(o.libelle)}</span>
-     <span class="m ${o.montant >= 0 ? "plus" : ""}">${o.montant >= 0 ? "+" : ""}${dt(o.montant)}</span></div>`).join("");
-}
-
-// ---------------- reconnaissance vocale (vraie) ----------------
-const Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
-function microDisponible() { return !!Reco && window.isSecureContext; }
-function ecoute(cible) {
-  const live = cible === "chat" ? $("live-chat") : $("live");
-  if (!microDisponible()) {
-    if (cible === "besoin") { $("saisie-besoin").style.display = "flex"; $("txt-besoin").focus(); }
-    else $("txt-chat").focus();
-    toast("Micro indisponible ici : écris ton message");
-    return;
-  }
-  try { if (reco) reco.abort(); } catch (e) {}
-  reco = new Reco(); reco.lang = "ar-TN"; reco.interimResults = true; reco.maxAlternatives = 1;
-  let final = "";
-  if (cible === "besoin") $("ondes").classList.add("on"); else $("micro-chat").classList.add("on");
-  live.textContent = "…"; vibre(30);
-  reco.onresult = (e) => {
-    let txt = ""; for (const r of e.results) txt += r[0].transcript;
-    live.textContent = txt; final = txt;
-  };
-  reco.onerror = (e) => { live.textContent = ""; if (e.error === "not-allowed") toast("Autorise le micro pour parler"); };
-  reco.onend = () => {
-    $("ondes").classList.remove("on"); $("micro-chat").classList.remove("on");
-    live.textContent = "";
-    if (final.trim()) parlerAgent(final.trim(), cible);
-    else if (cible === "besoin") $("saisie-besoin").style.display = "flex";
-  };
-  reco.start();
-}
-function envoyerTexte(cible) {
-  const champ = cible === "chat" ? $("txt-chat") : $("txt-besoin");
-  const t = champ.value.trim(); if (!t) return; champ.value = ""; parlerAgent(t, cible);
-}
-
-// ---------------- Rafi9a (agent IA) ----------------
-async function parlerAgent(texte, cible) {
-  const zone = cible === "chat" ? $("fil") : $("dit");
-  zone.insertAdjacentHTML("beforeend", `<div class="moi">${esc(texte)}</div>`);
-  const att = document.createElement("div"); att.className = "rep"; att.innerHTML = `<div class="qui">✦ Rafi9a</div>…`;
-  zone.appendChild(att); zone.scrollTop = zone.scrollHeight;
-  let r;
-  try {
-    r = await (await fetch("/v1/agent", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ uid: UID, message: texte, historique, etape: actuel, audit_id: resultat ? resultat.audit_id : null }) })).json();
-  } catch (e) { r = { ar: "سامحني، الكونيكسيون مقطوعة. عاود من بعد.", fr: "Pardon, pas de connexion. Réessaie.", humain: false }; }
-  historique.push({ role: "user", texte }, { role: "assistant", texte: r.ar });
-  att.className = "rep" + (r.humain ? " humain" : "");
-  att.innerHTML = `<div class="qui">✦ Rafi9a${r.humain ? " · 📞 un conseiller va t'appeler" : ""}</div>
-    <div class="t-ar">${esc(r.ar)}</div><div class="t-fr">${esc(r.fr)}</div>`;
-  zone.scrollTop = zone.scrollHeight;
-  dire(r.ar);
-  if (cible === "besoin") { $("suite1").style.display = "block"; if (r.action === "photos") vibre(40); }
-}
-const SUGGESTIONS = [["قدّاش نخلّص كل شهر؟", "Combien je paie par mois ?"], ["كيفاش نبعث فلوس بالواليت؟", "Envoyer de l'argent"],
-                     ["علاش التصاور؟", "Pourquoi les photos ?"], ["شنوّة هي زيارة؟", "C'est quoi ZIYARA ?"]];
-function ouvreChat() {
-  $("feuille").classList.add("on");
-  if (!$("fil").children.length) {
-    $("fil").innerHTML = `<div class="rep"><div class="qui">✦ Rafi9a</div><div class="t-ar">عسلامة خالتي بيّة! أنا رفيقة، نعاونك في الواليت، في زيارة وفي فلوس خدمتك.</div>
-      <div class="t-fr">Bonjour tata Baya ! Je suis Rafi9a, je t'aide avec le wallet, ZIYARA et l'argent de ton activité.</div></div>
-      <div class="puces" id="puces">${SUGGESTIONS.map(([ar, fr]) => `<button class="puce" data-q="${ar}">${ar}<small>${fr}</small></button>`).join("")}</div>`;
-    document.querySelectorAll(".puce").forEach(b => b.onclick = () => { $("puces").remove(); parlerAgent(b.dataset.q, "chat"); });
-  }
-}
-function fermeChat() { $("feuille").classList.remove("on"); }
-
-// ---------------- 1. Besoin ----------------
-function choixBesoin(texte) { vibre(30); parlerAgent(texte, "besoin"); }
-let adresseFaite = false;
-async function entreeBesoin() {
-  if (!adresseFaite) {
-  const p = await position();                 // adresse de l'atelier (enregistree la 1re fois)
-  if (p) {
-    adresseFaite = true;
-    const fd = new FormData(); fd.append("lat", p.lat); fd.append("lon", p.lon);
-    fetch(`/v1/compte/${UID}/adresse`, { method: "POST", body: fd }).catch(() => {});
-  }
-  }
-  if (!microDisponible()) $("saisie-besoin").style.display = "flex";
-}
-
-// ---------------- 2. Atelier : defi + photos + GPS ----------------
-const CASES = [["🧵", "Machine"], ["🧶", "Tissus"], ["👜", "Produits"]];
-const ROLES = ["machine", "tissus", "produits"];
 async function entreeAtelier() {
   // Lien « photos de demonstration » visible seulement avec ?demo=1 dans l'adresse
   document.querySelectorAll("#atelier .lien").forEach(l => l.style.display = location.search.includes("demo") ? "" : "none");
+  // Verification SIMPLE : pas de code defi ni de compteur (le conseiller regarde les photos)
+  const simple = config.verification === "simple";
+  const cprod = document.querySelector("#atelier .compteur-prod");
+  if (cprod) cprod.style.display = simple ? "none" : "";
+  const rl = roles(), dernier = rl[rl.length - 1] || { role: "produits", icone: "👜" };
+  ROLES = rl.map(r => r.role);
+  const mt = ((marque && marque.metiers) || []).find(x => x.id === (marque && marque.metier)) || {};
+  const cpt = mt.compteur || {};
+  $("cpt-fr").textContent = (cpt.icone || dernier.icone || "") + " " + ((PRIM_AR ? cpt.ar : cpt.fr) || "");
+  $("cpt-ar").textContent = (marque.rtl_secondaire ? cpt.ar : cpt.fr) || "";
+  $("cpt-ar").style.display = cpt.fr || cpt.ar ? "" : "none";
+  $("defi-txt").textContent = fmt(T.atelier_defi, { icone: dernier.icone, libelle: libelle(dernier, PRIM_AR) });
+  $("defi-ar").textContent = fmt(T2.atelier_defi, { icone: dernier.icone, libelle: libelle(dernier, marque.rtl_secondaire) });
   if (!$("cases").children.length) {
-    CASES.forEach(([ic, lib], i) => {
+    // roles photo du METIER (config/metiers.json) : plus de machine/tissus/produits en dur
+    rl.forEach((r, i) => {
       const c = document.createElement("label"); c.className = "case"; c.id = "case" + i;
-      c.innerHTML = `${ic}<span>${lib}</span><input type="file" accept="image/*" capture="environment">`;
+      c.innerHTML = `${r.icone}<span>${esc(libelle(r, PRIM_AR))}</span><input type="file" accept="image/*" capture="environment">`;
       c.querySelector("input").onchange = (e) => prendre(i, e.target.files[0]);
       $("cases").appendChild(c);
     });
   }
+  if (simple) { $("defi").style.display = "none"; return; }   // pas de code defi a faire apparaitre
   if (/^\d+$/.test($("code-defi").textContent)) return;   // garder le meme code si on revient reprendre une photo
   try {
-    const d = await (await fetch("/v1/defi/" + UID)).json();
+    const d = await (await fetch("/v1/defi/" + UID, { headers: auth() })).json();
     $("code-defi").textContent = d.code; $("defi").style.display = "block";
   } catch (e) {}
 }
@@ -220,68 +360,113 @@ async function envoyer(demo) {
   va("verification"); $("coches").innerHTML = ""; $("mode-vision").textContent = "";
   $("vu-ia").innerHTML = ""; $("voir-offre").style.display = "none";
   $("alerte-code").style.display = "none"; $("reprendre").style.display = "none";
+  $("reessayer").style.display = "none"; $("reprendre").textContent = T.verif_reprendre || "";
   if (!demo && !posPhotos) posPhotos = await position();
-  const fd = new FormData(); fd.append("uid", UID); fd.append("aide", $("aide").checked); fd.append("demo", demo);
+  const fd = new FormData(); fd.append("uid", UID); fd.append("demo", demo);
+  fd.append("besoin", besoin);                        // le besoin guide la verification des photos
   if (!demo) {
     photos.forEach((p, i) => { if (p) fd.append("photos", p, ROLES[i] + ".jpg"); });
     if (posPhotos) { fd.append("lat", posPhotos.lat); fd.append("lon", posPhotos.lon); }
     fd.append("heure_ms", heurePhotos || Date.now());
-    fd.append("produits", nbProduits);
+    if (config.verification !== "simple") fd.append("produits", nbProduits);   // pas de compteur en mode simple
   }
   const debut = Date.now();
-  try { resultat = await (await fetch("/v1/demande", { method: "POST", body: fd })).json(); }
-  catch (e) { toast("Connexion impossible"); va("atelier"); return; }
+  try { resultat = await (await fetch("/v1/demande", { method: "POST", headers: auth(), body: fd })).json(); }
+  catch (e) { toast(T.toast_connexion || ""); va("atelier"); return; }
+  // Le dossier n'est PAS envoye a l'agent tant que la verification n'est pas concluante :
+  //  - analyse IA indisponible (quota / reseau) -> on ne cree RIEN, on propose de reessayer ;
+  //  - une photo ne montre pas ce que la cliente demande -> on demande de la reprendre.
+  if (resultat.indisponible) {
+    $("alerte-code").innerHTML = `<div>${esc(T.verif_indisponible || "")}</div><div class="ar">${esc(T2.verif_indisponible || "")}</div>`;
+    $("alerte-code").style.display = "block"; $("reessayer").style.display = "block"; vibre(60);
+    return;
+  }
+  if ((resultat.a_reprendre || []).length) {
+    const r = resultat.a_reprendre[0], i = ROLES.indexOf(r.role), k = i >= 0 ? i : ROLES.length - 1;
+    const role = roles()[k] || dernier;
+    roleAReprendre = ROLES[k] || r.role;
+    const vP = { objet: libelle(role, PRIM_AR), icone: role.icone, libelle: libelle(role, PRIM_AR) };
+    const vS = { objet: libelle(role, marque.rtl_secondaire), icone: role.icone, libelle: libelle(role, marque.rtl_secondaire) };
+    $("alerte-code").innerHTML = `<div>${esc(fmt(T.verif_photo_ko, vP))}</div><div class="ar">${esc(fmt(T2.verif_photo_ko, vS))}</div>`;
+    $("alerte-code").style.display = "block"; $("reprendre").style.display = "block"; vibre(60);
+    return;
+  }
   setTimeout(() => {
     resultat.controles.forEach((c, i) => {
       const d = document.createElement("div"); d.className = "coche" + (c.ok ? "" : " ko");
       d.innerHTML = `<b>${c.ok ? "✓" : "!"}</b>${esc(c.court)}`; $("coches").appendChild(d);
       setTimeout(() => { d.classList.add("vu"); vibre(15); }, 150 + i * 600);
     });
-    $("mode-vision").textContent = resultat.mode_vision === "reelle" ? "IA de vision : réelle"
-      : resultat.mode_vision === "indisponible" ? "IA de vision indisponible" + (resultat.erreur_vision ? " — " + resultat.erreur_vision : "")
-      : "IA de vision : mode démo";
+    $("mode-vision").textContent = (config.verification === "simple" || resultat.mode_vision === "simple") ? ""
+      : resultat.mode_vision === "reelle" ? (T.verif_mode_reelle || "")
+      : resultat.mode_vision === "indisponible" ? (T.verif_mode_indispo || "") + (resultat.erreur_vision ? " — " + resultat.erreur_vision : "")
+      : (T.verif_mode_demo || "");
     const fin = 300 + resultat.controles.length * 600;
     setTimeout(() => {
       if ((resultat.inventaire || []).length)
-        $("vu-ia").innerHTML = `<span class="t">Vu sur tes photos</span>` +
+        $("vu-ia").innerHTML = `<span class="t">${esc(T.verif_vu_titre || "")}</span>` +
           resultat.inventaire.map(i => `<span>${esc(i.article)} × ${Math.round(i.quantite || 0)}</span>`).join("");
-      $("voir-offre").style.display = "block";
       const df = resultat.defi;
-      if (df && !df.reussi && !resultat.photos_demo && resultat.mode_vision === "reelle") {          // code absent : on propose de reprendre la photo
-        $("alerte-code").innerHTML = `Je ne vois pas le code <b>${esc(df.code)}</b> sur tes photos.
-          <div class="ar">ما لقيتش الأرقام ${esc(df.code)} في التصاور. عاود صوّر السلعة والورقة حذاها.</div>`;
+      const manqueCode = df && !df.reussi && !resultat.photos_demo && resultat.mode_vision === "reelle";
+      const toutOK = (resultat.controles || []).every(c => c.ok) && !manqueCode;
+      if (toutOK) {                                                                  // tout est ✓ : on va automatiquement a l'offre
+        setTimeout(montrerOffre, 700);
+      } else if (manqueCode) {                                                        // code absent : on propose de reprendre la photo
+        roleAReprendre = ROLES[ROLES.length - 1];                                     // le code est ecrit sur la derniere photo
+        $("reprendre").textContent = T.verif_rep_photo_code || "";
+        $("alerte-code").innerHTML = `<div>${esc(fmt(T.verif_code_absent, { code: df.code }))}</div>
+          <div class="ar">${esc(fmt(T2.verif_code_absent, { code: df.code }))}</div>`;
         $("alerte-code").style.display = "block"; $("reprendre").style.display = "block";
+        $("voir-offre").style.display = "block";
         $("voir-offre").classList.add("lien"); $("voir-offre").classList.remove("btn");
-        $("voir-offre").textContent = "Continuer quand même (un conseiller vérifiera)";
+        $("voir-offre").textContent = T.verif_continue_quand_meme || "";
         vibre(60);
-      } else { $("voir-offre").classList.add("btn"); $("voir-offre").classList.remove("lien"); $("voir-offre").textContent = "Continuer"; }
+      } else {                                                                        // un "!" : on reste et on montre le bouton Continuer
+        $("voir-offre").style.display = "block";
+        $("voir-offre").classList.add("btn"); $("voir-offre").classList.remove("lien");
+        $("voir-offre").textContent = T.verif_continuer || "";
+      }
     }, fin);
   }, Math.max(0, 1500 - (Date.now() - debut)));
 }
 
 function reprendrePhoto() {
-  photos[2] = null;                                    // on refait seulement la photo des produits
-  const c = $("case2"); c.classList.remove("ok"); const im = c.querySelector("img"); if (im) im.remove();
+  const i = ROLES.indexOf(roleAReprendre), k = i >= 0 ? i : ROLES.length - 1;   // on refait seulement la photo concernee
+  photos[k] = null;
+  const c = $("case" + k); c.classList.remove("ok"); const im = c.querySelector("img"); if (im) im.remove();
   c.querySelector("input").value = "";
   $("verifier").disabled = true;
-  va("atelier");
+  va("atelier");                                       // entreeAtelier garde le MEME code defi
 }
 
 // ---------------- 4. Offre ----------------
 function montrerOffre() {
-  if (!resultat.eligible) {                 // dossier chez le conseiller : on attend aussi sa decision
-    $("c-titre").textContent = "Un conseiller va t'appeler"; $("c-ar").textContent = "مستشار باش يكلّمك";
-    $("c-petit").textContent = "C'est normal, c'est pour te protéger"; $("c-icone").textContent = "📞";
-    va("conseiller"); joue("verification"); suivreDecision(resultat.audit_id); return;
+  if (!resultat.eligible) {                 // dossier chez le conseiller : elle sera notifiee de la suite
+    va("attente"); joue("verification");
+    suivreDecision(resultat.audit_id);      // le suivi continue en arriere-plan
+    retourAuto = setTimeout(retourCompte, 3000);
+    return;
   }
   const o = resultat.offre;
-  $("o-mois").textContent = "≈ " + o.mensualite + " DT"; $("o-duree").textContent = o.duree + " mois";
+  const inst = (config && config.institution) || {};
+  if (inst.produit === "micro-assurance") {          // personnalisation : micro-assurance du stock
+    const stock = resultat.stock_estime || o.montant;
+    $("o-tete").textContent = R(T.offre_stock_tete || "");
+    $("o-tete-ar").textContent = R(T2.offre_stock_tete || "");
+    $("l-mois").style.display = "none"; $("l-duree").style.display = "none";
+    $("l-rythme").style.display = "none";
+    $("l-prime").querySelector("span").textContent = T.offre_prime || "";
+    $("o-prime").textContent = o.prime + " DT / mois";
+    va("offre");
+    compteur($("m-offre"), 0, stock, 1300, v => Math.round(v).toLocaleString("fr-FR"));
+    setTimeout(() => joue("resume"), 900);
+    return;
+  }
+  $("o-mois").textContent = "≈ " + o.mensualite + " DT";
+  $("o-duree").textContent = fmt(T.offre_mois, { n: o.duree });
   $("o-prime").textContent = o.prime + " DT / mois";
-  if (o.rythme) { $("o-rythme").textContent = o.rythme.pourcentage + " % de chaque vente"; $("l-rythme").style.display = "flex"; }
+  if (o.rythme) { $("o-rythme").textContent = fmt(T.offre_par_vente, { pct: o.rythme.pourcentage }); $("l-rythme").style.display = "flex"; }
   else $("l-rythme").style.display = "none";
-  const zone = $("confirme-zone"), bouton = $("accepte");
-  zone.style.display = resultat.relais ? "flex" : "none"; bouton.disabled = !!resultat.relais;
-  $("moi").checked = false; $("moi").onchange = (e) => bouton.disabled = !e.target.checked;
   va("offre");
   compteur($("m-offre"), 0, o.montant, 1300, v => Math.round(v).toLocaleString("fr-FR"));
   setTimeout(() => joue("resume"), 900);
@@ -294,7 +479,7 @@ function entreeSignature() {
 }
 async function signer() {
   if (!(navigator.mediaDevices && window.MediaRecorder && window.isSecureContext)) {
-    toast("Micro indisponible ici : utilise « Accepter sans enregistrement »"); return;
+    toast(T.toast_micro_signer || ""); return;
   }
   if (enregistreur && enregistreur.state === "recording") { enregistreur.stop(); try { reco && reco.stop(); } catch (e) {} return; }
   try {
@@ -314,34 +499,39 @@ async function signer() {
       try { reco.start(); } catch (e) {}
     }
     setTimeout(() => { if (enregistreur.state === "recording") { enregistreur.stop(); try { reco && reco.stop(); } catch (e) {} } }, 6000);
-  } catch (e) { toast("Autorise le micro pour signer"); }
+  } catch (e) { toast(T.toast_micro_autorise || ""); }
 }
 
 // ---------------- 6. Acceptation, attente, succes ----------------
-// Suivi de la decision du conseiller (toutes les 2 s), quel que soit l'ecran ou se trouve Baya
+// Suivi de la decision du conseiller (toutes les 2 s), quel que soit l'ecran ou se trouve la cliente
 const DECISIONS = {
-  refuse: ["Ta demande n'est pas acceptée pour le moment", "الطلب متاعك ما تقبلش توّا", "Le conseiller va t'appeler pour t'expliquer"],
-  visite: ["Un conseiller va venir voir ton atelier", "مستشار باش يجي يشوف بلاصة خدمتك", "Il t'appellera avant pour fixer un rendez-vous"],
+  refuse: ["conseiller_refuse_titre", "conseiller_refuse_sous"],
+  visite: ["conseiller_visite_titre", "conseiller_visite_sous"],
 };
 function suivreDecision(id) {
   clearInterval(suivi);
   suivi = setInterval(async () => {
-    let s; try { s = await (await fetch(`/v1/demande/${id}`)).json(); } catch (e) { return; }
+    let s; try { s = await (await fetch(`/v1/demande/${id}`, { headers: auth() })).json(); } catch (e) { return; }
     if (!s.decision) return;
     clearInterval(suivi);
     if (s.decision === "valide") { succes(s); return; }
-    const [fr, ar, petit] = DECISIONS[s.decision] || DECISIONS.refuse;
-    $("c-titre").textContent = fr; $("c-ar").textContent = ar; $("c-petit").textContent = petit;
+    const [kt, ks] = DECISIONS[s.decision] || DECISIONS.refuse;
+    $("c-titre").textContent = R(T[kt] || "");
+    $("c-ar").textContent = R(T2[kt] || "");
+    $("c-ar").style.direction = marque.rtl_secondaire ? "rtl" : "ltr";
+    $("c-petit").textContent = R(T[ks] || "");
     $("c-icone").textContent = s.decision === "visite" ? "🚗" : "📞";
-    va("conseiller"); vibre([60, 40, 60]); dire(ar);
+    va("conseiller"); vibre([60, 40, 60]); dire(PRIM_AR ? (T[kt] || "") : (T2[kt] || ""));
+    retourAuto = setTimeout(retourCompte, 4000);   // puis retour automatique a l'accueil
   }, 2000);
 }
 async function accepter(avecSignature) {
   const fd = new FormData(); fd.append("transcription", texteSignature || "");
   if (avecSignature && blobSignature) fd.append("signature", blobSignature, "signature." + (blobSignature.type.includes("mp4") ? "mp4" : "webm"));
-  await fetch(`/v1/demande/${resultat.audit_id}/accepter`, { method: "POST", body: fd });
+  await fetch(`/v1/demande/${resultat.audit_id}/accepter`, { method: "POST", headers: auth(), body: fd });
   va("attente");
-  suivreDecision(resultat.audit_id);
+  suivreDecision(resultat.audit_id);                     // la decision arrivera ensuite comme notification
+  retourAuto = setTimeout(retourCompte, 3000);
 }
 function succes(s) {
   va("succes"); melodie(); vibre([80, 60, 80, 60, 200]);
@@ -354,8 +544,14 @@ function succes(s) {
     c.style.animationDelay = Math.random() * .6 + "s"; $("succes").appendChild(c); setTimeout(() => c.remove(), 4800);
   }
   setTimeout(() => joue("encouragement"), 1600);
+  retourAuto = setTimeout(retourCompte, 5000);           // retour automatique a l'accueil apres 5 s
 }
 async function retourCompte() {
-  const avant = compte.solde; compte = await (await fetch("/v1/compte/" + UID)).json();
-  afficheCompte(avant, compte.solde !== avant); va("compte");
+  clearTimeout(retourAuto);
+  const avant = compte ? compte.solde : 0;
+  let c; try { c = await (await fetch("/v1/compte/" + UID, { headers: auth() })).json(); } catch (e) { c = compte; }
+  compte = c; majBadge(c.non_lues || 0);
+  afficheCompte(avant, c.solde !== avant); va("compte");
+  const n = (c.notifications || [])[0];
+  if (n && n.id !== dernierNotifId) { dernierNotifId = n.id; montreBanniere(n); }
 }

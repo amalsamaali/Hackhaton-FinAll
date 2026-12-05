@@ -37,6 +37,8 @@ from datetime import datetime, timezone
 import imagehash
 from PIL import ExifTags, Image
 
+import marques as mq
+
 # --------------------------------------------------------------------------
 # Parametres
 # --------------------------------------------------------------------------
@@ -53,6 +55,14 @@ SEUIL_MOIS_REVENU_STOCK = 6      # stock declare > 6 mois de rentrees wallet => 
 SEUIL_MEME_LIEU_M = 30           # deux demandeurs differents photographiant au meme endroit
 SEUIL_CONFIANCE_VISION = 0.6    # confiance moyenne de la vision < 60 % => visite physique
 HEURES_NORMALES = (6, 22)        # capture hors 6h-22h => verification (protection seniors)
+SEUIL_RATIO_ECRAN = 1.9          # ratio hauteur/largeur > 1.9 + aucun EXIF appareil => "capture d'ecran probable"
+
+
+def mode_verification():
+    """Reglage de la verification des photos : "simple" (par defaut) ou "ia".
+    "simple" : AUCUNE IA de vision, AUCUN Sightengine, aucun appel reseau (le conseiller regarde les 3 photos).
+    Le code de l'IA est conserve : il se reactive avec VERIFICATION_PHOTOS=ia."""
+    return "ia" if os.environ.get("VERIFICATION_PHOTOS", "simple").strip().lower() == "ia" else "simple"
 
 # Taux annuels INDICATIFS de micro-assurance stock (illustration, a remplacer
 # par la tarification actuarielle du partenaire assureur)
@@ -74,10 +84,16 @@ Regles :
 - Valeurs en dinars tunisiens (TND), prix de marche tunisiens realistes, estimation prudente (plutot basse).
 - Ignore les personnes : ne decris jamais un visage ni une personne.
 - Ne decris pas les pieces privees du domicile, uniquement l'activite professionnelle.
-- Le NOM de chaque photo indique ce qu'elle DOIT montrer : "machine" = l'equipement de travail,
-  "tissus" = la matiere premiere, "produits" = les produits finis a vendre.
-  Pour CHAQUE photo, dis si elle montre vraiment cela ("pertinente"). Une photo sans rapport (bureau,
-  paysage, ecran, objet du quotidien, image floue ou noire, photo d'une autre photo) => pertinente = false.
+- Chaque photo a un ROLE indique par son nom de fichier :
+__ROLES__
+  Pour CHAQUE photo, renvoie "photo", "contenu" (ce que tu vois VRAIMENT), "pertinente" (cette photo montre-t-elle
+  vraiment ce que son role exige ?) et "raison" (une phrase courte qui justifie).
+- NON PERTINENTE (pertinente = false) QUOI QU'IL ARRIVE pour : une CAPTURE D'ECRAN (barre de statut du telephone,
+  interface d'une application, reseau social, page web, conversation), un DOCUMENT, un EMPLOI DU TEMPS, une AFFICHE,
+  un document imprime, une image trouvee sur INTERNET, ou la photo d'une autre photo.
+  Ces cas ne sont JAMAIS une preuve d'atelier, meme s'ils sont recents.
+- Ajoute un champ global "type_image" = "photo_reelle" | "capture_ecran" | "document" | "image_internet" | "autre"
+  (le type dominant des photos fournies).
 - Si une photo semble etre la photo d'un ECRAN ou d'une image IMPRIMEE (pixels, reflets, bords d'ecran,
   moire), ou une image creee par ordinateur, ajoute-le dans "signaux_suspects" et mets pertinente = false.
 - N'ajoute a l'inventaire QUE des objets reellement visibles sur une photo pertinente.
@@ -97,13 +113,26 @@ Schema JSON exact :
   "signaux_suspects": [str],
   "qualite_photos": {"score": number entre 0 et 1, "commentaire": str},
   "codes_visibles": [str],
-  "photos": [{"photo": str, "contenu": str, "pertinente": true|false}]
+  "type_image": "photo_reelle" | "capture_ecran" | "document" | "image_internet" | "autre",
+  "photos": [{"photo": str, "contenu": str, "pertinente": true|false, "raison": str}]
 }
 
 "codes_visibles" : liste de TOUS les nombres ou codes ecrits a la main ou affiches sur un papier / un ecran
 visibles sur les photos (ex. "472"), chiffres seulement, sans espaces. Liste vide si aucun.
 N'invente et ne devine JAMAIS un code : ne l'ajoute que si tu lis clairement CHAQUE chiffre sur un papier
 ou un ecran. Les prix, etiquettes imprimees, tailles ou numeros de produits ne comptent pas."""
+
+
+def _bloc_roles(id_metier):
+    """Lignes « role = consigne » tirees de config/metiers.json (plus de metier en dur)."""
+    lignes = mq.consignes_vision(id_metier)
+    return lignes or "    \"photo_1.jpg\" = une photo de l'atelier ou du stock REEL."
+
+
+def _system_prompt(id_metier):
+    """Prompt d'audit visuel adapte au METIER (roles photo du pack de marque)."""
+    rendu = SYSTEM_PROMPT.replace("__ROLES__", _bloc_roles(id_metier))
+    return rendu.replace("{service}", mq.actif()["noms"]["service"])
 
 
 # --------------------------------------------------------------------------
@@ -199,7 +228,10 @@ def anti_fraude(paths, user_id, lat_decl, lon_decl, registry, gps_appareil=None,
         img = Image.open(p)
         ph = str(imagehash.phash(img))
         date_prise, lat, lon = read_exif(img)
-        source = "exif" if (date_prise or lat is not None) else None
+        exif_fichier = date_prise is not None or lat is not None
+        source = "exif" if exif_fichier else None
+        # Capture d'ecran probable : aucune donnee d'appareil photo + proportions d'ecran de telephone
+        capture_ecran = bool(not exif_fichier and img.height / max(img.width, 1) > SEUIL_RATIO_ECRAN)
         # Les navigateurs effacent souvent l'EXIF : on utilise alors la position GPS et
         # l'heure mesurees PAR LE TELEPHONE au moment de la prise de vue.
         if lat is None and gps_appareil:
@@ -254,6 +286,10 @@ def anti_fraude(paths, user_id, lat_decl, lon_decl, registry, gps_appareil=None,
                 dist_txt = f"{distance_m / 1000:.0f} km" if distance_m >= 1000 else f"{distance_m} m"
                 alertes.append(f"{os.path.basename(p)} : prise à {dist_txt} de l'adresse déclarée")
 
+        if capture_ecran:
+            alertes.append(f"{os.path.basename(p)} : capture d'écran probable "
+                           f"(aucune donnée d'appareil photo, format d'écran portrait)")
+
         photos.append({
             "fichier": os.path.basename(p),
             "sha256": sha256_file(p),
@@ -267,6 +303,7 @@ def anti_fraude(paths, user_id, lat_decl, lon_decl, registry, gps_appareil=None,
             "meme_lieu_que": meme_lieu_que,
             "heure_inhabituelle": heure_inhabituelle,
             "source_position": source,
+            "capture_ecran_probable": capture_ecran,
         })
 
     n = max(len(paths), 1)
@@ -293,15 +330,20 @@ def extract_json(text):
     return json.loads(text[start:end + 1])
 
 
-def vision_claude(paths, activite):
+def vision_claude(paths, activite, besoin=""):
     """Vision reelle : Gemini (gratuit) ou Claude selon la cle presente dans .env (voir ia.py)."""
     import ia
+    metier = mq.metier_pour_activite(activite)
     images = [(os.path.basename(p), Image.open(p)) for p in paths]
-    consigne = (f"Activite declaree par l'utilisatrice : {activite}. "
-                "Produis l'inventaire JSON selon le schema.")
+    consigne = (f"Activite declaree par l'utilisatrice : {activite}. ")
+    if besoin:
+        consigne += (f"Besoin declare par la cliente (ce pour quoi elle demande le credit) : {besoin}. ")
+    roles = [r["role"] for r in mq.roles(metier)]
+    consigne += ("Verifie que CHAQUE photo montre bien ce que son nom de fichier exige "
+                 f"({', '.join(roles)}). Produis l'inventaire JSON selon le schema.")
     last_err = None
     for _ in range(2):  # 1 nouvel essai si le JSON est invalide
-        text = ia.voir(SYSTEM_PROMPT, images, consigne, max_tokens=2500, modele_claude=VISION_MODEL)
+        text = ia.voir(_system_prompt(metier), images, consigne, max_tokens=2500, modele_claude=VISION_MODEL)
         try:
             return extract_json(text)
         except Exception as e:  # noqa: BLE001
@@ -336,7 +378,9 @@ def vision_mock(paths, activite, code_defi=None):
         "signaux_suspects": [],
         "qualite_photos": {"score": 0.8, "commentaire": "Photos nettes, eclairage correct."},
         "codes_visibles": [str(code_defi)] if code_defi else [],
-        "photos": [{"photo": s, "contenu": "atelier de broderie", "pertinente": True} for s in src],
+        "type_image": "photo_reelle",
+        "photos": [{"photo": s, "contenu": "atelier de broderie", "pertinente": True,
+                    "raison": "Photo reelle de l'atelier."} for s in src],
     }
 
 
@@ -375,6 +419,17 @@ def micro_assurance(valeur_observee, activite, score_fraude, revenu_mensuel=None
 # 4. Recommandation pour le comite (l'humain decide)
 # --------------------------------------------------------------------------
 def recommandation(score_fraude, ecart_pct, coherence, alertes_vision, alertes_metier=()):
+    if mode_verification() == "simple":
+        # Mode simple : ni coherence d'activite ni stock ne sont mesures -> on ne juge que l'anti-fraude photo.
+        raisons = list(alertes_metier)
+        if score_fraude >= 0.4:
+            raisons.append(f"Risque de fraude photo élevé ({score_fraude:.2f})")
+        if raisons:
+            return {"recommandation": "visite_terrain_requise", "raisons": raisons,
+                    "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"}
+        return {"recommandation": "eligible_sans_visite",
+                "raisons": ["Photos authentiques, prises chez la cliente, aucun signal de fraude"],
+                "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"}
     raisons = []
     visite = False
     for a in alertes_metier:
@@ -434,7 +489,7 @@ def main():
 def run_audit(paths, user, activite, stock_declare, revenu_mensuel=None,
               lat=None, lon=None, mock=False, register=True,
               gps_appareil=None, heure_capture=None, code_defi=None, produits_declares=None,
-              verifier_ia_generee=False):
+              verifier_ia_generee=False, besoin=""):
     """Audit complet (utilise par la ligne de commande, app.py et l'application mobile)."""
     registry = load_registry()
 
@@ -445,11 +500,20 @@ def run_audit(paths, user, activite, stock_declare, revenu_mensuel=None,
     # 2. Vision : IA reelle si possible, sinon mode demo (le parcours ne se bloque jamais)
     mode_vision = "demo"
     erreur_vision = None
-    if mock:
+    mode_photos = mode_verification()
+    if mode_photos == "simple":
+        # Verification SIMPLE : AUCUNE IA de vision, AUCUN Sightengine, aucun appel reseau.
+        # Le conseiller regarde les 3 photos. Le code de l'IA reste present (VERIFICATION_PHOTOS=ia).
+        mode_vision = "simple"
+        vision = {"inventaire": [], "valeur_stock_observee_tnd": 0, "activite_detectee": None,
+                  "coherence_activite": {"score": 0, "justification": "Vérification simple"},
+                  "signaux_suspects": [], "qualite_photos": {"score": 0, "commentaire": ""},
+                  "codes_visibles": [], "type_image": None, "photos": []}
+    elif mock:
         vision = vision_mock(paths, activite, code_defi)
     else:
         try:
-            vision = vision_claude(paths, activite)
+            vision = vision_claude(paths, activite, besoin)
             mode_vision = "reelle"
         except Exception as e:  # noqa: BLE001  (pas de reseau, cle invalide...)
             print(f"[vision] IA indisponible ({e}) -> verification par le conseiller", file=sys.stderr)
@@ -458,13 +522,13 @@ def run_audit(paths, user, activite, stock_declare, revenu_mensuel=None,
             vision = {"inventaire": [], "valeur_stock_observee_tnd": 0, "activite_detectee": None,
                       "coherence_activite": {"score": 0, "justification": "Analyse IA indisponible"},
                       "signaux_suspects": [], "qualite_photos": {"score": 0, "commentaire": ""},
-                      "codes_visibles": []}
+                      "codes_visibles": [], "type_image": None, "photos": []}
             mode_vision = "indisponible"
 
     valeur_obs = float(vision.get("valeur_stock_observee_tnd") or 0)
-    # Comptage : produits finis declares par la personne vs produits vus par l'IA
+    # Comptage : produits finis declares par la personne vs produits vus par l'IA (jamais en mode simple)
     comptage = None
-    if produits_declares is not None:
+    if produits_declares is not None and mode_photos != "simple":
         finis = [i for i in vision.get("inventaire", []) if i.get("categorie") == "produit_fini"]
         vus = int(round(sum(float(i.get("quantite_estimee") or 0) for i in finis)))
         qte = sum(float(i.get("quantite_estimee") or 0) for i in finis)
@@ -491,9 +555,9 @@ def run_audit(paths, user, activite, stock_declare, revenu_mensuel=None,
 
     # Controles metier anti "stock emprunte" / protection des personnes vulnerables
     alertes_metier = []
-    # Photos generees par IA ? (Sightengine, uniquement sur de vraies photos)
+    # Photos generees par IA ? (Sightengine, uniquement sur de vraies photos ET hors mode simple)
     detection = None
-    if verifier_ia_generee:
+    if verifier_ia_generee and mode_photos != "simple":
         import detection_ia
         detection = detection_ia.analyser(paths)
         if detection and detection["suspectes"]:
@@ -501,6 +565,21 @@ def run_audit(paths, user, activite, stock_declare, revenu_mensuel=None,
     hors_sujet = [p.get("photo") for p in vision.get("photos", []) if p.get("pertinente") is False]
     if hors_sujet:
         alertes_metier.append("Photo(s) sans rapport avec l'atelier : " + ", ".join(str(h) for h in hors_sujet))
+    # Controle AVANT d'envoyer le dossier a l'agent : une photo non pertinente (capture d'ecran, document,
+    # emploi du temps, image internet...) OU une IA de vision indisponible => AUCUN dossier n'est cree.
+    a_reprendre = []
+    if mode_vision == "reelle":
+        for p in vision.get("photos", []):
+            if p.get("pertinente") is False:
+                role = os.path.splitext(os.path.basename(str(p.get("photo") or "")))[0] or "photo"
+                a_reprendre.append({"role": role,
+                                    "raison": p.get("raison") or "Cette photo ne montre pas l'atelier."})
+    verification_photos = {
+        "type_image": vision.get("type_image"),
+        "indisponible": mode_vision == "indisponible",
+        "a_reprendre": a_reprendre,
+        "photos": vision.get("photos", []),
+    }
     if mode_vision == "indisponible":
         alertes_metier.append("Analyse IA des photos indisponible : vérification par le conseiller")
     if inv and confiance < SEUIL_CONFIANCE_VISION:
@@ -538,6 +617,7 @@ def run_audit(paths, user, activite, stock_declare, revenu_mensuel=None,
         "comptage_produits": comptage,
         "photos_vision": vision.get("photos", []),
         "photos_hors_sujet": hors_sujet,
+        "verification_photos": verification_photos,
         "detection_ia_generee": detection,
         "coherence_activite": vision.get("coherence_activite"),
         "qualite_photos": vision.get("qualite_photos"),

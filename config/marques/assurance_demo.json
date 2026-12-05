@@ -1,0 +1,60 @@
+{
+  "id": "assurance_demo",
+  "niveau": "marque_blanche",
+  "noms": {
+    "service": "Assurance Démo",
+    "assistante": "Rafi9a",
+    "score": "SANAD",
+    "institution": "Assurance Démo",
+    "app_hote": "Assurance Démo"
+  },
+  "assistante": {
+    "genre": "f",
+    "voix_tts": "ar-TN-ReemNeural",
+    "salutation_ar": "عسلامة! أنا رفيقة، نعاونك باش تأمّن سلعتك من دارك.",
+    "salutation_fr": "Bonjour ! Je suis Rafi9a, je vous aide à assurer votre stock depuis chez vous.",
+    "ton": "professionnel",
+    "faq": "donnees_agent/faq_{id}.json"
+  },
+  "theme": {
+    "primaire": "#5B3A8E",
+    "accent": "#8A6BC4",
+    "fond": "#F6F4FB",
+    "texte": "#241B33",
+    "police": "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif",
+    "rayon": "22px",
+    "logo": "🛡️",
+    "emoji_service": "❖"
+  },
+  "vocabulaire": "assurance",
+  "langues": [
+    "fr",
+    "ar",
+    "ar-TN"
+  ],
+  "langue_defaut": "fr",
+  "metiers": [
+    "broderie",
+    "epicerie",
+    "couture",
+    "agriculture",
+    "coiffure"
+  ],
+  "regles": {
+    "score_min": 0,
+    "montant_max": 10000,
+    "montant_defaut": 2600,
+    "duree_mois": 12,
+    "remboursement_pourcentage": false,
+    "visite_obligatoire": true
+  },
+  "textes_legaux": {
+    "consentement_fr": "J'accepte l'offre d'assurance du stock présentée et je confirme l'exactitude des informations.",
+    "consentement_ar": "أنا موافقة على عرض تأمين السلعة ونأكّد صحّة المعلومات.",
+    "phrase_signature_ar": "أنا موافقة على التأمين"
+  },
+  "notifications": [
+    "app"
+  ],
+  "mention_ziyara": false
+}

@@ -1,0 +1,219 @@
+{
+  "audit_id": "ZYR-20261205-32BB25",
+  "wallet_user_id": "USR-BAYA",
+  "horodatage_utc": "2026-12-05T19:52:46.895162+00:00",
+  "activite_declaree": "broderie_couture",
+  "inventaire": [
+    {
+      "article": "Machine à coudre et broder",
+      "categorie": "equipement",
+      "quantite_estimee": 1,
+      "etat": "bon",
+      "valeur_unitaire_tnd": 900,
+      "valeur_totale_tnd": 900,
+      "confiance": 0.9,
+      "photo_source": "atelier_machine.jpg"
+    },
+    {
+      "article": "Rouleaux de tissu (lin, coton)",
+      "categorie": "matiere_premiere",
+      "quantite_estimee": 12,
+      "etat": "neuf",
+      "valeur_unitaire_tnd": 45,
+      "valeur_totale_tnd": 540,
+      "confiance": 0.75,
+      "photo_source": "sacs_finis.jpg"
+    },
+    {
+      "article": "Bobines de fil à broder",
+      "categorie": "matiere_premiere",
+      "quantite_estimee": 80,
+      "etat": "neuf",
+      "valeur_unitaire_tnd": 2.5,
+      "valeur_totale_tnd": 200,
+      "confiance": 0.7,
+      "photo_source": "sacs_finis.jpg"
+    },
+    {
+      "article": "Sacs brodés finis",
+      "categorie": "produit_fini",
+      "quantite_estimee": 14,
+      "etat": "neuf",
+      "valeur_unitaire_tnd": 55,
+      "valeur_totale_tnd": 770,
+      "confiance": 0.85,
+      "photo_source": "stock_tissus.jpg"
+    }
+  ],
+  "activite_detectee": "broderie et confection de sacs",
+  "valeur_stock_declaree_tnd": 2600,
+  "valeur_stock_observee_tnd": 2410.0,
+  "fourchette_stock_tnd": [
+    1910.0,
+    2910.0
+  ],
+  "confiance_vision": 0.83,
+  "ecart_stock_pct": 7.9,
+  "comptage_produits": null,
+  "photos_vision": [
+    {
+      "photo": "atelier_machine.jpg",
+      "contenu": "atelier de broderie",
+      "pertinente": true,
+      "raison": "Photo reelle de l'atelier."
+    },
+    {
+      "photo": "sacs_finis.jpg",
+      "contenu": "atelier de broderie",
+      "pertinente": true,
+      "raison": "Photo reelle de l'atelier."
+    },
+    {
+      "photo": "stock_tissus.jpg",
+      "contenu": "atelier de broderie",
+      "pertinente": true,
+      "raison": "Photo reelle de l'atelier."
+    }
+  ],
+  "photos_hors_sujet": [],
+  "verification_photos": {
+    "type_image": "photo_reelle",
+    "indisponible": false,
+    "a_reprendre": [],
+    "photos": [
+      {
+        "photo": "atelier_machine.jpg",
+        "contenu": "atelier de broderie",
+        "pertinente": true,
+        "raison": "Photo reelle de l'atelier."
+      },
+      {
+        "photo": "sacs_finis.jpg",
+        "contenu": "atelier de broderie",
+        "pertinente": true,
+        "raison": "Photo reelle de l'atelier."
+      },
+      {
+        "photo": "stock_tissus.jpg",
+        "contenu": "atelier de broderie",
+        "pertinente": true,
+        "raison": "Photo reelle de l'atelier."
+      }
+    ]
+  },
+  "detection_ia_generee": null,
+  "coherence_activite": {
+    "score": 0.93,
+    "justification": "Machine, tissus, fils et produits finis coherents avec la broderie."
+  },
+  "qualite_photos": {
+    "score": 0.8,
+    "commentaire": "Photos nettes, eclairage correct."
+  },
+  "anti_fraude": {
+    "score_risque_fraude": 0.0,
+    "alertes": [],
+    "photos": [
+      {
+        "fichier": "atelier_machine.jpg",
+        "sha256": "6568ba471166bcf6ed0f5aaf9f5f40af87d82dd12a2f63bf2fcfc107a9031213",
+        "phash": "8bf8dd8bc8c5c03c",
+        "doublon_de": null,
+        "exif_present": true,
+        "date_prise": "2026-12-05T20:27:02",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": null,
+        "fraicheur_ok": true,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": "exif",
+        "capture_ecran_probable": false
+      },
+      {
+        "fichier": "sacs_finis.jpg",
+        "sha256": "323cfd85d511580713cc239a3574e5ebad3f334267e6a3ae2eeec6072e4e600e",
+        "phash": "abe1909ac1e5d725",
+        "doublon_de": null,
+        "exif_present": true,
+        "date_prise": "2026-12-05T20:27:02",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": null,
+        "fraicheur_ok": true,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": "exif",
+        "capture_ecran_probable": false
+      },
+      {
+        "fichier": "stock_tissus.jpg",
+        "sha256": "c8a105622740b3b81d80136f75ea74188cd9d82b76665990edd0a82749e25241",
+        "phash": "ebe1958bc3c5c185",
+        "doublon_de": null,
+        "exif_present": true,
+        "date_prise": "2026-12-05T20:27:02",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": null,
+        "fraicheur_ok": true,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": "exif",
+        "capture_ecran_probable": false
+      }
+    ]
+  },
+  "micro_assurance": {
+    "eligible": true,
+    "partenaire": "Assureur partenaire (via API)",
+    "valeur_assuree_tnd": 1928.0,
+    "taux_annuel_indicatif": 0.02,
+    "prime_annuelle_tnd": 38.56,
+    "prime_mensuelle_tnd": 3.21,
+    "prelevement_wallet": {
+      "mode_recommande": "pourcentage_des_encaissements",
+      "option_mensuelle_fixe_tnd": 3.21,
+      "option_pourcentage_encaissements": 0.37,
+      "explication": "Prelevement automatique sur le wallet : la prime suit les rentrees d'argent (adapte aux revenus irreguliers)."
+    },
+    "mention": "Tarif indicatif de demonstration - tarification actuarielle a fournir par l'assureur."
+  },
+  "aide_decision": {
+    "recommandation": "eligible_sans_visite",
+    "raisons": [
+      "Actifs cohérents avec l'activité déclarée, aucun signal de fraude"
+    ],
+    "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"
+  },
+  "features_moteur_scoring": {
+    "nb_photos": 3,
+    "valeur_stock_declaree": 2600,
+    "valeur_stock_observee": 2410.0,
+    "ecart_stock_pct": 7.9,
+    "coherence_activite": 0.93,
+    "photo_dupliquee": 0,
+    "exif_coherent": 1,
+    "distance_gps_m": 0,
+    "score_fraude_photo": 0.0
+  },
+  "defi_photo": null,
+  "piste_audit": {
+    "mode_vision": "demo",
+    "erreur_vision": null,
+    "modele_vision": null,
+    "version_prompt": "ziyara-v1.0",
+    "sha256_photos": [
+      "6568ba471166bcf6ed0f5aaf9f5f40af87d82dd12a2f63bf2fcfc107a9031213",
+      "323cfd85d511580713cc239a3574e5ebad3f334267e6a3ae2eeec6072e4e600e",
+      "c8a105622740b3b81d80136f75ea74188cd9d82b76665990edd0a82749e25241"
+    ],
+    "protection_donnees": "Personnes ignorees par la vision ; consentement requis ; photos limitees a l'espace professionnel."
+  }
+}

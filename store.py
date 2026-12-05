@@ -8,7 +8,11 @@ import json
 import os
 import tempfile
 
+import bcrypt
+
 PATH = "data/demo_store.json"
+PIN_DEMO = "1234"          # code de demonstration ; JAMAIS stocke en clair (uniquement son hash bcrypt)
+_HASH_PIN = {}             # cache : un meme code ne se recalcule pas
 
 COMPTE_BAYA = {
     "nom": "Khalti Baya",
@@ -21,6 +25,7 @@ COMPTE_BAYA = {
         {"date": "Lun.", "libelle": "Paiement reçu · Amel", "montant": 45.0},
         {"date": "Sam.", "libelle": "Recharge téléphone", "montant": -5.0},
     ],
+    "notifications": [],
 }
 
 
@@ -40,8 +45,17 @@ def _propre(o):
     return o
 
 
+def pin_hash(pin):
+    """Hash bcrypt (jamais le code en clair, jamais le meme hash deux fois)."""
+    if pin not in _HASH_PIN:
+        _HASH_PIN[pin] = bcrypt.hashpw(pin.encode("utf-8"), bcrypt.gensalt()).decode("ascii")
+    return _HASH_PIN[pin]
+
+
 def vide():
-    return {"comptes": {"USR-BAYA": json.loads(json.dumps(COMPTE_BAYA))}, "dossiers": {}}
+    compte = json.loads(json.dumps(COMPTE_BAYA))
+    compte["pin_hash"] = pin_hash(PIN_DEMO)      # le PIN de demo n'existe qu'en hash
+    return {"comptes": {"USR-BAYA": compte}, "dossiers": {}}
 
 
 def lire():
@@ -49,9 +63,13 @@ def lire():
         return vide()
     try:
         with open(PATH, encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
     except (json.JSONDecodeError, OSError):
         return vide()
+    for c in (data.get("comptes") or {}).values():     # migration : un ancien store sans pin_hash reste utilisable
+        if isinstance(c, dict):
+            c.setdefault("pin_hash", pin_hash(PIN_DEMO))
+    return data
 
 
 def ecrire(data):

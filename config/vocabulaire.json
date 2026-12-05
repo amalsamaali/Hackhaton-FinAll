@@ -1,0 +1,43 @@
+{
+  "note": "Vocabulaire affiché selon le pack de marque. Les textes de l'interface utilisent des variables {credit}, {mensualite}, {interets}, {offre}, {taux}, {accepter} qui sont remplacées par ces mots. Le vocabulaire « islamique » n'emploie JAMAIS « intérêt » ni « taux d'intérêt » (financement participatif).",
+  "classique": {
+    "credit": "crédit",
+    "taux": "taux",
+    "mensualite": "mensualité",
+    "interets": "intérêts",
+    "offre": "offre",
+    "accepter": "J'accepte",
+    "echeance": "échéance",
+    "financement": "financement"
+  },
+  "islamique": {
+    "credit": "financement Mourabaha",
+    "taux": "marge",
+    "mensualite": "échéance",
+    "interets": "marge",
+    "offre": "offre de financement",
+    "accepter": "J'accepte",
+    "echeance": "échéance",
+    "financement": "financement participatif"
+  },
+  "assurance": {
+    "credit": "montant assuré",
+    "taux": "tarif",
+    "mensualite": "prime mensuelle",
+    "interets": "frais de gestion",
+    "offre": "couverture",
+    "accepter": "J'accepte",
+    "echeance": "prochaine prime",
+    "financement": "protection du stock"
+  },
+  "microfinance": {
+    "credit": "microcrédit",
+    "taux": "taux",
+    "mensualite": "échéance",
+    "interets": "frais",
+    "offre": "offre de microcrédit",
+    "accepter": "J'accepte",
+    "echeance": "échéance",
+    "financement": "microfinance"
+  }
+}

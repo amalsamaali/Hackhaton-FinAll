@@ -1,0 +1,140 @@
+{
+  "audit_id": "ZYR-20261205-931D4D",
+  "wallet_user_id": "USR-BAYA",
+  "horodatage_utc": "2026-12-05T21:18:41.703669+00:00",
+  "activite_declaree": "broderie_couture",
+  "inventaire": [],
+  "activite_detectee": null,
+  "valeur_stock_declaree_tnd": 2600,
+  "valeur_stock_observee_tnd": 0.0,
+  "fourchette_stock_tnd": [
+    0.0,
+    0.0
+  ],
+  "confiance_vision": 0.0,
+  "ecart_stock_pct": null,
+  "comptage_produits": null,
+  "photos_vision": [],
+  "photos_hors_sujet": [],
+  "verification_photos": {
+    "type_image": null,
+    "indisponible": false,
+    "a_reprendre": [],
+    "photos": []
+  },
+  "detection_ia_generee": null,
+  "coherence_activite": {
+    "score": 0,
+    "justification": "Vérification simple"
+  },
+  "qualite_photos": {
+    "score": 0,
+    "commentaire": ""
+  },
+  "anti_fraude": {
+    "score_risque_fraude": 0.0,
+    "alertes": [],
+    "photos": [
+      {
+        "fichier": "atelier_machine.jpg",
+        "sha256": "23a94b2d37870aefda6f1f3a748f23b728ce0c69ffcc8722cb7a6c5736ee8155",
+        "phash": "8bf8dd8bc8c5c03c",
+        "doublon_de": null,
+        "exif_present": true,
+        "date_prise": "2026-12-05T20:18:41",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": 0,
+        "fraicheur_ok": true,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": "exif",
+        "capture_ecran_probable": false
+      },
+      {
+        "fichier": "stock_tissus.jpg",
+        "sha256": "b79e8436f2a79f481485146bb85777e5700ee7e7a6ef57d058253c0f28ebcade",
+        "phash": "ebe1958bc3c5c185",
+        "doublon_de": null,
+        "exif_present": true,
+        "date_prise": "2026-12-05T20:18:41",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": 0,
+        "fraicheur_ok": true,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": "exif",
+        "capture_ecran_probable": false
+      },
+      {
+        "fichier": "sacs_finis.jpg",
+        "sha256": "2186533dd795d28bb4fbfd70dadab6fcbd90b3027a509f2ff8f6bd8fbcdabebb",
+        "phash": "abe1909ac1e5d725",
+        "doublon_de": null,
+        "exif_present": true,
+        "date_prise": "2026-12-05T20:18:41",
+        "gps": {
+          "lat": 36.7256,
+          "lon": 9.1817
+        },
+        "distance_adresse_m": 0,
+        "fraicheur_ok": true,
+        "meme_lieu_que": null,
+        "heure_inhabituelle": false,
+        "source_position": "exif",
+        "capture_ecran_probable": false
+      }
+    ]
+  },
+  "micro_assurance": {
+    "eligible": true,
+    "partenaire": "Assureur partenaire (via API)",
+    "valeur_assuree_tnd": 0.0,
+    "taux_annuel_indicatif": 0.02,
+    "prime_annuelle_tnd": 0.0,
+    "prime_mensuelle_tnd": 0.0,
+    "prelevement_wallet": {
+      "mode_recommande": "pourcentage_des_encaissements",
+      "option_mensuelle_fixe_tnd": 0.0,
+      "option_pourcentage_encaissements": 0.0,
+      "explication": "Prelevement automatique sur le wallet : la prime suit les rentrees d'argent (adapte aux revenus irreguliers)."
+    },
+    "mention": "Tarif indicatif de demonstration - tarification actuarielle a fournir par l'assureur."
+  },
+  "aide_decision": {
+    "recommandation": "eligible_sans_visite",
+    "raisons": [
+      "Photos authentiques, prises chez la cliente, aucun signal de fraude"
+    ],
+    "decision_finale": "A valider par le comite de credit du partenaire (humain dans la boucle)"
+  },
+  "features_moteur_scoring": {
+    "nb_photos": 3,
+    "valeur_stock_declaree": 2600,
+    "valeur_stock_observee": 0.0,
+    "ecart_stock_pct": null,
+    "coherence_activite": 0.0,
+    "photo_dupliquee": 0,
+    "exif_coherent": 1,
+    "distance_gps_m": 0,
+    "score_fraude_photo": 0.0
+  },
+  "defi_photo": null,
+  "piste_audit": {
+    "mode_vision": "simple",
+    "erreur_vision": null,
+    "modele_vision": null,
+    "version_prompt": "ziyara-v1.0",
+    "sha256_photos": [
+      "23a94b2d37870aefda6f1f3a748f23b728ce0c69ffcc8722cb7a6c5736ee8155",
+      "b79e8436f2a79f481485146bb85777e5700ee7e7a6ef57d058253c0f28ebcade",
+      "2186533dd795d28bb4fbfd70dadab6fcbd90b3027a509f2ff8f6bd8fbcdabebb"
+    ],
+    "protection_donnees": "Personnes ignorees par la vision ; consentement requis ; photos limitees a l'espace professionnel."
+  }
+}

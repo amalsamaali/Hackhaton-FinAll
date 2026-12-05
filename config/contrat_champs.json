@@ -1,0 +1,218 @@
+{
+  "version": "1.0",
+  "note": "Contrat de champs ZIYARA. L'institution coche les champs qu'elle possede et indique le nom de SES colonnes. Aucune donnee brute n'est transmise : ZIYARA ne calcule que des indicateurs.",
+  "groupes": {
+    "identite": {
+      "libelle_fr": "Identite",
+      "libelle_ar": "الهوية",
+      "champs": {
+        "id_client_pseudonyme": {
+          "libelle_fr": "Identifiant client (pseudonyme)",
+          "libelle_ar": "معرّف الحريف",
+          "type": "texte",
+          "obligatoire": true,
+          "alimente": [],
+          "poids_information": 0
+        },
+        "annee_naissance": {
+          "libelle_fr": "Annee de naissance",
+          "libelle_ar": "سنة الميلاد",
+          "type": "nombre",
+          "obligatoire": false,
+          "alimente": [],
+          "poids_information": 0
+        },
+        "region": {
+          "libelle_fr": "Region",
+          "libelle_ar": "الجهة",
+          "type": "texte",
+          "obligatoire": false,
+          "alimente": [],
+          "poids_information": 0
+        },
+        "activite": {
+          "libelle_fr": "Activite",
+          "libelle_ar": "النشاط",
+          "type": "texte",
+          "obligatoire": false,
+          "alimente": [],
+          "poids_information": 1
+        },
+        "date_ouverture_compte": {
+          "libelle_fr": "Date d'ouverture du compte",
+          "libelle_ar": "تاريخ فتح الحساب",
+          "type": "date",
+          "obligatoire": false,
+          "alimente": ["anciennete_wallet_mois"],
+          "poids_information": 3
+        }
+      }
+    },
+    "transactions": {
+      "libelle_fr": "Transactions",
+      "libelle_ar": "العمليات",
+      "champs": {
+        "date": {
+          "libelle_fr": "Date de la transaction",
+          "libelle_ar": "تاريخ العملية",
+          "type": "date",
+          "obligatoire": false,
+          "alimente": [],
+          "poids_information": 1
+        },
+        "montant_millimes": {
+          "libelle_fr": "Montant (millimes)",
+          "libelle_ar": "المبلغ (مليم)",
+          "type": "montant_millimes",
+          "obligatoire": false,
+          "alimente": ["montant_moyen_encaissement", "revenu_mensuel_wallet"],
+          "poids_information": 3
+        },
+        "sens": {
+          "libelle_fr": "Sens (entree / sortie)",
+          "libelle_ar": "الاتجاه (دخول / خروج)",
+          "type": "enum",
+          "obligatoire": false,
+          "alimente": ["ratio_retrait_cash", "cv_encaissements"],
+          "poids_information": 3
+        },
+        "type": {
+          "libelle_fr": "Type (transfert, paiement, facture, depot, retrait, epargne)",
+          "libelle_ar": "النوع (تحويل، خلاص، فاتورة، إيداع، سحب، ادخار)",
+          "type": "enum",
+          "obligatoire": false,
+          "alimente": ["nb_encaissements_mois", "nb_contreparties_uniques"],
+          "poids_information": 3
+        }
+      }
+    },
+    "factures": {
+      "libelle_fr": "Factures",
+      "libelle_ar": "الفواتير",
+      "champs": {
+        "categorie": {
+          "libelle_fr": "Categorie de facture",
+          "libelle_ar": "صنف الفاتورة",
+          "type": "texte",
+          "obligatoire": false,
+          "alimente": [],
+          "poids_information": 1
+        },
+        "date_echeance": {
+          "libelle_fr": "Date d'echeance",
+          "libelle_ar": "تاريخ الاستحقاق",
+          "type": "date",
+          "obligatoire": false,
+          "alimente": ["taux_factures_a_temps"],
+          "poids_information": 2
+        },
+        "date_paiement": {
+          "libelle_fr": "Date de paiement",
+          "libelle_ar": "تاريخ الخلاص",
+          "type": "date",
+          "obligatoire": false,
+          "alimente": ["taux_factures_a_temps"],
+          "poids_information": 2
+        },
+        "montant_millimes": {
+          "libelle_fr": "Montant de la facture (millimes)",
+          "libelle_ar": "مبلغ الفاتورة (مليم)",
+          "type": "montant_millimes",
+          "obligatoire": false,
+          "alimente": [],
+          "poids_information": 1
+        }
+      }
+    },
+    "epargne": {
+      "libelle_fr": "Epargne",
+      "libelle_ar": "الادخار",
+      "champs": {
+        "solde_millimes": {
+          "libelle_fr": "Solde d'epargne (millimes)",
+          "libelle_ar": "رصيد الادخار (مليم)",
+          "type": "montant_millimes",
+          "obligatoire": false,
+          "alimente": ["epargne_mensuelle_moy"],
+          "poids_information": 2
+        },
+        "epargne_automatique": {
+          "libelle_fr": "Epargne automatique active",
+          "libelle_ar": "ادخار آلي مفعّل",
+          "type": "booleen",
+          "obligatoire": false,
+          "alimente": ["a_objectif_epargne", "regularite_epargne"],
+          "poids_information": 2
+        }
+      }
+    },
+    "credits_passes": {
+      "libelle_fr": "Credits passes",
+      "libelle_ar": "القروض السابقة",
+      "champs": {
+        "montant_millimes": {
+          "libelle_fr": "Montant du credit (millimes)",
+          "libelle_ar": "مبلغ القرض (مليم)",
+          "type": "montant_millimes",
+          "obligatoire": false,
+          "alimente": ["montant_credit_demande"],
+          "poids_information": 2
+        },
+        "date_octroi": {
+          "libelle_fr": "Date d'octroi",
+          "libelle_ar": "تاريخ الإسناد",
+          "type": "date",
+          "obligatoire": false,
+          "alimente": [],
+          "poids_information": 1
+        },
+        "statut": {
+          "libelle_fr": "Statut (rembourse, en cours, impaye)",
+          "libelle_ar": "الحالة (خلّص، جاري، غير مخلّص)",
+          "type": "enum",
+          "obligatoire": false,
+          "alimente": [],
+          "poids_information": 2
+        },
+        "retard_max_jours": {
+          "libelle_fr": "Retard maximum (jours)",
+          "libelle_ar": "أقصى تأخير (أيام)",
+          "type": "nombre",
+          "obligatoire": false,
+          "alimente": [],
+          "poids_information": 2
+        }
+      }
+    },
+    "assurance": {
+      "libelle_fr": "Assurance",
+      "libelle_ar": "التأمين",
+      "champs": {
+        "contrat_actif": {
+          "libelle_fr": "Contrat d'assurance actif",
+          "libelle_ar": "عقد تأمين مفعّل",
+          "type": "booleen",
+          "obligatoire": false,
+          "alimente": ["micro_assurance_active"],
+          "poids_information": 1
+        },
+        "prime_payee_a_temps": {
+          "libelle_fr": "Prime payee a temps",
+          "libelle_ar": "القسط مخلّص في وقته",
+          "type": "booleen",
+          "obligatoire": false,
+          "alimente": ["indice_eveil_financier"],
+          "poids_information": 1
+        },
+        "nb_sinistres": {
+          "libelle_fr": "Nombre de sinistres",
+          "libelle_ar": "عدد الحوادث",
+          "type": "nombre",
+          "obligatoire": false,
+          "alimente": [],
+          "poids_information": 1
+        }
+      }
+    }
+  }
+}

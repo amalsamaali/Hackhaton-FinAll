@@ -1,0 +1,27 @@
+{
+  "id": "banque_demo",
+  "nom": "biat ",
+  "type": "banque",
+  "couleur_principale": "#b332c2",
+  "logo": "🏦",
+  "champs_disponibles": {
+    "identite.id_client_pseudonyme": "",
+    "identite.annee_naissance": "",
+    "identite.date_ouverture_compte": "",
+    "transactions.date": "",
+    "transactions.montant_millimes": "",
+    "transactions.sens": "",
+    "transactions.type": "",
+    "epargne.solde_millimes": "",
+    "credits_passes.montant_millimes": "",
+    "credits_passes.date_octroi": "",
+    "credits_passes.statut": "",
+    "assurance.prime_payee_a_temps": ""
+  },
+  "produit": "credit",
+  "visite_virtuelle_obligatoire": false,
+  "seuils": {
+    "score_min": 600,
+    "montant_max": 5004
+  }
+}

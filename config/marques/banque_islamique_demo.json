@@ -1,0 +1,60 @@
+{
+  "id": "banque_islamique_demo",
+  "niveau": "co-branding",
+  "noms": {
+    "service": "ZIYARA",
+    "assistante": "Rafi9a",
+    "score": "SANAD",
+    "institution": "Banque Islamique Démo",
+    "app_hote": "Banque Islamique Démo"
+  },
+  "assistante": {
+    "genre": "f",
+    "voix_tts": "ar-TN-ReemNeural",
+    "salutation_ar": "السلام عليكم! أنا رفيقة، نعاونك في التمويل الحلال متاع المشروع متاعك.",
+    "salutation_fr": "Bonjour ! Je suis Rafi9a, je vous accompagne pour le financement participatif de votre projet.",
+    "ton": "chaleureux",
+    "faq": "donnees_agent/faq_{id}.json"
+  },
+  "theme": {
+    "primaire": "#1C6B4A",
+    "accent": "#34A06E",
+    "fond": "#F2F8F4",
+    "texte": "#1C2B24",
+    "police": "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif",
+    "rayon": "18px",
+    "logo": "🌙",
+    "emoji_service": "☪"
+  },
+  "vocabulaire": "islamique",
+  "langues": [
+    "fr",
+    "ar",
+    "ar-TN"
+  ],
+  "langue_defaut": "ar-TN",
+  "metiers": [
+    "broderie",
+    "epicerie",
+    "couture",
+    "agriculture",
+    "coiffure"
+  ],
+  "regles": {
+    "score_min": 560,
+    "montant_max": 4000,
+    "montant_defaut": 2500,
+    "duree_mois": 18,
+    "remboursement_pourcentage": false,
+    "visite_obligatoire": false
+  },
+  "textes_legaux": {
+    "consentement_fr": "J'accepte l'offre de financement Mourabaha présentée et je confirme l'exactitude des informations.",
+    "consentement_ar": "أنا موافقة على عرض التمويل بالمرابحة ونأكّد صحّة المعلومات.",
+    "phrase_signature_ar": "أنا موافقة على التمويل"
+  },
+  "notifications": [
+    "app"
+  ],
+  "mention_ziyara": true
+}

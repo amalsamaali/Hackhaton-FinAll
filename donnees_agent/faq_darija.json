@@ -206,21 +206,6 @@
   "humain": false
  },
  {
-  "id": "relais",
-  "mots_cles": [
-   "حفيدي",
-   "ولدي",
-   "بنتي",
-   "يعاوني",
-   "petit-fils",
-   "aide",
-   "relais"
-  ],
-  "ar": "اللي يعاونك ينجم يصوّر معاك، أما إنتي بنفسك اللي توافق. والفلوس تدخل للواليت متاعك إنتي برك.",
-  "fr": "Celui qui t'aide peut prendre les photos avec toi, mais c'est toi qui acceptes. Et l'argent arrive uniquement sur ton wallet.",
-  "humain": false
- },
- {
   "id": "plafond",
   "mots_cles": [
    "أكثر",

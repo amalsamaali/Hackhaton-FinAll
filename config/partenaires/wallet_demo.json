@@ -1,0 +1,23 @@
+{
+  "id": "wallet_demo",
+  "nom": "Wallet Démo",
+  "type": "wallet",
+  "couleur_principale": "#7FA05A",
+  "logo": "👛",
+  "champs_disponibles": {
+    "identite.id_client_pseudonyme": "",
+    "transactions.date": "",
+    "transactions.montant_millimes": "",
+    "transactions.sens": "",
+    "transactions.type": "",
+    "factures.date_paiement": "",
+    "epargne.solde_millimes": "",
+    "epargne.epargne_automatique": ""
+  },
+  "produit": "credit",
+  "visite_virtuelle_obligatoire": false,
+  "seuils": {
+    "score_min": 550,
+    "montant_max": 1500
+  }
+}

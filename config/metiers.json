@@ -1,0 +1,73 @@
+{
+  "note": "Un métier = 3 rôles de photo (dans l'ordre demandé à la cliente) + le libellé du compteur. Le champ « role » sert d'identifiant et de nom de fichier (ex. machine.jpg). « consigne_vision » est injecté dans le prompt d'audit photo : plus besoin de « machine / tissus / produits » en dur dans le code. « activite » relie le métier aux taux d'assurance (vision_audit.TAUX_ASSURANCE_ANNUEL).",
+  "broderie": {
+    "libelle_fr": "Broderie et couture",
+    "libelle_ar": "التطريز والخياطة",
+    "activite": "broderie_couture",
+    "compteur": {"fr": "sacs prêts à vendre", "ar": "ساكات واجدة للبيع", "icone": "👜"},
+    "roles": [
+      {"role": "machine", "icone": "🧵", "libelle_fr": "la machine", "libelle_ar": "الماكينة",
+       "consigne_vision": "une machine à coudre / à broder RÉELLE, dans l'atelier"},
+      {"role": "tissus", "icone": "🧶", "libelle_fr": "les tissus et fils", "libelle_ar": "القماش والخيط",
+       "consigne_vision": "des tissus, des fils, de la matière première RÉELLE"},
+      {"role": "produits", "icone": "👜", "libelle_fr": "les produits finis", "libelle_ar": "المنتوج الواجد",
+       "consigne_vision": "des produits finis RÉELS (sacs / ouvrages brodés) ET le papier portant le code écrit à la main"}
+    ]
+  },
+  "epicerie": {
+    "libelle_fr": "Épicerie de proximité",
+    "libelle_ar": "بقالة الحي",
+    "activite": "epicerie_proximite",
+    "compteur": {"fr": "cagettes prêtes", "ar": "صناديق واجدة", "icone": "📦"},
+    "roles": [
+      {"role": "local", "icone": "🏪", "libelle_fr": "le local", "libelle_ar": "المحل",
+       "consigne_vision": "une boutique / un local commercial RÉEL, ouvert, avec ses rayons"},
+      {"role": "rayons", "icone": "🥫", "libelle_fr": "les rayons", "libelle_ar": "الرفوف",
+       "consigne_vision": "des rayons garnis de marchandises RÉELLES (conserves, produits d'épicerie)"},
+      {"role": "cagettes", "icone": "📦", "libelle_fr": "les cagettes", "libelle_ar": "الصناديق",
+       "consigne_vision": "des cagettes / cartons de stock prêts à vendre ET le papier portant le code écrit à la main"}
+    ]
+  },
+  "couture": {
+    "libelle_fr": "Couture",
+    "libelle_ar": "الخياطة",
+    "activite": "broderie_couture",
+    "compteur": {"fr": "vêtements finis", "ar": "حوايج واجدة", "icone": "👗"},
+    "roles": [
+      {"role": "machine", "icone": "🧵", "libelle_fr": "la machine", "libelle_ar": "الماكينة",
+       "consigne_vision": "une machine à coudre RÉELLE, dans l'atelier"},
+      {"role": "tissus", "icone": "🧶", "libelle_fr": "les tissus", "libelle_ar": "القماش",
+       "consigne_vision": "des tissus, patrons et fils RÉELS"},
+      {"role": "vetements", "icone": "👗", "libelle_fr": "les vêtements finis", "libelle_ar": "الحوايج الواجدة",
+       "consigne_vision": "des vêtements finis RÉELS ET le papier portant le code écrit à la main"}
+    ]
+  },
+  "agriculture": {
+    "libelle_fr": "Agriculture",
+    "libelle_ar": "الفلاحة",
+    "activite": "artisanat_poterie",
+    "compteur": {"fr": "caisses prêtes", "ar": "صناديق واجدة", "icone": "🧺"},
+    "roles": [
+      {"role": "terrain", "icone": "🌱", "libelle_fr": "le terrain", "libelle_ar": "الأرض",
+       "consigne_vision": "un terrain agricole / une parcelle RÉELLE en activité"},
+      {"role": "materiel", "icone": "🚜", "libelle_fr": "le matériel", "libelle_ar": "الأدوات",
+       "consigne_vision": "du matériel et des outils agricoles RÉELS"},
+      {"role": "recoltes", "icone": "🧺", "libelle_fr": "les récoltes", "libelle_ar": "المنتوج",
+       "consigne_vision": "des récoltes / caisses de produits RÉELS ET le papier portant le code écrit à la main"}
+    ]
+  },
+  "coiffure": {
+    "libelle_fr": "Coiffure et beauté",
+    "libelle_ar": "الحلاقة والتجميل",
+    "activite": "cosmetique_naturelle",
+    "compteur": {"fr": "prestations prêtes", "ar": "خدمات واجدة", "icone": "💇"},
+    "roles": [
+      {"role": "poste", "icone": "💇", "libelle_fr": "le poste de travail", "libelle_ar": "بلاصة الخدمة",
+       "consigne_vision": "un salon / poste de coiffure RÉEL, avec miroir et chaise"},
+      {"role": "produits", "icone": "🧴", "libelle_fr": "les produits", "libelle_ar": "المنتجات",
+       "consigne_vision": "des produits de soin / cosmétiques RÉELS"},
+      {"role": "materiel", "icone": "✂️", "libelle_fr": "le matériel", "libelle_ar": "الأدوات",
+       "consigne_vision": "du matériel de coiffure RÉEL ET le papier portant le code écrit à la main"}
+    ]
+  }
+}

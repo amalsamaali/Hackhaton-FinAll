@@ -17,3 +17,18 @@
 {"heure": "2026-12-05T18:57:57", "dossier": "USR-BAYA", "audit_id": "ZYR-20261205-23BCAA", "decision": "valide", "par": "agent (démo)", "recommandation_ia": "eligible_sans_visite"}
 {"heure": "2026-12-05T19:01:55", "dossier": "ZYR-20261205-386824", "decision": "refuse", "par": "agent (démo)"}
 {"heure": "2026-12-05T19:47:44", "dossier": "USR-BAYA", "audit_id": "ZYR-20261205-6C098E", "decision": "valide", "par": "agent (démo)", "recommandation_ia": "eligible_sans_visite"}
+{"heure": "2026-12-05T20:02:27", "dossier": "USR-BAYA", "audit_id": "ZYR-20261205-0B9697", "decision": "valide", "par": "agent (démo)", "recommandation_ia": "eligible_sans_visite"}
+{"heure": "2026-12-05T20:06:31", "dossier": "ZYR-20261205-DFE054", "decision": "valide", "par": "agent (démo)"}
+{"heure": "2026-12-05T20:09:42", "dossier": "USR-BAYA", "audit_id": "ZYR-20261205-818467", "decision": "valide", "par": "agent (démo)", "recommandation_ia": "eligible_sans_visite"}
+{"heure": "2026-12-05T20:25:14", "dossier": "USR-BAYA", "audit_id": "ZYR-20261205-A52C0A", "decision": "valide", "par": "agent (démo)", "recommandation_ia": "eligible_sans_visite"}
+{"heure": "2026-12-05T20:36:32", "dossier": "ZYR-20261205-80C6F8", "decision": "valide", "par": "agent (démo)"}
+{"heure": "2026-12-05T20:52:53", "dossier": "USR-BAYA", "audit_id": "ZYR-20261205-334996", "decision": "valide", "par": "agent (démo)", "recommandation_ia": "eligible_sans_visite"}
+{"heure": "2026-12-05T21:46:47", "dossier": "USR-BAYA", "audit_id": "ZYR-20261205-075633", "decision": "valide", "par": "agent (démo)", "recommandation_ia": "eligible_sans_visite"}
+{"heure": "2026-12-05T21:58:16", "dossier": "ZYR-20261205-525EB9", "decision": "visite", "motif": "viste sur place", "date_visite": "18/12 à 10h", "par": "agent (démo)"}
+{"heure": "2026-12-05T22:00:30", "dossier": "ZYR-20261205-631143", "decision": "refuse", "motif": "tres loin de ladresse declare", "date_visite": null, "par": "agent (démo)"}
+{"heure": "2026-12-05T22:17:03", "dossier": "USR-BAYA", "audit_id": "ZYR-20261205-E322DA", "decision": "valide", "par": "agent (démo)", "recommandation_ia": "eligible_sans_visite"}
+{"heure": "2026-12-05T22:31:58", "dossier": "USR-BAYA", "audit_id": "ZYR-20261205-484F87", "decision": "valide", "par": "agent (démo)", "recommandation_ia": "eligible_sans_visite"}
+{"heure": "2026-12-05T23:12:41", "dossier": "USR-BAYA", "audit_id": "ZYR-20261205-3EBFE5", "decision": "valide", "par": "agent (démo)", "recommandation_ia": "eligible_sans_visite"}
+{"heure": "2026-12-05T23:21:06", "dossier": "ZYR-20261205-0D486B", "decision": "valide", "motif": null, "date_visite": null, "par": "agent (démo)"}
+{"heure": "2026-12-05T23:21:09", "dossier": "ZYR-20261205-A9290B", "decision": "valide", "motif": null, "date_visite": null, "par": "agent (démo)"}
+{"heure": "2026-12-05T23:51:33", "dossier": "USR-BAYA", "audit_id": "ZYR-20261205-41E6BB", "decision": "valide", "par": "agent (démo)", "recommandation_ia": "eligible_sans_visite"}

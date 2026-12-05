@@ -100,7 +100,7 @@ def load_data():
 
 bundle, df = load_model(), load_data()
 ss = st.session_state
-for k, v in {"etape": 0, "dossiers": {}, "selection": None, "aide": False}.items():
+for k, v in {"etape": 0, "dossiers": {}, "selection": None}.items():
     ss.setdefault(k, v)
 
 
@@ -150,7 +150,6 @@ def evaluer(personne, paths, enregistrer=True):
     dossier = {"audit": audit, "paths": paths, "row": r,
                "avant": tm.score_profile(bundle, tm.without_audit(r)),
                "apres": tm.score_profile(bundle, tm.with_audit(r, audit["features_moteur_scoring"])),
-               "relais": "Sami (petit-fils)" if (personne is BAYA and ss.aide) else None,
                "consentement": None, "decision": None,
                "recu": datetime.now().strftime("%H:%M")}
     if enregistrer:
@@ -170,7 +169,7 @@ def eligible(d):
 
 
 def recommencer():
-    for k in ["etape", "dossiers", "selection", "aide", "relais_cb", "confirme"]:
+    for k in ["etape", "dossiers", "selection"]:
         ss.pop(k, None)
     if os.path.exists(va.HASH_REGISTRY):
         os.remove(va.HASH_REGISTRY)
@@ -228,9 +227,7 @@ with gauche:
 
         if e == 0:
             message("accueil")
-            st.checkbox("🤝 Mon petit-fils m'aide", key="relais_cb")
             if st.button("🎙️  Parler", width="stretch"):
-                ss.aide = bool(ss.get("relais_cb"))
                 ss.etape = 1
                 st.rerun()
 
@@ -277,9 +274,6 @@ with gauche:
                   <div class='ligne'><span>Frais cachés</span><b>0</b></div></div>""", unsafe_allow_html=True)
                 message("resume", o)
                 confirme = True
-                if d["relais"]:
-                    message("relais")
-                    confirme = st.checkbox("C'est moi, Baya, qui confirme", key="confirme")
                 if st.button("✅  نعم — J'accepte", width="stretch", disabled=not confirme):
                     d["consentement"] = datetime.now().strftime("%H:%M")
                     ss.etape = 3
@@ -333,7 +327,7 @@ td,th{{border:1px solid #D1D5DB;padding:5px 7px;text-align:left}}th{{background:
 (taux indicatif)<br><b>Score :</b> {sur100(ap['score_sanad'])}/100 · <b>Recommandation de l'IA :</b>
 {'validable à distance' if eligible(d) else 'visite nécessaire'} · <b>Décision :</b> comité / agent</div>
 <h2>Profil</h2><p>Activité : broderie · {d['row']['nb_encaissements_mois']} encaissements par mois sur le wallet ·
-wallet ouvert depuis {d['row']['anciennete_wallet_mois']} mois · relais : {html.escape(d['relais'] or 'aucun')}</p>
+wallet ouvert depuis {d['row']['anciennete_wallet_mois']} mois</p>
 <h2>Fiche de visite (photos)</h2><table><tr><th>Équipement / stock</th><th>Qté</th><th>État</th><th>Valeur (DT)</th>
 <th>Confiance</th></tr>{lignes_inv}</table>
 <p>Valeur estimée : <b>{f_lo:.0f} – {f_hi:.0f} DT</b> (confiance {a['confiance_vision']:.0%}) · déclaré :
@@ -451,10 +445,6 @@ with droite:
                 st.markdown(f"<div class='carte'>🛡️ <b>Assurance du stock</b> (mêmes photos) : "
                             f"{ma['valeur_assuree_tnd']:.0f} DT couverts · <b>{ma['prime_mensuelle_tnd']:.2f} DT/mois</b>"
                             f" ajoutés au remboursement · tarif indicatif</div>", unsafe_allow_html=True)
-            if d["relais"]:
-                st.caption(f"🤝 Aidée par un proche ({d['relais']}) — consentement donné par Baya elle-même"
-                           + (f" à {d['consentement']}" if d["consentement"] else " : en attente"))
-
             st.markdown("**Votre décision**")
             b1, b2, b3 = st.columns(3)
             choix = None
@@ -488,7 +478,7 @@ with droite:
                     f"- **Modèle :** LightGBM · AUC test {bundle['auc_test']} · prompt vision "
                     f"{a['piste_audit']['version_prompt']} ({a['piste_audit']['mode_vision']})\n"
                     f"- **Recommandation de l'IA :** {a['aide_decision']['recommandation'].replace('_', ' ')}\n"
-                    f"- **Consentement :** {d['consentement'] or 'en attente'} · **relais :** {d['relais'] or 'aucun'}\n"
+                    f"- **Consentement :** {d['consentement'] or 'en attente'}\n"
                     f"- **Décision :** {DECISIONS[d['decision']][0] + ' à ' + d['decision_heure'] + ' par agent (démo)' if d['decision'] else 'en attente'}")
 
 st.caption("Prototype FinAll 2026 · données synthétiques · l'IA recommande, l'humain décide.")

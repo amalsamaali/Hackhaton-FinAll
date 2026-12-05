@@ -1,0 +1,60 @@
+{
+  "id": "wallet_demo",
+  "niveau": "co-branding",
+  "noms": {
+    "service": "biat ",
+    "assistante": "guide ",
+    "score": "score",
+    "institution": "Wallet Démo",
+    "app_hote": "monnaie"
+  },
+  "assistante": {
+    "genre": "f",
+    "voix_tts": "ar-TN-ReemNeural",
+    "salutation_ar": "عسلامة خالتي بيّة! أنا رفيقة، نعاونك في الواليت، في زيارة وفي فلوس خدمتك.",
+    "salutation_fr": "Bonjour tata Baya ! Je suis Rafi9a, je t'aide avec le wallet, ZIYARA et l'argent de ton activité.",
+    "ton": "chaleureux",
+    "faq": "donnees_agent/faq_{id}.json"
+  },
+  "theme": {
+    "primaire": "#051c33",
+    "accent": "#184575",
+    "fond": "#FAF6EC",
+    "texte": "#2B2B24",
+    "police": "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif",
+    "rayon": "20px",
+    "logo": "👛",
+    "emoji_service": "✦"
+  },
+  "vocabulaire": "classique",
+  "langues": [
+    "fr",
+    "ar",
+    "ar-TN"
+  ],
+  "langue_defaut": "fr",
+  "metiers": [
+    "broderie",
+    "epicerie",
+    "couture",
+    "agriculture",
+    "coiffure"
+  ],
+  "regles": {
+    "score_min": 550,
+    "montant_max": 1500,
+    "montant_defaut": 1500,
+    "duree_mois": 12,
+    "remboursement_pourcentage": true,
+    "visite_obligatoire": false
+  },
+  "textes_legaux": {
+    "consentement_fr": "J'accepte l'offre présentée et je confirme que les informations données sont exactes.",
+    "consentement_ar": "أنا موافقة على العرض ونأكّد المعلومات اللي عطيتها صحيحة.",
+    "phrase_signature_ar": "أنا بيّة، موافقة"
+  },
+  "notifications": [
+    "app"
+  ],
+  "mention_ziyara": true
+}
