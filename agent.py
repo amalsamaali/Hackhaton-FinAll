@@ -32,8 +32,7 @@ st.set_page_config(page_title=f"{_MARQUE['noms']['service']} · Espace agent", p
 VERT, VERT_FONCE, ANTHRACITE, ORANGE, ROUGE = "#7FA05A", "#4A6B3A", "#2B2B24", "#C98A2B", "#9A5B13"
 DECISIONS = {"valide": ("Approuvé", VERT_FONCE), "refuse": ("Refusé par l'agent", ROUGE),
              "visite": ("Visite demandée", ORANGE)}
-STATUTS = {"attente_consentement": "⏳ Baya lit son offre", "chez_agent": "📥 À traiter",
-           "verification": "🔎 À vérifier"}
+STATUTS = {"chez_agent": "📥 À traiter", "verification": "🔎 À vérifier", "credit": "✅ Crédit versé"}
 
 st.markdown(f"""
 <style>
@@ -223,10 +222,8 @@ def _delai_moyen(dossiers):
 
 
 def _timeline(d):
-    """Historique des decisions d'un dossier (reception -> consentement -> decision)."""
+    """Historique d'un dossier (reception -> decision de l'agent -> acceptation cliente)."""
     t = [f"Dossier reçu à {d['recu']}"]
-    if d.get("consentement"):
-        t.append(f"Consentement de la cliente à {d['consentement']}")
     if d.get("decision"):
         ligne = f"Décision : {DECISIONS[d['decision']][0]} à {d['decision_heure']}"
         if d.get("motif"):
@@ -234,6 +231,8 @@ def _timeline(d):
         if d.get("date_visite"):
             ligne += f" — visite le {d['date_visite']}"
         t.append(ligne)
+    if d.get("consentement"):
+        t.append(f"Offre acceptée et signée par la cliente à {d['consentement']}")
     return t
 
 
@@ -746,9 +745,17 @@ def panneau():
                             f"couverts · <b>{ma['prime_mensuelle_tnd']:.2f} DT/mois</b> · tarif indicatif</div>",
                             unsafe_allow_html=True)
 
-            # ---- Consentement + signature vocale ----
-            info = f"✍️ Consentement de la cliente : **{d['consentement'] or 'en attente'}**"
-            st.markdown(info)
+            # ---- Acceptation de la cliente (apres la decision de l'agent) ----
+            if d.get("consentement"):
+                info = f"✅ **Offre acceptée et signée par la cliente à {d['consentement']}**"
+            elif d.get("decision") == "valide":
+                info = "✍️ Offre chez la cliente : elle peut l'accepter sur son téléphone (l'argent arrivera à ce moment-là)."
+            elif d.get("decision"):
+                info = ""
+            else:
+                info = "✍️ En attente de votre décision."
+            if info:
+                st.markdown(info)
             sig = d.get("signature_vocale")
             if sig:
                 st.markdown(f"**🎙️ Signature vocale** · {sig.get('heure', '')} · empreinte "
@@ -774,7 +781,7 @@ def panneau():
             date_visite = f"{dv.strftime('%d/%m')} à {hv.strftime('%Hh')}"
             motif_ok = bool(motif.strip())
             b1, b2, b3 = st.columns(3)
-            pas_pret = bool(d["decision"]) or (d["eligible"] and not d["consentement"])
+            pas_pret = bool(d["decision"])            # l'agent décide librement : pas besoin d'attendre l'acceptation de la cliente
             choix = None
             if b1.button("✅ Approuver", key=f"v_{sel}", width="stretch", disabled=pas_pret):
                 choix = "valide"
@@ -786,8 +793,9 @@ def panneau():
                 choix = "visite"
             if not motif_ok and not d["decision"]:
                 st.caption("Le motif est obligatoire pour refuser ou demander une visite.")
-            if d["eligible"] and not d["consentement"] and not d["decision"]:
-                st.caption("Le bouton « Approuver » s'active dès que la cliente a accepté son offre sur son téléphone.")
+            if not d["decision"]:
+                st.caption("Après votre approbation, l'offre s'affiche sur le téléphone de la cliente : "
+                           "elle l'accepte et signe, et l'argent est versé à ce moment-là.")
             if choix:
                 pc.decider(sel, choix, motif=motif.strip() or None,
                            date_visite=date_visite if choix == "visite" else None)
@@ -798,7 +806,10 @@ def panneau():
                                       "par": ss.get("agent_connecte") or "agent"})
                 st.rerun(scope="fragment")
             if d["decision"]:
-                extra = " — l'argent est parti sur le wallet de la cliente." if d["decision"] == "valide" else "."
+                extra = (" — l'offre s'affiche sur le téléphone de la cliente ; l'argent sera versé dès qu'elle l'acceptera."
+                         if d["decision"] == "valide" else ".")
+                if d["consentement"]:
+                    extra = " — la cliente a accepté et signé : l'argent est sur son wallet."
                 if d["decision"] == "visite" and d.get("date_visite"):
                     extra = f" — visite prévue le {d['date_visite']} (la cliente est notifiée)."
                 st.success(f"Décision : **{DECISIONS[d['decision']][0]}** à {d['decision_heure']}" + extra)

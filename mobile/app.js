@@ -427,8 +427,8 @@ async function envoyer(demo) {
       const df = resultat.defi;
       const manqueCode = df && !df.reussi && !resultat.photos_demo && resultat.mode_vision === "reelle";
       const toutOK = (resultat.controles || []).every(c => c.ok) && !manqueCode;
-      if (toutOK) {                                                                  // tout est ✓ : on va automatiquement a l'offre
-        setTimeout(montrerOffre, 700);
+      if (toutOK) {                                                                  // tout est ✓ : dossier chez le conseiller
+        setTimeout(attendreConseiller, 700);
       } else if (manqueCode) {                                                        // code absent : on propose de reprendre la photo
         roleAReprendre = ROLES[ROLES.length - 1];                                     // le code est ecrit sur la derniere photo
         $("reprendre").textContent = T.verif_rep_photo_code || "";
@@ -458,13 +458,14 @@ function reprendrePhoto() {
 }
 
 // ---------------- 4. Offre ----------------
+// Apres la verification : le dossier part chez le conseiller, la cliente attend sa decision.
+function attendreConseiller() {
+  va("attente"); joue("verification");
+  suivreDecision(resultat.audit_id);      // le suivi continue en arriere-plan
+  retourAuto = setTimeout(retourCompte, 3000);
+}
+// L'offre ne s'affiche qu'APRES l'accord du conseiller (la cliente accepte et signe ensuite).
 function montrerOffre() {
-  if (!resultat.eligible) {                 // dossier chez le conseiller : elle sera notifiee de la suite
-    va("attente"); joue("verification");
-    suivreDecision(resultat.audit_id);      // le suivi continue en arriere-plan
-    retourAuto = setTimeout(retourCompte, 3000);
-    return;
-  }
   const o = resultat.offre;
   const inst = (config && config.institution) || {};
   if (inst.produit === "micro-assurance") {          // personnalisation : micro-assurance du stock
@@ -532,7 +533,7 @@ function suivreDecision(id) {
     let s; try { s = await (await fetch(`/v1/demande/${id}`, { headers: auth() })).json(); } catch (e) { return; }
     if (!s.decision) return;
     clearInterval(suivi);
-    if (s.decision === "valide") { succes(s); return; }
+    if (s.decision === "valide") { montrerOffre(); return; }   // offre approuvee : a elle de l'accepter et signer
     const [kt, ks] = DECISIONS[s.decision] || DECISIONS.refuse;
     $("c-titre").textContent = R(T[kt] || "");
     $("c-ar").textContent = R(T2[kt] || "");
@@ -546,10 +547,13 @@ function suivreDecision(id) {
 async function accepter(avecSignature) {
   const fd = new FormData(); fd.append("transcription", texteSignature || "");
   if (avecSignature && blobSignature) fd.append("signature", blobSignature, "signature." + (blobSignature.type.includes("mp4") ? "mp4" : "webm"));
-  await fetch(`/v1/demande/${resultat.audit_id}/accepter`, { method: "POST", headers: auth(), body: fd });
-  va("attente");
-  suivreDecision(resultat.audit_id);                     // la decision arrivera ensuite comme notification
-  retourAuto = setTimeout(retourCompte, 3000);
+  let s = null;
+  try {
+    const r = await fetch(`/v1/demande/${resultat.audit_id}/accepter`, { method: "POST", headers: auth(), body: fd });
+    s = await r.json();
+  } catch (e) { /* pas de reponse : on garde les valeurs locales */ }
+  // L'offre etait deja approuvee par le conseiller : l'acceptation verse l'argent sur son wallet.
+  succes({ montant: resultat.offre.montant, solde: (s && s.solde != null) ? s.solde : compte.solde });
 }
 function succes(s) {
   va("succes"); melodie(); vibre([80, 60, 80, 60, 200]);

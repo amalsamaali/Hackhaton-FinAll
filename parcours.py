@@ -200,15 +200,14 @@ def creer_dossier(personne, paths, enregistrer=True, gps=None, heure=None, code_
         "video_preuve": ({"fichier": video_chemin} if video_chemin else None),
         "avant": avant, "apres": apres, "eligible": eligible,
         "offre": offre_credit(montant, duree, audit, r),
-        "statut": "attente_consentement" if eligible else "verification",
+        "statut": "chez_agent",                 # le dossier part chez le conseiller AVANT toute acceptation
         "consentement": None, "decision": None, "decision_heure": None,
     }
     if enregistrer:
         def _enregistrer(data):
             data["dossiers"][dossier["audit_id"]] = dossier
-            if not eligible:      # le dossier part chez le conseiller : la beneficiaire est notifiee
-                notifier(data, personne["id"], "conseiller", "📨 Ta demande est chez le conseiller",
-                         "الملف متاعك عند المستشار", "Un conseiller va étudier ton dossier.")
+            notifier(data, personne["id"], "conseiller", "📨 Ta demande est chez le conseiller",
+                     "الملف متاعك عند المستشار", "Un conseiller va étudier ton dossier.")
         store.maj(_enregistrer)
     return dossier
 
@@ -326,7 +325,8 @@ def notifier(data, uid, type_, titre_fr, titre_ar, texte_fr):
 
 
 def decider(audit_id, choix, motif=None, date_visite=None):
-    """Decision de l'agent ; si valide, le credit arrive sur le wallet de la beneficiaire.
+    """Decision de l'agent. Si « valide », l'offre devient disponible sur le telephone de la cliente ;
+    l'argent n'est verse qu'APRES qu'elle ait accepte et signe (route /accepter).
     motif : obligatoire cote agent pour Refuser / Visite. date_visite : « 07/12 à 10h » pour une visite."""
     def f(data):
         d = data["dossiers"][audit_id]
@@ -338,16 +338,12 @@ def decider(audit_id, choix, motif=None, date_visite=None):
             d["motif"] = motif
         if choix == "visite" and date_visite:
             d["date_visite"] = date_visite
-        if choix == "valide" and d["uid"] in data["comptes"]:
-            c = data["comptes"][d["uid"]]
-            c["solde"] = round(c["solde"] + d["offre"]["montant"], 3)
-            c["operations"].insert(0, {"date": "À l'instant", "libelle": "Financement ZIYARA reçu",
-                                       "montant": float(d["offre"]["montant"])})
         if d["uid"] in data["comptes"]:
             if choix == "valide":
                 montant = int(d["offre"]["montant"])
-                notifier(data, d["uid"], "valide", f"✅ Ton crédit de {montant} DT est arrivé",
-                         "وصلك الكريدي", f"Ton crédit de {montant} DT est sur ton wallet.")
+                notifier(data, d["uid"], "valide", "✅ Ton crédit est approuvé",
+                         "الكريدي متاعك تقبل",
+                         f"Un crédit de {montant} DT t'attend : accepte-le sur ton téléphone.")
             elif choix == "visite":
                 quand = f"Visite le {date_visite}." if date_visite else "Un conseiller va venir voir ton atelier."
                 notifier(data, d["uid"], "visite", "🚗 Un conseiller va venir voir ton atelier",

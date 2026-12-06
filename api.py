@@ -576,10 +576,23 @@ async def accepter(request: Request, audit_id: str, transcription: str = Form(""
         d = data["dossiers"].get(audit_id)
         if not d:
             raise HTTPException(404, "Demande inconnue")
+        if d.get("decision") != "valide":
+            # Aucune acceptation tant que le conseiller n'a pas approuvé le dossier.
+            raise HTTPException(409, "Ton offre doit d'abord être approuvée par un conseiller")
         d["consentement"] = _dt.now().strftime("%H:%M")
         d["signature_vocale"] = sig
-        d["statut"] = "chez_agent"
-        return {"statut": d["statut"], "signature": bool(sig)}
+        d["statut"] = "credit"
+        c = data["comptes"].get(d["uid"])
+        if c is not None:
+            # L'argent n'arrive QU'APRES l'acceptation (et la signature) de la cliente.
+            c["solde"] = round(c["solde"] + d["offre"]["montant"], 3)
+            c["operations"].insert(0, {"date": "À l'instant", "libelle": "Financement ZIYARA reçu",
+                                       "montant": float(d["offre"]["montant"])})
+            montant = int(d["offre"]["montant"])
+            _parcours.notifier(data, d["uid"], "valide", f"✅ Ton crédit de {montant} DT est arrivé",
+                               "وصلك الكريدي", f"Ton crédit de {montant} DT est sur ton wallet.")
+        return {"statut": d["statut"], "signature": bool(sig),
+                "montant": d["offre"]["montant"], "solde": (c or {}).get("solde")}
     return _store.maj(f)
 
 
