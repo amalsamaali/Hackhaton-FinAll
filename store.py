@@ -12,6 +12,7 @@ import bcrypt
 
 PATH = "data/demo_store.json"
 PIN_DEMO = "1234"          # code de demonstration ; JAMAIS stocke en clair (uniquement son hash bcrypt)
+ROUNDS = 10                # tours bcrypt : sur cette machine 12 tours = ~3 s, 10 tours = ~0,8 s
 _HASH_PIN = {}             # cache : un meme code ne se recalcule pas
 
 COMPTE_BAYA = {
@@ -48,8 +49,16 @@ def _propre(o):
 def pin_hash(pin):
     """Hash bcrypt (jamais le code en clair, jamais le meme hash deux fois)."""
     if pin not in _HASH_PIN:
-        _HASH_PIN[pin] = bcrypt.hashpw(pin.encode("utf-8"), bcrypt.gensalt()).decode("ascii")
+        _HASH_PIN[pin] = bcrypt.hashpw(pin.encode("utf-8"), bcrypt.gensalt(rounds=ROUNDS)).decode("ascii")
     return _HASH_PIN[pin]
+
+
+def _cout(h):
+    """Nombre de tours d'un hash bcrypt ('$2b$10$...' -> 10), ou None si illisible."""
+    try:
+        return int(str(h).split("$")[2])
+    except (IndexError, ValueError):
+        return None
 
 
 def vide():
@@ -66,9 +75,9 @@ def lire():
             data = json.load(f)
     except (json.JSONDecodeError, OSError):
         return vide()
-    for c in (data.get("comptes") or {}).values():     # migration : un ancien store sans pin_hash reste utilisable
-        if isinstance(c, dict):
-            c.setdefault("pin_hash", pin_hash(PIN_DEMO))
+    for c in (data.get("comptes") or {}).values():     # migration : store sans pin_hash, ou hash a l'ancien cout de calcul
+        if isinstance(c, dict) and _cout(c.get("pin_hash")) != ROUNDS:
+            c["pin_hash"] = pin_hash(PIN_DEMO)          # demo : un seul compte, son code est PIN_DEMO
     return data
 
 

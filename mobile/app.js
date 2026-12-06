@@ -15,6 +15,8 @@ let config = { vision_reelle: false, agent_reel: false, verification: "simple" }
 let enregistreur = null, morceaux = [], blobSignature = null, texteSignature = "", reco = null;
 let besoin = "", roleAReprendre = null;   // besoin choisi par la cliente + photo a refaire
 let majTimer = null, dernierNotifId = null, retourAuto = null, banniereTimer = null;
+// video-preuve de l'atelier + connexion par empreinte (WebAuthn)
+let enrVideo = null, morceauxVideo = [], blobVideo = null, fluxVideo = null, videoFaite = false;
 
 // --- marque blanche (pack de l'institution acheteuse) ---
 let marque = null, nomClient = "";
@@ -105,15 +107,22 @@ function appliqueTextes() {
   try { marque = await (await fetch("/v1/marque")).json(); } catch (e) { marque = null; }
   try { config = await (await fetch("/v1/config")).json(); } catch (e) {}
   if (marque) appliqueMarque();
+  verifieEmpreinte();                       // affiche « Entrer avec mon empreinte » si elle est active
 })();
 setTimeout(() => va("connexion"), 1500);
-let code = "";
+let code = "", verifEnCours = false;
+function attenteCode(on) {                                     // retour visuel pendant la verification serveur
+  verifEnCours = on;
+  const a = $("attente-code"); if (a) a.hidden = !on;
+  const k = $("clavier"); if (k) k.classList.toggle("occupe", on);
+}
 ["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(t => {
   const b = document.createElement("button"); b.textContent = t; if (!t) b.className = "vide";
   b.onclick = () => {
+    if (verifEnCours) return;                                  // on attend deja la reponse du serveur
     if (t === "⌫") code = code.slice(0, -1); else if (code.length < 4) code += t;
     document.querySelectorAll("#points i").forEach((p, i) => p.classList.toggle("plein", i < code.length));
-    if (code.length === 4) setTimeout(entrer, 250);
+    if (code.length === 4) { attenteCode(true); setTimeout(entrer, 250); }
   };
   $("clavier").appendChild(b);
 });
@@ -126,20 +135,27 @@ async function entrer() {
     j = await r.json().catch(() => ({}));
     if (!r.ok) {
       code = ""; document.querySelectorAll("#points i").forEach(p => p.classList.remove("plein"));
+      attenteCode(false);
       toast(j.detail || T.toast_connexion || "");
       return;
     }
   } catch (e) {
     code = ""; document.querySelectorAll("#points i").forEach(p => p.classList.remove("plein"));
+    attenteCode(false);
     toast(T.toast_connexion || "");
     return;
   }
-  jeton = j.jeton;
+  apresConnexion(j.jeton);
+}
+async function apresConnexion(j) {
+  // suite commune au code secret et a l'empreinte : on charge le compte et on entre.
+  jeton = j;
   compte = await (await fetch("/v1/compte/" + UID, { headers: auth() })).json();
   if (compte && compte.nom) { nomClient = compte.nom; appliqueTextes(); }
   majBadge(compte.non_lues || 0);
   dernierNotifId = ((compte.notifications || [])[0] || {}).id || null;   // ne pas notifier celles deja la
   afficheCompte(0); va("compte"); demarrePolling();
+  verifieEmpreinte();
 }
 function afficheCompte(depuis, neuf = false) {
   compteur($("solde"), depuis, compte.solde, 1200, dt);
@@ -154,6 +170,7 @@ function va(id) {
   $("bulle-chat").classList.toggle("on", ECRANS_CHAT.includes(id));
   if (id === "besoin") entreeBesoin();
   if (id === "atelier") entreeAtelier();
+  if (id === "video") entreeVideo();
   if (id === "signature") entreeSignature();
 }
 
@@ -366,6 +383,7 @@ async function envoyer(demo) {
   fd.append("besoin", besoin);                        // le besoin guide la verification des photos
   if (!demo) {
     photos.forEach((p, i) => { if (p) fd.append("photos", p, ROLES[i] + ".jpg"); });
+    if (blobVideo) fd.append("video", blobVideo, "atelier." + (blobVideo.type.includes("mp4") ? "mp4" : "webm"));
     if (posPhotos) { fd.append("lat", posPhotos.lat); fd.append("lon", posPhotos.lon); }
     fd.append("heure_ms", heurePhotos || Date.now());
     if (config.verification !== "simple") fd.append("produits", nbProduits);   // pas de compteur en mode simple
@@ -554,4 +572,110 @@ async function retourCompte() {
   afficheCompte(avant, c.solde !== avant); va("compte");
   const n = (c.notifications || [])[0];
   if (n && n.id !== dernierNotifId) { dernierNotifId = n.id; montreBanniere(n); }
+}
+
+// ---------------- Video-preuve de l'atelier (regardee par le conseiller) ----------------
+function entreeVideo() {
+  $("live-video").textContent = "";
+  if (!(navigator.mediaDevices && window.MediaRecorder && window.isSecureContext)) $("rec-video").style.opacity = .35;
+  if (blobVideo) {                                   // une video a deja ete tournee : on remontre l'apercu
+    const ap = $("apercu-video"); ap.src = URL.createObjectURL(blobVideo); ap.style.display = "block";
+    $("garder-video").style.display = "block"; $("rec-video").classList.remove("on"); $("rec-video").textContent = "✓";
+  }
+}
+async function recVideo() {
+  if (!(navigator.mediaDevices && window.MediaRecorder && window.isSecureContext)) { toast(T.video_indispo || ""); return; }
+  if (enrVideo && enrVideo.state === "recording") { enrVideo.stop(); return; }
+  try {
+    fluxVideo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: true });
+    morceauxVideo = []; enrVideo = new MediaRecorder(fluxVideo);
+    enrVideo.ondataavailable = (e) => { if (e.data && e.data.size) morceauxVideo.push(e.data); };
+    enrVideo.onstop = () => {
+      fluxVideo.getTracks().forEach(t => t.stop());
+      blobVideo = new Blob(morceauxVideo, { type: enrVideo.mimeType || "video/webm" });
+      const ap = $("apercu-video"); ap.src = URL.createObjectURL(blobVideo); ap.style.display = "block";
+      $("rec-video").classList.remove("on"); $("rec-video").textContent = "✓";
+      $("garder-video").style.display = "block"; vibre(60);
+    };
+    enrVideo.start(); $("rec-video").classList.add("on"); $("rec-video").textContent = "⏹"; $("live-video").textContent = "…";
+    setTimeout(() => { if (enrVideo.state === "recording") enrVideo.stop(); }, 12000);   // 12 s maximum
+  } catch (e) { toast(T.video_indispo || ""); }
+}
+function garderVideo() {
+  videoFaite = !!blobVideo;
+  tToast(videoFaite ? "video_faite" : "video_indispo");
+  const b = $("btn-video"), cle = videoFaite ? "video_faite" : "video_ajouter";
+  if (b) { b.dataset.main = cle; if (T[cle] != null) b.textContent = R(T[cle]); }
+  va("atelier");
+}
+
+// ---------------- Connexion par empreinte (WebAuthn / passkeys) ----------------
+// La cle privee reste dans le telephone ; le serveur ne garde qu'une cle publique.
+function b64u(octets) {
+  let s = ""; const b = new Uint8Array(octets);
+  for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function deB64u(txt) {
+  let s = String(txt).replace(/-/g, "+").replace(/_/g, "/"); s += "=".repeat((4 - s.length % 4) % 4);
+  const bin = atob(s), b = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+  return b;
+}
+function empreinteSupportee() { return !!(window.PublicKeyCredential && navigator.credentials && window.isSecureContext); }
+async function verifieEmpreinte() {
+  const act = $("btn-activer-empreinte"), ent = $("btn-empreinte");
+  if (!empreinteSupportee()) { if (act) act.style.display = "none"; if (ent) ent.style.display = "none"; return; }
+  let e = {}; try { e = await (await fetch("/v1/webauthn/etat/" + UID)).json(); } catch (x) {}
+  if (act) act.style.display = e.active ? "none" : "";      // propose d'activer si ce n'est pas deja fait
+  if (ent) ent.style.display = e.active ? "" : "none";      // propose d'entrer si une empreinte existe
+}
+async function entrerEmpreinte() {
+  if (!empreinteSupportee()) { tToast("empreinte_indispo"); return; }
+  let opt;
+  try { opt = await (await fetch("/v1/webauthn/login/options", { method: "POST", headers: { "Content-Type": "application/json" },
+                                                                  body: JSON.stringify({ uid: UID }) })).json(); }
+  catch (e) { tToast("empreinte_annule"); return; }
+  if (!opt || !opt.challenge) { tToast("empreinte_annule"); return; }
+  const pk = { ...opt, challenge: deB64u(opt.challenge),
+               allowCredentials: (opt.allowCredentials || []).map(c => ({ ...c, id: deB64u(c.id) })) };
+  let cred;
+  try { cred = await navigator.credentials.get({ publicKey: pk }); }
+  catch (e) { console.error("WebAuthn get:", e); toast((T.empreinte_annule || "") + " — " + ((e && e.name) || "?")); return; }
+  const corps = { uid: UID, id: cred.id, rawId: b64u(cred.rawId), type: cred.type,
+                  response: { clientDataJSON: b64u(cred.response.clientDataJSON),
+                              authenticatorData: b64u(cred.response.authenticatorData),
+                              signature: b64u(cred.response.signature),
+                              userHandle: cred.response.userHandle ? b64u(cred.response.userHandle) : null },
+                  clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {} };
+  let r;
+  try { r = await (await fetch("/v1/webauthn/login/verify", { method: "POST", headers: { "Content-Type": "application/json" },
+                                                               body: JSON.stringify(corps) })).json(); }
+  catch (e) { tToast("empreinte_annule"); return; }
+  if (!r || !r.jeton) { tToast("empreinte_annule"); return; }
+  apresConnexion(r.jeton);
+}
+async function activerEmpreinte() {
+  if (!empreinteSupportee() || !jeton) { tToast("empreinte_indispo"); return; }
+  let opt;
+  try { opt = await (await fetch("/v1/webauthn/register/options", { method: "POST", headers: { ...auth(), "Content-Type": "application/json" },
+                                                                    body: JSON.stringify({ uid: UID }) })).json(); }
+  catch (e) { tToast("empreinte_annule"); return; }
+  if (!opt || !opt.challenge) { tToast("empreinte_annule"); return; }
+  const pk = { ...opt, challenge: deB64u(opt.challenge),
+               user: { ...opt.user, id: deB64u(opt.user.id) },
+               excludeCredentials: (opt.excludeCredentials || []).map(c => ({ ...c, id: deB64u(c.id) })) };
+  let cred;
+  try { cred = await navigator.credentials.create({ publicKey: pk }); }
+  catch (e) { console.error("WebAuthn create:", e); toast((T.empreinte_annule || "") + " — " + ((e && e.name) || "?")); return; }
+  const corps = { uid: UID, id: cred.id, rawId: b64u(cred.rawId), type: cred.type,
+                  response: { clientDataJSON: b64u(cred.response.clientDataJSON),
+                              attestationObject: b64u(cred.response.attestationObject) },
+                  clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {} };
+  let r = {};
+  try { r = await (await fetch("/v1/webauthn/register/verify", { method: "POST", headers: { ...auth(), "Content-Type": "application/json" },
+                                                                  body: JSON.stringify(corps) })).json(); }
+  catch (e) { tToast("empreinte_annule"); return; }
+  if (r && r.ok) { tToast("empreinte_activee"); const b = $("btn-activer-empreinte"); if (b) b.style.display = "none"; }
+  else tToast("empreinte_annule");
 }

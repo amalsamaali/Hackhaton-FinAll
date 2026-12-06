@@ -132,7 +132,7 @@ def audio_file(cle, texte_ar, essayer_gtts=True):
     enregistre = os.path.join(AUDIO_DIR, f"{cle}.mp3")
     if os.path.exists(enregistre) and os.path.getsize(enregistre) > 0:
         return enregistre
-    h = hashlib.md5(texte_ar.encode("utf-8")).hexdigest()[:8]
+    h = hashlib.md5(texte_ar.encode("utf-8"), usedforsecurity=False).hexdigest()[:8]
     cache = os.path.join(AUDIO_DIR, f"tts_{cle}_{h}.mp3")
     if os.path.exists(cache):
         return cache

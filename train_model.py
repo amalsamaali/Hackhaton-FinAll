@@ -269,8 +269,9 @@ def score_profile(bundle, row):
 
 def load_bundle(path=MODEL_PATH):
     global PALIERS
+    # Modele produit localement (models/lgbm_sanad.pkl) : jamais un fichier externe.
     with open(path, "rb") as f:
-        bundle = pickle.load(f)
+        bundle = pickle.load(f)   # nosec B301
     PALIERS = bundle["paliers"]
     return bundle
 

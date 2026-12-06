@@ -15,7 +15,9 @@ Endpoints :
     POST /v1/evaluate-merchant               -> SANAD + audit photo ZIYARA + Twin-Decision
 """
 
+import asyncio
 import io
+import json
 import logging
 import os
 import re
@@ -49,6 +51,7 @@ from slowapi.middleware import SlowAPIMiddleware
 from slowapi.util import get_remote_address
 
 import marques as _marques
+import securite as _sec
 import train_model as tm
 import vision_audit as va
 
@@ -97,7 +100,7 @@ app.add_middleware(
 
 # Aucun CDN externe : l'application est autonome (self + data: pour les images/audio du telephone).
 _CSP = ("default-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; "
-        "style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; "
+        "style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; "
         "font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'")
 
 
@@ -108,7 +111,8 @@ async def _entetes_securite(request, call_next):
     reponse.headers["Content-Security-Policy"] = _CSP
     reponse.headers["X-Content-Type-Options"] = "nosniff"
     reponse.headers["Referrer-Policy"] = "no-referrer"
-    reponse.headers["Permissions-Policy"] = "camera=(self), microphone=(self), geolocation=(self)"
+    reponse.headers["Permissions-Policy"] = ("camera=(self), microphone=(self), geolocation=(self), "
+                                             "publickey-credentials-get=(self), publickey-credentials-create=(self)")
     reponse.headers["X-Frame-Options"] = "SAMEORIGIN"
     return reponse
 
@@ -136,6 +140,7 @@ _BLOCAGES_PIN = {}               # uid -> timestamp de fin de blocage
 RE_IDENT = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 MAX_PHOTO_OCTETS = 8 * 1024 * 1024      # 8 Mo par photo
 MAX_AUDIO_OCTETS = 2 * 1024 * 1024      # 2 Mo pour la signature vocale
+MAX_VIDEO_OCTETS = 25 * 1024 * 1024     # 25 Mo pour la video de l'atelier
 MAX_PHOTOS = 3
 
 
@@ -370,7 +375,8 @@ async def connexion(request: Request, requete: dict):
         raise HTTPException(404, "Compte inconnu. الحساب ما موجودش.")
     bon = False
     try:
-        bon = bcrypt.checkpw(pin.encode("utf-8"), c["pin_hash"].encode("ascii"))
+        # bcrypt est lourd : on le fait hors du fil principal pour ne pas geler le serveur pendant ~1 s.
+        bon = await asyncio.to_thread(bcrypt.checkpw, pin.encode("utf-8"), c["pin_hash"].encode("ascii"))
     except (ValueError, TypeError):
         bon = False
     if not bon:
@@ -466,7 +472,8 @@ async def demande(request: Request, uid: str = Form("USR-BAYA"), demo: bool = Fo
                   lat: Optional[float] = Form(None), lon: Optional[float] = Form(None),
                   heure_ms: Optional[float] = Form(None), produits: Optional[int] = Form(None),
                   besoin: str = Form(""),
-                  photos: Optional[List[UploadFile]] = File(None)):
+                  photos: Optional[List[UploadFile]] = File(None),
+                  video: Optional[UploadFile] = File(None)):
     uid = _identifiant_sain(uid, "compte")
     _exige_jeton(request, uid)
     from datetime import datetime as _dt
@@ -498,10 +505,21 @@ async def demande(request: Request, uid: str = Form("USR-BAYA"), demo: bool = Fo
             compte_data = _store.lire()["comptes"].get(uid, {})
     if os.path.exists(va.HASH_REGISTRY) and demo:      # demo rejouable avec les memes photos
         os.remove(va.HASH_REGISTRY)
+    video_chemin = None
+    if video is not None and not demo:                 # video de l'atelier : le conseiller la regarde (aucune analyse IA)
+        contenu = await video.read()
+        if contenu:
+            if len(contenu) > MAX_VIDEO_OCTETS:
+                raise HTTPException(400, "Vidéo trop lourde (maximum 25 Mo)")
+            ext = ".mp4" if "mp4" in (video.content_type or "") else ".webm"
+            os.makedirs(os.path.join("data", "videos"), exist_ok=True)
+            video_chemin = os.path.join("data", "videos", _uuid.uuid4().hex[:8] + ext)   # nom generee par le serveur
+            with open(video_chemin, "wb") as out:
+                out.write(contenu)
     d = _parcours.creer_dossier(_parcours.BAYA, paths, gps=gps, heure=heure, code_defi=code,
                                 adresse=compte_data.get("adresse") if not demo else None,
                                 produits_declares=produits, demo_photos=bool(demo or not photos),
-                                besoin=besoin)
+                                besoin=besoin, video_chemin=video_chemin)
     # La verification des photos a echoue : on ne transmet AUCUN dossier a l'agent.
     # Le telephone demande soit de reprendre la photo concernee, soit de reessayer.
     if d.get("bloque"):
@@ -552,6 +570,7 @@ async def accepter(request: Request, audit_id: str, transcription: str = Form(""
                 out.write(contenu)
             sig = {"fichier": chemin, "sha256": _hl.sha256(contenu).hexdigest(),
                    "transcription": transcription, "heure": _dt.now().strftime("%H:%M:%S")}
+            _sec.chiffrer_fichier(chemin)   # l'empreinte est calculee : on chiffre sur le disque (.enc)
 
     def f(data):
         d = data["dossiers"].get(audit_id)
@@ -592,7 +611,7 @@ async def tts(requete: dict):
     texte = (requete.get("texte") or "").strip()[:600]
     if not texte:
         return {"url": None}
-    nom = _hl.md5(texte.encode("utf-8")).hexdigest()[:12] + ".mp3"
+    nom = _hl.md5(texte.encode("utf-8"), usedforsecurity=False).hexdigest()[:12] + ".mp3"
     dossier = os.path.join("audio", "dyn")
     os.makedirs(dossier, exist_ok=True)
     chemin = os.path.join(dossier, nom)
@@ -624,3 +643,140 @@ def reset_demo():
     if os.path.exists(va.HASH_REGISTRY):
         os.remove(va.HASH_REGISTRY)
     return {"ok": True}
+
+
+# ==========================================================================
+# CONNEXION PAR EMPREINTE (WebAuthn / passkeys)
+#   La cle privee ne quitte JAMAIS le telephone : le serveur ne garde qu'une cle
+#   publique, donc un vol du fichier demo_store.json ne permet PAS de se connecter.
+# ==========================================================================
+import base64 as _b64                                                    # noqa: E402
+
+from webauthn import (generate_authentication_options,                  # noqa: E402
+                      generate_registration_options,
+                      verify_authentication_response,
+                      verify_registration_response)
+from webauthn.helpers import options_to_json as _options_to_json        # noqa: E402
+from webauthn.helpers.structs import (AuthenticatorSelectionCriteria,   # noqa: E402
+                                      PublicKeyCredentialDescriptor,
+                                      UserVerificationRequirement)
+
+_CHALLENGES = {}        # uid -> {"challenge": octets, "type": "register" | "login"}
+
+
+def _b64_url(octets):
+    """Octets -> chaine base64url sans remplissage (format attendu par le navigateur)."""
+    return _b64.urlsafe_b64encode(octets).rstrip(b"=").decode("ascii")
+
+
+def _octets_b64(txt):
+    """Chaine base64url -> octets."""
+    txt = str(txt).replace("-", "+").replace("_", "/")
+    return _b64.urlsafe_b64decode(txt + "=" * (-len(txt) % 4))
+
+
+def _contexte_webauthn(request):
+    """(rp_id, origine) deduits de l'hote reel : marche en local comme derriere un tunnel https."""
+    hote = request.headers.get("host") or "localhost:8000"
+    nom = hote.split(":")[0]
+    proto = request.headers.get("x-forwarded-proto") or request.url.scheme or "https"
+    log.info("webauthn : host=%s rp_id=%s origine=%s://%s", hote, nom, proto, hote)
+    return nom, f"{proto}://{hote}"
+
+
+def _empreintes(uid):
+    return _store.lire().get("comptes", {}).get(uid, {}).get("webauthn") or []
+
+
+@app.get("/v1/webauthn/etat/{uid}", include_in_schema=False)
+def webauthn_etat(uid: str):
+    """Une empreinte est-elle deja enregistree pour ce compte ? (pour afficher les boutons)."""
+    uid = _identifiant_sain(uid, "compte")
+    return {"active": bool(_empreintes(uid))}
+
+
+@app.post("/v1/webauthn/register/options", include_in_schema=False)
+def webauthn_register_options(request: Request, requete: dict):
+    """Prepare l'enregistrement d'une empreinte (necessite d'etre connectee)."""
+    uid = _identifiant_sain(requete.get("uid", ""), "compte")
+    _exige_jeton(request, uid)
+    rp_id, _ = _contexte_webauthn(request)
+    c = _store.lire()["comptes"].get(uid, {})
+    nom = c.get("nom", uid)
+    opts = generate_registration_options(
+        rp_id=rp_id, rp_name=_marques.actif().get("noms", {}).get("service", "Wallet partenaire"),
+        user_id=uid.encode("utf-8"), user_name=uid, user_display_name=nom,
+        exclude_credentials=[PublicKeyCredentialDescriptor(id=_octets_b64(e["id"])) for e in _empreintes(uid)],
+        authenticator_selection=AuthenticatorSelectionCriteria(
+            user_verification=UserVerificationRequirement.PREFERRED))
+    _CHALLENGES[uid] = {"challenge": opts.challenge, "type": "register"}
+    return json.loads(_options_to_json(opts))
+
+
+@app.post("/v1/webauthn/register/verify", include_in_schema=False)
+async def webauthn_register_verify(request: Request, requete: dict):
+    """Verifie la reponse du telephone et enregistre la CLE PUBLIQUE (jamais la privee)."""
+    uid = _identifiant_sain(requete.get("uid", ""), "compte")
+    _exige_jeton(request, uid)
+    attendu = _CHALLENGES.pop(uid, None)
+    if not attendu or attendu.get("type") != "register":
+        raise HTTPException(400, "Demande d'empreinte expirée, recommence.")
+    rp_id, origine = _contexte_webauthn(request)
+    try:
+        v = verify_registration_response(credential=json.dumps(requete), expected_challenge=attendu["challenge"],
+                                         expected_rp_id=rp_id, expected_origin=origine,
+                                         require_user_presence=True, require_user_verification=False)
+    except Exception:  # noqa: BLE001  (reponse invalide ou tentative de fraude)
+        raise HTTPException(400, "Empreinte non reconnue. Réessaie. البصمة ما تعرّفتش، عاود.")
+    enr = {"id": _b64_url(v.credential_id), "cle_publique": _b64_url(v.credential_public_key),
+           "sign_count": int(v.sign_count or 0)}
+
+    def f(data):
+        c = data["comptes"].setdefault(uid, {})
+        c["webauthn"] = [e for e in (c.get("webauthn") or []) if e.get("id") != enr["id"]] + [enr]
+    _store.maj(f)
+    return {"ok": True}
+
+
+@app.post("/v1/webauthn/login/options", include_in_schema=False)
+@limiter.limit("10/minute")
+def webauthn_login_options(request: Request, requete: dict):
+    """Prepare la connexion par empreinte pour un compte qui en a enregistre une."""
+    uid = _identifiant_sain(requete.get("uid", ""), "compte")
+    empreintes = _empreintes(uid)
+    if not empreintes:
+        raise HTTPException(404, "Aucune empreinte enregistrée. Utilise ton code secret.")
+    rp_id, _ = _contexte_webauthn(request)
+    opts = generate_authentication_options(
+        rp_id=rp_id, allow_credentials=[PublicKeyCredentialDescriptor(id=_octets_b64(e["id"])) for e in empreintes])
+    _CHALLENGES[uid] = {"challenge": opts.challenge, "type": "login"}
+    return json.loads(_options_to_json(opts))
+
+
+@app.post("/v1/webauthn/login/verify", include_in_schema=False)
+@limiter.limit("10/minute")
+async def webauthn_login_verify(request: Request, requete: dict):
+    """Verifie la signature du telephone ; si elle est bonne, ouvre une session (jeton)."""
+    uid = _identifiant_sain(requete.get("uid", ""), "compte")
+    attendu = _CHALLENGES.pop(uid, None)
+    if not attendu or attendu.get("type") != "login":
+        raise HTTPException(400, "Empreinte expirée, recommence.")
+    e = {x["id"]: x for x in _empreintes(uid)}.get(requete.get("id", ""))
+    if not e:
+        raise HTTPException(404, "Empreinte inconnue.")
+    rp_id, origine = _contexte_webauthn(request)
+    try:
+        v = verify_authentication_response(credential=json.dumps(requete), expected_challenge=attendu["challenge"],
+                                           expected_rp_id=rp_id, expected_origin=origine,
+                                           credential_public_key=_octets_b64(e["cle_publique"]),
+                                           credential_current_sign_count=int(e.get("sign_count") or 0),
+                                           require_user_verification=False)
+    except Exception:  # noqa: BLE001
+        raise HTTPException(401, "Empreinte non reconnue. البصمة ما تعرّفتش.")
+
+    def f(data):
+        for x in data["comptes"].get(uid, {}).get("webauthn") or []:
+            if x.get("id") == e["id"]:
+                x["sign_count"] = int(v.new_sign_count or 0)
+    _store.maj(f)
+    return {"jeton": _nouveau_jeton(uid), "expire_dans_s": DUREE_JETON_S}

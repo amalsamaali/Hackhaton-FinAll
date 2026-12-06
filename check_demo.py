@@ -43,7 +43,7 @@ def controle(nom):
 
 
 FICHIERS = ["generate_data.py", "train_model.py", "vision_audit.py", "api.py", "darija.py",
-            "generate_voices.py", "app.py", "requirements.txt"]
+            "generate_voices.py", "app.py", "securite.py", "nettoyage.py", "requirements.txt"]
 
 
 @controle("1. Fichiers presents")
@@ -332,9 +332,80 @@ def c_agent_verrou():
         ok("15. Espace agent protege (rien sans connexion)", "ecran de connexion seulement")
 
 
+@controle("16. Chiffrement au repos (Fernet)")
+def c_chiffrement():
+    import securite as sec
+    if not sec.cle_presente():
+        return echec("16. Chiffrement au repos (Fernet)", "cle absente de .env (ZIYARA_CLE_CHIFFREMENT)")
+    jeton = sec.chiffrer_octets(b"ZIYARA-test")
+    aller_retour = jeton != b"ZIYARA-test" and sec.dechiffrer_jeton(jeton) == b"ZIYARA-test"
+    # Une photo .enc n'est pas lisible sans la cle : un autre jeton Fernet refuse.
+    from cryptography.fernet import Fernet, InvalidToken
+    try:
+        Fernet(Fernet.generate_key()).decrypt(jeton)
+        illisible = False
+    except InvalidToken:
+        illisible = True
+    # Fichier reel : chiffre -> .enc cree, clair supprime, relecture identique.
+    dossier = os.path.join("data", "uploads", "_test_sec")
+    os.makedirs(dossier, exist_ok=True)
+    brut = os.path.join(dossier, "photo_test.jpg")
+    contenu = b"\xff\xd8\xff test-ziyara"
+    with open(brut, "wb") as f:
+        f.write(contenu)
+    enc = sec.chiffrer_fichier(brut)
+    fichier_ok = (bool(enc) and enc.endswith(".enc") and not os.path.exists(brut)
+                  and sec.dechiffrer_octets(enc) == contenu)
+    if enc and os.path.exists(enc):
+        os.remove(enc)
+    try:
+        os.rmdir(dossier)
+    except OSError:
+        pass
+    if aller_retour and illisible and fichier_ok:
+        ok("16. Chiffrement au repos (Fernet)", "clair indisponible sans la cle, fichier .enc relu, aller-retour OK")
+    else:
+        echec("16. Chiffrement au repos (Fernet)",
+              f"aller_retour={aller_retour}, illisible={illisible}, fichier={fichier_ok}")
+
+
+@controle("17. Journal d'audit infalsifiable")
+def c_journal_integre():
+    import securite as sec
+    bon, msg = sec.verifier_journal()
+    (ok if bon else echec)("17. Journal d'audit infalsifiable", msg)
+
+
+@controle("18. Detection d'un journal modifie")
+def c_journal_modifie():
+    import json as _j
+    import tempfile
+    import securite as sec
+    if not os.path.exists(sec.JOURNAL):
+        return ok("18. Detection d'un journal modifie", "journal absent (rien a tester)")
+    with open(sec.JOURNAL, encoding="utf-8") as f:
+        lignes = [l for l in f.read().splitlines() if l.strip()]
+    if not lignes:
+        return ok("18. Detection d'un journal modifie", "journal vide")
+    e = _j.loads(lignes[0])                      # on falsifie la 1re ligne d'une COPIE
+    e["decision"] = (e.get("decision") or "x") + "_falsifie"
+    lignes[0] = _j.dumps(e, ensure_ascii=False)
+    fd, copie = tempfile.mkstemp(suffix=".jsonl")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write("\n".join(lignes) + "\n")
+    try:
+        bon, msg = sec.verifier_journal(copie)
+    finally:
+        os.remove(copie)
+    detecte = (not bon) and ("ligne 1" in msg)
+    (ok if detecte else echec)("18. Detection d'un journal modifie",
+                               msg if detecte else f"NON detecte ({msg})")
+
+
 if __name__ == "__main__":
     for c in [c_fichiers, c_syntaxe, c_marques, c_data, c_train, c_features, c_equite,
-              c_baya, c_fraude, c_api, c_darija, c_voix, c_app, c_marque_blanche, c_agent_verrou]:
+              c_baya, c_fraude, c_api, c_darija, c_voix, c_app, c_marque_blanche, c_agent_verrou,
+              c_chiffrement, c_journal_integre, c_journal_modifie]:
         c()
         statut, nom, detail = RESULTATS[-1]
         icone = {"OK": "✅", "ECHEC": "❌", "ATTENTION": "⚠️ "}[statut]

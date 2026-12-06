@@ -1,4 +1,5 @@
 .env
+.env*
 .venv/
 __pycache__/
 *.pyc
@@ -8,3 +9,6 @@ __pycache__/
 !.env.exemple
 _archive/
 finAll_sauvegarde_*
+data/
+audits/
+*.enc

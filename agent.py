@@ -8,6 +8,7 @@ Lancement : voir lancer_demo.sh (ou : streamlit run agent.py)
 """
 
 import html
+import io
 import json
 import os
 import time
@@ -21,6 +22,7 @@ import streamlit.components.v1 as stc
 import marques as mq
 import parcours as pc
 import partenaires as pt
+import securite as sec
 import store
 import train_model as tm
 import vision_audit as va
@@ -177,6 +179,11 @@ def _remettre_a_zero():
 
 h3.button("↺ Remettre à zéro", width="stretch", on_click=_remettre_a_zero)
 h4.button("🚪 Se déconnecter", width="stretch", on_click=_deconnecter)
+
+_journal_ok, _journal_msg = sec.verifier_journal()
+st.markdown(
+    f"<div class='carte'>{'🔒 <b>Journal intègre</b> — chaîne de hash vérifiée' if _journal_ok else
+    '⚠️ <b>Journal modifié</b> — ' + html.escape(_journal_msg)}</div>", unsafe_allow_html=True)
 
 
 def _vider_dossiers():
@@ -661,18 +668,22 @@ def panneau():
                 # Mode simple : l'agent regarde lui-même les 3 photos, affichées en grand (machine / tissus / produits).
                 st.markdown("**📸 Les 3 photos de l'atelier — à regarder avant d'approuver**")
                 for p in d["paths"]:
-                    if os.path.exists(p):
+                    chemin = sec.chemin_fichier(p)
+                    if chemin:
                         role = os.path.splitext(os.path.basename(p))[0]
                         st.markdown(f"<div class='muted'>Photo : <b>{html.escape(role)}</b></div>",
                                     unsafe_allow_html=True)
-                        st.image(p, width="stretch", alt=f"Photo de l'atelier ({role})")
+                        st.image(sec.dechiffrer_octets(chemin), width="stretch",
+                                 alt=f"Photo de l'atelier ({role})")
             else:
                 st.markdown("**📸 Photos envoyées par la cliente**")
                 visions = {str(v.get("photo")): v for v in (a.get("photos_vision") or [])}
                 cols = st.columns(max(1, min(len(d["paths"]), 4)))
                 for c, p in zip(cols, d["paths"]):
-                    if os.path.exists(p):
-                        c.image(p, width="stretch", alt=f"Photo de l'atelier : {os.path.basename(p)}")
+                    chemin = sec.chemin_fichier(p)
+                    if chemin:
+                        c.image(sec.dechiffrer_octets(chemin), width="stretch",
+                                alt=f"Photo de l'atelier : {os.path.basename(p)}")
                         nom = os.path.basename(p)
                         v = visions.get(nom) or visions.get(os.path.splitext(nom)[0]) or {}
                         role = os.path.splitext(nom)[0]
@@ -682,6 +693,15 @@ def panneau():
                                    f"<div class='check'>{html.escape(str(v.get('contenu') or '—'))}</div>"
                                    f"<div class='muted'>{html.escape(str(v.get('raison') or ''))}</div>",
                                    unsafe_allow_html=True)
+
+            # ---- Vidéo de l'atelier : regardée par le conseiller, aucune analyse automatique ----
+            vid = d.get("video_preuve")
+            if vid:
+                fichier = sec.chemin_fichier(vid.get("fichier"))
+                if fichier:
+                    st.markdown("**🎥 Vidéo de l'atelier — ajoutée par la cliente**")
+                    st.video(sec.dechiffrer_octets(fichier))     # dechiffre en memoire pour la lecture
+                    st.caption("Regardée par le conseiller uniquement · aucune analyse automatique.")
 
             # ---- Carte : atelier + position des photos ----
             pts = []
@@ -735,8 +755,9 @@ def panneau():
                             f"`{(sig.get('sha256') or '')[:12]}…`")
                 if sig.get("transcription"):
                     st.caption("« " + sig["transcription"] + " »")
-                if sig.get("fichier") and os.path.exists(sig["fichier"]):
-                    st.audio(sig["fichier"])
+                fichier = sec.chemin_fichier(sig.get("fichier"))
+                if fichier:
+                    st.audio(sec.dechiffrer_octets(fichier))   # dechiffre en memoire pour l'ecoute
 
             # ---- Historique des décisions ----
             with st.expander("🕓 Historique des décisions", expanded=True):
@@ -770,12 +791,11 @@ def panneau():
             if choix:
                 pc.decider(sel, choix, motif=motif.strip() or None,
                            date_visite=date_visite if choix == "visite" else None)
-                os.makedirs(va.AUDIT_DIR, exist_ok=True)
-                with open(os.path.join(va.AUDIT_DIR, "decisions.jsonl"), "a", encoding="utf-8") as f:
-                    f.write(json.dumps({"heure": datetime.now().isoformat(timespec="seconds"), "dossier": sel,
-                                        "decision": choix, "motif": motif.strip() or None,
-                                        "date_visite": date_visite if choix == "visite" else None,
-                                        "par": ss.get("agent_connecte") or "agent"}, ensure_ascii=False) + "\n")
+                # Journal d'audit infalsifiable : chaque ligne porte hash_precedent + hash.
+                sec.ajouter_decision({"heure": datetime.now().isoformat(timespec="seconds"), "dossier": sel,
+                                      "decision": choix, "motif": motif.strip() or None,
+                                      "date_visite": date_visite if choix == "visite" else None,
+                                      "par": ss.get("agent_connecte") or "agent"})
                 st.rerun(scope="fragment")
             if d["decision"]:
                 extra = " — l'argent est parti sur le wallet de la cliente." if d["decision"] == "valide" else "."

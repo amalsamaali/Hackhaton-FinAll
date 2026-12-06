@@ -53,6 +53,11 @@
   .clavier button { width:72px; height:72px; border-radius:50%; border:none; background:rgba(255,255,255,.16); color:#fff; font-size:1.6rem; font-weight:600; }
   .clavier button:active { background:rgba(255,255,255,.35); }
   .vide { visibility:hidden; }
+  .attente { margin:20px 0 4px; color:#fff; font-weight:800; font-size:1.05rem; text-align:center; }
+  .attente .rond { display:block; width:34px; height:34px; margin:0 auto 12px; border-radius:50%;
+                   border:4px solid rgba(255,255,255,.28); border-top-color:#fff; animation:tourne .8s linear infinite; }
+  @keyframes tourne { to { transform:rotate(360deg); } }
+  .clavier.occupe { opacity:.4; transition:opacity .3s; }
 
   /* Compte */
   .entete { background:linear-gradient(160deg,var(--of),var(--o)); color:#fff; padding:16px 22px 34px; border-radius:0 0 30px 30px; }
@@ -72,6 +77,9 @@
            letter-spacing:1px; padding:4px 10px; border-radius:999px; }
   .module .titre { font-size:1.3rem; font-weight:900; margin-top:10px; }
   .module .go { margin-top:14px; display:inline-block; background:var(--o); color:#fff; border-radius:14px; padding:10px 16px; font-weight:800; }
+  .empreinte-carte { margin:14px 22px 0; width:calc(100% - 44px); border:2px solid var(--o); background:var(--pale);
+                     color:var(--o); border-radius:var(--rayon); padding:16px; font-size:1.02rem; font-weight:800; }
+  .empreinte-carte:active { background:var(--sable); }
   .ops { margin:22px; }
   .op { display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--sable); font-weight:600; }
   .op .m { font-weight:800; }
@@ -224,6 +232,13 @@
          margin:34px auto 10px; display:block; box-shadow:0 14px 30px rgba(166,124,26,.4); }
   .rec.on { background:var(--ambre); animation:respire 1s infinite; }
   .phrase { font-size:1.5rem; font-weight:900; direction:rtl; margin-top:12px; }
+  /* Empreinte (biometrie) */
+  .empreinte { margin-top:26px; width:100%; max-width:320px; border:2px solid rgba(255,255,255,.7);
+               background:rgba(255,255,255,.14); color:#fff; border-radius:var(--rayon); padding:17px;
+               font-size:1.05rem; font-weight:800; }
+  .empreinte:active { background:rgba(255,255,255,.3); }
+  /* Video de l'atelier */
+  .apercu { width:100%; max-width:320px; border-radius:22px; margin:18px auto 0; background:#000; display:block; }
 </style>
 </head>
 <body>
@@ -239,6 +254,14 @@
     <div class="ar" style="color:#E6EEDC" data-alt="connexion_bonjour"></div>
     <div class="points" id="points"><i></i><i></i><i></i><i></i></div>
     <div class="clavier" id="clavier"></div>
+    <div class="attente" id="attente-code" hidden>
+      <span class="rond"></span>
+      <div data-main="connexion_attente"></div>
+      <div class="ar" style="color:#E6EEDC;margin-top:2px" data-alt="connexion_attente"></div>
+    </div>
+    <button class="empreinte" id="btn-empreinte" style="display:none" onclick="entrerEmpreinte()">
+      👆 <span data-main="empreinte_entrer"></span>
+    </button>
   </section>
 
   <section class="ecran" id="compte">
@@ -263,6 +286,7 @@
       <div class="petit" data-main="module_sous"></div>
       <span class="go" data-main="module_go"></span>
     </button>
+    <button class="empreinte-carte" id="btn-activer-empreinte" style="display:none" onclick="activerEmpreinte()" data-main="empreinte_activer"></button>
     <div class="ops" id="ops"></div>
   </section>
 
@@ -309,9 +333,26 @@
         <div><b id="cpt-fr"></b><div class="ar" id="cpt-ar" style="margin:0"></div></div>
         <div class="pas"><button onclick="changeProduits(-1)">−</button><span id="nb-prod">0</span><button onclick="changeProduits(1)">+</button></div>
       </div>
+      <button class="son" id="btn-video" onclick="va('video')" data-main="video_ajouter"></button>
       <div class="pousse"></div>
       <button class="btn" id="verifier" disabled onclick="envoyer(false)" data-main="atelier_verifier"></button>
-      <button class="lien" onclick="envoyer(true)" data-main="atelier_demo"></button>
+      <button class="lien" id="lien-demo" onclick="envoyer(true)" data-main="atelier_demo"></button>
+    </div>
+  </section>
+
+  <section class="ecran" id="video">
+    <div class="barre-z"><button class="retour" onclick="va('atelier')">←</button><span class="badge" data-main="module_badge"></span><span style="width:40px"></span></div>
+    <div class="etapes"><i class="fait"></i><i class="fait"></i><i></i><i></i></div>
+    <div class="corps centre">
+      <h1 data-main="video_titre"></h1>
+      <div class="ar" data-alt="video_titre"></div>
+      <div><button class="son" onclick="joue('photo')" data-main="bouton_ecouter"></button></div>
+      <video id="apercu-video" class="apercu" playsinline style="display:none"></video>
+      <button class="rec" id="rec-video" onclick="recVideo()">🎥</button>
+      <div class="ecoute-live" id="live-video"></div>
+      <div class="pousse"></div>
+      <button class="btn" id="garder-video" style="display:none" onclick="garderVideo()" data-main="video_garder"></button>
+      <button class="lien" onclick="va('atelier')" data-main="video_passer"></button>
     </div>
   </section>
 

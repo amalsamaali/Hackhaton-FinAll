@@ -11,6 +11,7 @@ import pandas as pd
 from PIL import Image, ImageDraw
 
 import darija
+import securite as sec
 import store
 import train_model as tm
 import vision_audit as va
@@ -151,8 +152,9 @@ def photos_demo():
 # Creation d'un dossier
 # --------------------------------------------------------------------------
 def creer_dossier(personne, paths, enregistrer=True, gps=None, heure=None, code_defi=None,
-                  adresse=None, produits_declares=None, demo_photos=True, besoin=""):
-    """gps / heure : mesures du telephone au moment des photos ; adresse : adresse declaree de l'atelier."""
+                  adresse=None, produits_declares=None, demo_photos=True, besoin="", video_chemin=None):
+    """gps / heure : mesures du telephone au moment des photos ; adresse : adresse declaree de l'atelier.
+    video_chemin : video de l'atelier tournee par la cliente (regardee par le conseiller, sans analyse IA)."""
     r = ligne(personne["id"])
     lat_decl, lon_decl = (adresse["lat"], adresse["lon"]) if adresse else (personne["lat"], personne["lon"])
     audit = va.run_audit(paths, personne["id"], personne["activite"], personne["stock"],
@@ -163,6 +165,10 @@ def creer_dossier(personne, paths, enregistrer=True, gps=None, heure=None, code_
                          gps_appareil=gps, heure_capture=heure, code_defi=code_defi,
                          produits_declares=produits_declares, verifier_ia_generee=not demo_photos,
                          besoin=besoin)
+    # Analyse terminee (GPS / EXIF / hash faits en clair) : on chiffre les photos
+    # sur le disque (uniquement celles de data/uploads ; les photos de demo restent en clair).
+    sec.chiffrer_paths(paths)
+    sec.chiffrer_fichier(video_chemin)          # la video de l'atelier est chiffree comme les photos
     # Controle AVANT d'envoyer le dossier a l'agent : on ne cree AUCUN dossier si une photo ne montre pas
     # ce que la cliente demande, ou si l'analyse IA est indisponible (le telephone proposera de reprendre).
     # Uniquement pour les VRAIES photos : le mode demo (photos simulees) doit toujours fonctionner.
@@ -191,6 +197,7 @@ def creer_dossier(personne, paths, enregistrer=True, gps=None, heure=None, code_
         "audit_id": audit["audit_id"], "uid": personne["id"], "nom": NOMS[personne["id"]],
         "recu": datetime.now().strftime("%H:%M"), "recu_iso": datetime.now().isoformat(timespec="seconds"),
         "audit": audit, "paths": paths, "row": r, "atelier": {"lat": lat_decl, "lon": lon_decl},
+        "video_preuve": ({"fichier": video_chemin} if video_chemin else None),
         "avant": avant, "apres": apres, "eligible": eligible,
         "offre": offre_credit(montant, duree, audit, r),
         "statut": "attente_consentement" if eligible else "verification",

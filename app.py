@@ -29,6 +29,7 @@ from PIL import Image, ImageDraw
 
 import api
 import darija
+import securite as sec
 import train_model as tm
 import vision_audit as va
 
@@ -411,7 +412,10 @@ with droite:
             st.markdown("**📸 Fiche de visite — l'IA a regardé les photos à la place de l'agent**")
             cols = st.columns(3)
             for c, pth in zip(cols, d["paths"]):
-                c.image(pth, width="stretch", alt=f"Photo de l'atelier : {os.path.basename(pth)}")
+                chemin = sec.chemin_fichier(pth)
+                if chemin:
+                    c.image(sec.dechiffrer_octets(chemin), width="stretch",
+                            alt=f"Photo de l'atelier : {os.path.basename(pth)}")
             inv = pd.DataFrame(a["inventaire"])
             if not inv.empty:
                 inv = inv.rename(columns={"article": "Ce que l'IA voit", "quantite_estimee": "Qté", "etat": "État",
@@ -457,12 +461,10 @@ with droite:
             if choix:
                 d["decision"] = choix
                 d["decision_heure"] = datetime.now().strftime("%H:%M:%S")
-                os.makedirs(va.AUDIT_DIR, exist_ok=True)
-                with open(DECISIONS_LOG, "a", encoding="utf-8") as f:
-                    f.write(json.dumps({"heure": datetime.now().isoformat(timespec="seconds"), "dossier": uid,
-                                        "audit_id": a["audit_id"], "decision": choix, "par": "agent (démo)",
-                                        "recommandation_ia": a["aide_decision"]["recommandation"]},
-                                       ensure_ascii=False) + "\n")
+                # Journal d'audit infalsifiable : chaque ligne porte hash_precedent + hash.
+                sec.ajouter_decision({"heure": datetime.now().isoformat(timespec="seconds"), "dossier": uid,
+                                      "audit_id": a["audit_id"], "decision": choix, "par": "agent (démo)",
+                                      "recommandation_ia": a["aide_decision"]["recommandation"]})
                 st.rerun()
             if d["decision"]:
                 st.success(f"Décision enregistrée : **{DECISIONS[d['decision']][0]}** à {d['decision_heure']}.")
